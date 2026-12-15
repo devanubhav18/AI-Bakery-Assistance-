@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#FAF7F2"/>
+  <rect x="135" y="130" width="370" height="180" rx="18" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2.5"/>
+  <circle cx="220" cy="190" r="28" fill="#E8B4BE"/>
+  <circle cx="287" cy="190" r="28" fill="#C8D6AF"/>
+  <circle cx="354" cy="190" r="28" fill="#F2D79A"/>
+  <circle cx="421" cy="190" r="28" fill="#5B1A2B"/>
+  <circle cx="220" cy="254" r="28" fill="#D5C2E0"/>
+  <circle cx="287" cy="254" r="28" fill="#E3A87C"/>
+  <circle cx="354" cy="254" r="28" fill="#F4D3D7"/>
+  <circle cx="421" cy="254" r="28" fill="#9A6A4A"/>
+  <text x="320" y="378" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#5B1A2B" letter-spacing="1.5">GRAND ASSORTMENT MACARON COFFRET</text>
+</svg>

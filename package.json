@@ -6,9 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test tests/*.test.mjs",
+    "env:check": "node scripts/check-env.mjs",
+    "db:check:pg": "node scripts/check-postgres-schema.mjs",
+    "db:backup": "node scripts/backup-db.mjs",
+    "db:export": "node scripts/migrate-sqlite-to-postgres.mjs --export",
+    "db:import": "node scripts/migrate-sqlite-to-postgres.mjs --import",
+    "db:verify-parity": "node scripts/verify-postgres-parity.mjs"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "groq-sdk": "^1.6.0",
+    "lucide-react": "^1.86.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -20,6 +30,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "prisma": "^6.19.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

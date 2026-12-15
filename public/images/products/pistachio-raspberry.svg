@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#FAF7F2"/>
+  <ellipse cx="320" cy="314" rx="184" ry="30" fill="#E6DDD0"/>
+  <ellipse cx="320" cy="304" rx="172" ry="25" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2"/>
+  <path d="M185 186 C185 164 455 164 455 186 L455 278 C455 302 185 302 185 278 Z" fill="#C7D5A7"/>
+  <path d="M185 224 C230 236 410 236 455 224 L455 246 C410 258 230 258 185 246 Z" fill="#A92E4A"/>
+  <ellipse cx="320" cy="186" rx="135" ry="30" fill="#FFFDF8" stroke="#E6DDD0" stroke-width="2"/>
+  <circle cx="285" cy="178" r="12" fill="#A92E4A"/>
+  <circle cx="320" cy="170" r="13" fill="#7B1D34"/>
+  <circle cx="355" cy="180" r="12" fill="#A92E4A"/>
+  <ellipse cx="320" cy="196" rx="22" ry="8" fill="#9BB36B"/>
+  <text x="320" y="378" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#5B1A2B" letter-spacing="1.5">PISTACHIO &amp; RASPBERRY CHANTILLY</text>
+</svg>

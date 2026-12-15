@@ -1,0 +1,1425 @@
+// =============================================================================
+// AI Bakery Assistant Pro — Multi-Tenant SaaS Database Schema (Phase 2)
+// =============================================================================
+// Default local provider: SQLite (`DATABASE_URL="file:./dev.db"`) for zero-setup
+// persistent storage. To deploy on PostgreSQL, switch `provider = "postgresql"`
+// and set a PostgreSQL `DATABASE_URL` in `.env`.
+//
+// MULTI-TENANCY ARCHITECTURE:
+// - Every tenant-owned entity carries a mandatory `shopId` foreign key.
+// - All backend API routes scope queries and mutations by the authenticated
+//   user's authorized `shopId`.
+//
+// CRITICAL BUSINESS RULE (Owner-Controlled Pricing):
+// - Bakery owners have complete control over catalog prices and custom cake quotes.
+// - AI must NEVER invent, estimate, or independently decide custom cake prices.
+// - Quotations can only be approved/sent by a user with role `OWNER`.
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// -----------------------------------------------------------------------------
+// 1. Shops (Tenant Root)
+// -----------------------------------------------------------------------------
+
+model Shop {
+  id                   String   @id @default(cuid())
+  name                 String
+  slug                 String   @unique
+  email                String
+  phone                String?
+  country              String   @default("India")
+  currency             String   @default("INR")
+  timezone             String   @default("Asia/Kolkata")
+  address              String?
+  planTier             String   @default("PRO_SAAS")
+  isActive             Boolean  @default(true)
+  strictOwnerPricing   Boolean  @default(true)
+
+  // Membership, Billing Entitlement & Shared Bakery AI Configuration
+  membershipStatus       String    @default("PENDING_PAYMENT") // PENDING_PAYMENT | TRIALING | ACTIVE | PAST_DUE_GRACE | EXPIRED | CANCELLED | SUSPENDED
+  membershipPaidAt       DateTime?
+  membershipExpiresAt    DateTime?
+  membershipGraceEndsAt  DateTime?
+  membershipCancelledAt  DateTime?
+  membershipPaymentRef   String?
+  activePlanId           String?
+  activePlanCode         String?
+  lockedPriceInr         Float?
+  lockedDurationDays     Int?
+  autoRenewEnabled       Boolean   @default(false)
+  renewalMandateStatus   String    @default("NONE") // NONE | AUTHORIZED | PAUSED | CANCELLED
+  renewalMandateRef      String?
+  pendingPlanCode        String?
+  scheduledChangeAt      DateTime?
+  trialUsed              Boolean   @default(false)
+  trialStartedAt         DateTime?
+  trialExpiresAt         DateTime?
+  trialRevoked           Boolean   @default(false)
+  trialAbuseFingerprint  String?
+  aiEntitlementActive    Boolean   @default(false)
+  aiAutomationEnabled    Boolean   @default(false)
+  aiConfigMode           String    @default("PLATFORM_MANAGED") // PLATFORM_MANAGED | BYOK
+  aiProvider             String    @default("openai") // openai | gemini | deepseek | claude | custom_openai | self_hosted
+  aiModel                String    @default("gpt-4.1-mini")
+  aiApiKeyEnc            String?
+  aiApiKeyMask           String?
+  aiCustomEndpoint       String?
+  aiAllowFallback        Boolean   @default(false)
+  aiFallbackProvider     String?
+  aiFallbackModel        String?
+  aiLastTestedAt         DateTime?
+  aiLastTestStatus       String?
+  aiLastTestError        String?
+  aiMonthlyBudgetInr     Float     @default(1000)
+  aiBudgetAlertPercent   Int       @default(80)
+  aiPauseOnBudgetLimit   Boolean   @default(true)
+  aiReplyMode            String    @default("MANUAL_APPROVAL") // AUTO_REPLY | MANUAL_APPROVAL
+  aiPriceSharingMode     String    @default("HIDDEN") // AUTO | HIDDEN | APPROVAL_REQUIRED
+  aiSupportedLanguages   String    @default("English, Hindi, Hinglish")
+  aiGreetingMessage      String?
+  aiBusinessDescription  String?
+  aiFaqText              String?
+  aiDeliveryAreas        String?
+  aiPickupPolicy         String?
+  aiPaymentInstructions  String?
+  aiBusinessPolicies     String?
+
+  // WhatsApp Cost Controls & Low-Cost Mode per bakery
+  whatsappMessagingMode         String   @default("CLOUD_API") // CLOUD_API | MANUAL_APP
+  waDisableMarketingMessages    Boolean  @default(true)
+  waDisableUnnecessaryTemplates Boolean  @default(true)
+  waSupportWindowOnly           Boolean  @default(true)
+  waFreeServiceQuotaMonthly     Int      @default(1000)
+  waMonthlyBudgetInr            Float    @default(1500)
+  waBudgetAlertPercent          Int      @default(80)
+  waPauseOnBudgetLimit          Boolean  @default(true)
+
+  // Isolated Website Connection & Mini Website Builder per bakery
+  websiteUrl             String?
+  websiteWidgetEnabled   Boolean  @default(true)
+  publicIntakeEnabled    Boolean  @default(true)
+  miniSiteEnabled        Boolean  @default(false)
+  miniSiteHeadline       String?
+  miniSiteAbout          String?
+  miniSiteHeroImageUrl   String?
+  miniSiteTheme          String   @default("VELVET_ROSE") // VELVET_ROSE | WARM_ARTISAN | MIDNIGHT_GOLD | SAGE_PATISSERIE
+  miniSitePrimaryColor   String   @default("#7C2D53")
+  miniSiteAccentColor    String   @default("#D96B9D")
+  miniSiteShowPrices     Boolean  @default(true)
+  miniSiteAllowOrders    Boolean  @default(true)
+  openingHours           String?
+  facebookUrl            String?
+  youtubeUrl             String?
+  websiteLayout          String   @default("CLASSIC_GRID") // CLASSIC_GRID | EDITORIAL_SHOWCASE | BOUTIQUE_CARDS
+  footerText             String?
+  storefrontViews        Int      @default(0)
+
+  // Isolated WhatsApp & Instagram Connections per bakery
+  whatsappPhoneNumber           String?
+  whatsappPhoneNumId            String?  @unique
+  whatsappConnected             Boolean  @default(false)
+  instagramHandle               String?
+  instagramAccountId            String?  @unique
+  instagramConnected            Boolean  @default(false)
+  instagramEnabled              Boolean  @default(true)
+  instagramAiEnabled            Boolean  @default(true)
+  instagramReplyMode            String   @default("MANUAL_APPROVAL") // MANUAL_APPROVAL | AUTO_REPLY
+  instagramGreeting             String?
+  instagramBusinessHours        String?
+  instagramHumanTakeoverDefault Boolean  @default(false)
+  instagramNotifyOnDm           Boolean  @default(true)
+  instagramNotifyOnComment      Boolean  @default(true)
+  instagramNotifyOnCustomCake   Boolean  @default(true)
+
+  // Isolated Billing & Tax Profile per bakery
+  logoUrl             String?
+  billingEmail        String?
+  taxId               String?
+  invoicePrefix       String   @default("INV")
+  defaultGstRate      Float    @default(5)
+  gstEnabled          Boolean  @default(true)
+  gstInclusivePricing Boolean  @default(false)
+  defaultTaxType      String   @default("CGST_SGST") // CGST_SGST | IGST
+  nextInvoiceSeq      Int      @default(1)
+  staffMaxDiscountPct Float    @default(10)
+  invoiceFooterNote   String?
+
+  // Phase 7: Universal Printer & Print Automation Preferences
+  posPrintMode           String   @default("ASK_BEFORE_PRINT") // AUTO_PRINT | ASK_BEFORE_PRINT | MANUAL_ONLY
+  autoPrintKitchenTicket Boolean  @default(false)
+  autoPrintPackingSlip   Boolean  @default(false)
+  printTemplatesJson     String?
+
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  users                 User[]
+  memberships           UserShopMembership[]
+  customers             Customer[]
+  categories            Category[]
+  products              Product[]
+  productImages         ProductImage[]
+  orders                Order[]
+  orderItems            OrderItem[]
+  customCakeRequests    CustomCakeRequest[]
+  quotations            Quotation[]
+  payments              Payment[]
+  invoices              Invoice[]
+  invoiceItems          InvoiceItem[]
+  billingCounters        BillingCounter[]
+  whatsappConversations  WhatsAppConversation[]
+  whatsappMessages       WhatsAppMessage[]
+  websiteIntegration     WebsiteIntegration?
+  instagramConnection    InstagramConnection?
+  instagramConversations InstagramConversation[]
+  instagramMessages      InstagramMessage[]
+  instagramComments      InstagramComment[]
+  instagramWebhookEvents InstagramWebhookEvent[]
+  whatsappConnection     WhatsAppConnection?
+  whatsappWebhookEvents  WhatsAppWebhookEvent[]
+  whatsappUsageLogs      WhatsAppUsageLog[]
+  membershipTransactions MembershipTransaction[]
+  aiUsageLogs            AiUsageLog[]
+  securityAuditLogs      SecurityAuditLog[]
+  invoicePayments        InvoicePayment[]
+  couponOffers           CouponOffer[]
+  stockMovements         StockMovement[]
+  posAuditLogs           PosAuditLog[]
+  printers               PrinterProfile[]
+  printerRoutes          PrinterRoutingRule[]
+  printJobs              PrintJob[]
+  printerBridges         PrinterBridgeDevice[]
+  saasNotifications      SaasNotificationLog[]
+  saasSubscriptionAudits SaasSubscriptionAudit[]
+  saasCouponRedemptions  SaasCouponRedemption[]
+}
+
+// -----------------------------------------------------------------------------
+// 2. Users & Multi-Shop RBAC Memberships
+// -----------------------------------------------------------------------------
+
+model User {
+  id              String   @id @default(cuid())
+  shopId          String
+  fullName        String
+  email           String   @unique
+  passwordHash    String
+  role            String   @default("STAFF") // OWNER | MANAGER | STAFF
+  isPlatformAdmin Boolean  @default(false)
+  isActive        Boolean  @default(true)
+  tokenVersion    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  shop                           Shop                    @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  memberships                    UserShopMembership[]
+  approvedQuotations             Quotation[]             @relation("QuotationOwnerApprover")
+  assignedInstagramConversations InstagramConversation[] @relation("InstagramAssignedStaff")
+  assignedWhatsAppConversations  WhatsAppConversation[]  @relation("WhatsAppAssignedStaff")
+
+  @@index([shopId])
+}
+
+model UserShopMembership {
+  id        String   @id @default(cuid())
+  userId    String
+  shopId    String
+  role      String   @default("STAFF") // OWNER | MANAGER | STAFF
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, shopId])
+  @@index([shopId])
+}
+
+// -----------------------------------------------------------------------------
+// 3. Customers
+// -----------------------------------------------------------------------------
+
+model Customer {
+  id            String   @id @default(cuid())
+  shopId        String
+  fullName        String
+  phone           String
+  whatsappId      String?
+  instagramId     String?
+  instagramHandle String?
+  email           String?
+  notes         String?
+  totalOrders   Int      @default(0)
+  lifetimeSpend Float    @default(0)
+  lastOrderDate String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  shop                   Shop                    @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  orders                 Order[]
+  customCakeRequests     CustomCakeRequest[]
+  whatsappConversations  WhatsAppConversation[]
+  instagramConversations InstagramConversation[]
+
+  @@unique([shopId, phone])
+  @@index([shopId])
+}
+
+// -----------------------------------------------------------------------------
+// 4. Categories
+// -----------------------------------------------------------------------------
+
+model Category {
+  id          String   @id @default(cuid())
+  shopId      String
+  name        String
+  slug        String
+  description String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  shop     Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  products Product[]
+
+  @@unique([shopId, slug])
+  @@index([shopId])
+}
+
+// -----------------------------------------------------------------------------
+// 5. Products (Owner-Controlled Pricing)
+// -----------------------------------------------------------------------------
+
+model Product {
+  id            String   @id @default(cuid())
+  shopId        String
+  categoryId    String
+  name          String
+  slug          String
+  sku           String?
+  description       String?
+  price             Float
+  priceOnRequest    Boolean  @default(false)
+  unit              String   @default("item")
+  flavors           String?
+  weights           String?
+  isEggless         Boolean  @default(false)
+  ingredients       String?
+  isAvailable       Boolean  @default(true)
+  isCustomOnly      Boolean  @default(false)
+  leadTimeHours     Int      @default(24)
+  trackStock        Boolean  @default(false)
+  stockQty          Int      @default(0)
+  lowStockThreshold Int      @default(5)
+  costPrice         Float?
+  itemGstRate       Float?
+  externalSource    String?  // WOOCOMMERCE | SHOPIFY | CUSTOM_API
+  externalProductId String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  shop           Shop            @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  category       Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images         ProductImage[]
+  orderItems     OrderItem[]
+  stockMovements StockMovement[]
+
+  @@unique([shopId, slug])
+  @@index([shopId, categoryId])
+  @@index([shopId, externalSource, externalProductId])
+}
+
+// -----------------------------------------------------------------------------
+// 6. Product Images
+// -----------------------------------------------------------------------------
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  shopId    String
+  productId String
+  url       String
+  altText   String?
+  isPrimary Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  shop    Shop    @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, productId])
+}
+
+// -----------------------------------------------------------------------------
+// 7. Orders
+// -----------------------------------------------------------------------------
+
+model Order {
+  id              String   @id @default(cuid())
+  shopId          String
+  customerId      String
+  orderNumber     String
+  source          String   @default("DASHBOARD") // DASHBOARD | POS | MINI_WEBSITE | WOOCOMMERCE | SHOPIFY | CUSTOM_WEBSITE | INSTAGRAM
+  externalOrderId String?
+  status          String   @default("PENDING") // PENDING | CONFIRMED | IN_BAKING | READY_FOR_PICKUP | OUT_FOR_DELIVERY | COMPLETED | CANCELLED
+  fulfillmentType String   @default("PICKUP") // PICKUP | DELIVERY
+  scheduledFor    String
+  subtotal        Float
+  deliveryFee     Float    @default(0)
+  discountAmount  Float    @default(0)
+  totalAmount     Float
+  paymentStatus   String   @default("PENDING") // PENDING | PAID | PARTIALLY_PAID | FAILED | REFUNDED
+  customerNotes   String?
+  deliveryAddress String?
+  idempotencyKey  String?
+  internalNotes   String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  shop                   Shop                    @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  customer               Customer                @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  items                  OrderItem[]
+  payments               Payment[]
+  customCakeRequests     CustomCakeRequest[]
+  instagramConversations InstagramConversation[]
+
+  @@unique([shopId, orderNumber])
+  @@index([shopId, idempotencyKey])
+  @@index([shopId, status])
+  @@index([shopId, customerId])
+  @@index([shopId, externalOrderId])
+}
+
+// -----------------------------------------------------------------------------
+// 8. Order Items
+// -----------------------------------------------------------------------------
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  shopId      String
+  orderId     String
+  productId   String?
+  title       String
+  quantity    Int      @default(1)
+  unitPrice   Float
+  lineTotal   Float
+  customNotes String?
+  createdAt   DateTime @default(now())
+
+  shop    Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([shopId, orderId])
+}
+
+// -----------------------------------------------------------------------------
+// 9. Custom Cake Requests
+// -----------------------------------------------------------------------------
+
+model CustomCakeRequest {
+  id                     String   @id @default(cuid())
+  shopId                 String
+  customerId             String
+  convertedOrderId       String?
+  requestNumber          String
+  occasion               String
+  flavorProfile          String
+  fillingAndFrosting     String?
+  servings               Int
+  weight                 String?
+  tiers                  Int      @default(1)
+  eventDate              String
+  deliveryTime           String?
+  cakeMessage            String?
+  designNotes            String
+  source                 String   @default("DASHBOARD") // DASHBOARD | MINI_WEBSITE | WHATSAPP | INSTAGRAM
+  sourceMessageId        String?
+  deliveryPreference     String?
+  referenceImageUrlsJson String   @default("[]")
+  dietaryNotes           String?
+  status                 String   @default("NEW") // NEW | NEEDS_OWNER_REVIEW | QUOTED | APPROVED_BY_CUSTOMER | IN_PRODUCTION | COMPLETED | DECLINED
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  shop           Shop        @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  customer       Customer    @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  convertedOrder Order?      @relation(fields: [convertedOrderId], references: [id], onDelete: SetNull)
+  quotations     Quotation[]
+
+  @@unique([shopId, requestNumber])
+  @@index([shopId, status])
+}
+
+// -----------------------------------------------------------------------------
+// 10. Quotations (Owner-Approved Only)
+// -----------------------------------------------------------------------------
+
+model Quotation {
+  id                  String    @id @default(cuid())
+  shopId              String
+  customCakeRequestId String
+  approvedByUserId    String?
+  quotedPrice         Float
+  depositRequired     Float     @default(0)
+  ownerNotes          String?
+  status              String    @default("DRAFT_OWNER_ONLY") // DRAFT_OWNER_ONLY | OWNER_APPROVED | SENT_TO_CUSTOMER | CUSTOMER_ACCEPTED | CUSTOMER_DECLINED | EXPIRED
+  ownerApprovedAt     DateTime?
+  sentToCustomerAt    DateTime?
+  validUntil          String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  shop              Shop              @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  customCakeRequest CustomCakeRequest @relation(fields: [customCakeRequestId], references: [id], onDelete: Cascade)
+  approvedByUser    User?             @relation("QuotationOwnerApprover", fields: [approvedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([shopId, customCakeRequestId])
+  @@index([shopId, status])
+}
+
+// -----------------------------------------------------------------------------
+// 11. Payments (PCI-Safe: No raw card data)
+// -----------------------------------------------------------------------------
+
+model Payment {
+  id                String    @id @default(cuid())
+  shopId            String
+  orderId           String
+  amount            Float
+  currency          String    @default("INR")
+  method            String    @default("CARD") // CARD | BANK_TRANSFER | CASH_ON_PICKUP | PAYMENT_LINK
+  status            String    @default("PENDING") // PENDING | PAID | PARTIALLY_PAID | FAILED | REFUNDED
+  providerReference String?
+  checkoutUrl       String?
+  paidAt            DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  shop  Shop  @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, orderId])
+  @@index([shopId, status])
+}
+
+// -----------------------------------------------------------------------------
+// 11b. Billing Counters, Invoices & Invoice Items (Strictly shopId-scoped)
+// -----------------------------------------------------------------------------
+
+model BillingCounter {
+  id               String   @id @default(cuid())
+  shopId           String
+  name             String
+  registerCode     String
+  printerName      String?
+  paperWidthMm     Int      @default(80)
+  autoPrintReceipt Boolean  @default(false)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  shop     Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  invoices Invoice[]
+
+  @@unique([shopId, registerCode])
+  @@index([shopId])
+}
+
+model Invoice {
+  id               String    @id @default(cuid())
+  shopId           String
+  orderId          String?
+  counterId        String?
+  customerId       String?
+  cashierUserId    String?
+  cashierName      String?
+  invoiceNumber    String
+  invoiceType      String    @default("POS_BILL") // POS_BILL | ORDER_INVOICE | SUBSCRIPTION_INVOICE
+  orderSource      String    @default("POS") // POS | WEBSITE | WHATSAPP | INSTAGRAM | MANUAL
+  customerName     String?
+  customerPhone    String?
+  customerEmail    String?
+  title            String
+  subtotal         Float
+  discountType     String    @default("FIXED") // FIXED | PERCENT | COUPON
+  discountValue    Float     @default(0)
+  discountAmount   Float     @default(0)
+  couponCode       String?
+  taxType          String    @default("CGST_SGST") // CGST_SGST | IGST | NONE
+  taxInclusive     Boolean   @default(false)
+  gstRate          Float     @default(0)
+  cgstAmount       Float     @default(0)
+  sgstAmount       Float     @default(0)
+  igstAmount       Float     @default(0)
+  taxAmount        Float     @default(0)
+  totalAmount      Float
+  paidAmount       Float     @default(0)
+  balanceDue       Float     @default(0)
+  currency         String    @default("INR")
+  paymentMethod    String    @default("CASH") // CASH | UPI | CARD | BANK_TRANSFER | OTHER | SPLIT | PAYMENT_LINK
+  paymentReference String?
+  status           String    @default("ISSUED") // DRAFT | ISSUED | PARTIALLY_PAID | PAID | CANCELLED | REFUNDED | VOID
+  refundReason     String?
+  creditNoteNumber String?
+  refundedAt       DateTime?
+  dueDate          String?
+  paidAt           DateTime?
+  idempotencyKey   String?
+  notes            String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  shop           Shop             @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  counter        BillingCounter?  @relation(fields: [counterId], references: [id], onDelete: SetNull)
+  items          InvoiceItem[]
+  payments       InvoicePayment[]
+  stockMovements StockMovement[]
+
+  @@unique([shopId, invoiceNumber])
+  @@unique([shopId, idempotencyKey])
+  @@index([shopId, status])
+  @@index([shopId, counterId])
+}
+
+model InvoiceItem {
+  id               String   @id @default(cuid())
+  shopId           String
+  invoiceId        String
+  productId        String?
+  title            String
+  description      String?
+  weight           String?
+  notes            String?
+  isCustomCake     Boolean  @default(false)
+  quantity         Int      @default(1)
+  unitPrice        Float
+  catalogPrice     Float?
+  unitCostSnapshot Float?
+  discountAmount   Float    @default(0)
+  gstRate          Float    @default(0)
+  taxAmount        Float    @default(0)
+  lineTotal        Float
+  createdAt        DateTime @default(now())
+
+  shop    Shop    @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, invoiceId])
+  @@index([shopId, productId])
+}
+
+// -----------------------------------------------------------------------------
+// 12. WhatsApp Conversations
+// -----------------------------------------------------------------------------
+
+model WhatsAppConversation {
+  id                    String    @id @default(cuid())
+  shopId                String
+  customerId            String
+  assignedUserId        String?
+  waThreadId            String
+  status                String    @default("OPEN") // OPEN | WAITING_FOR_OWNER | RESOLVED | ARCHIVED
+  aiPaused              Boolean   @default(false)
+  pendingAiDraft        String?
+  pendingAiDraftAt      DateTime?
+  lastInboundAt         DateTime?
+  participantProfilePic String?
+  unreadCount           Int       @default(0)
+  lastMessageAt         DateTime  @default(now())
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  shop         Shop              @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  customer     Customer          @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  assignedUser User?             @relation("WhatsAppAssignedStaff", fields: [assignedUserId], references: [id], onDelete: SetNull)
+  messages     WhatsAppMessage[]
+
+  @@unique([shopId, waThreadId])
+  @@index([shopId, status])
+}
+
+// -----------------------------------------------------------------------------
+// 13. WhatsApp Messages
+// -----------------------------------------------------------------------------
+
+model WhatsAppMessage {
+  id             String   @id @default(cuid())
+  shopId         String
+  conversationId String
+  waMessageId    String?
+  direction      String   // INBOUND | OUTBOUND
+  senderType     String   // CUSTOMER | OWNER | STAFF | AI_ASSISTANT | SYSTEM
+  body           String
+  mediaUrl       String?
+  mediaType      String   @default("TEXT") // TEXT | IMAGE | VIDEO | AUDIO | DOCUMENT | OTHER
+  deliveryStatus String   @default("SENT") // RECEIVED | SENT | DELIVERED | READ | FAILED
+  deliveryError  String?
+  sentAt         DateTime @default(now())
+  createdAt      DateTime @default(now())
+
+  shop         Shop                 @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  conversation WhatsAppConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, conversationId, sentAt])
+}
+
+// -----------------------------------------------------------------------------
+// 14. Website Integrations (WooCommerce / Shopify / Custom API per Tenant)
+// -----------------------------------------------------------------------------
+
+model WebsiteIntegration {
+  id                      String    @id @default(cuid())
+  shopId                  String    @unique
+  platform                String    @default("WOOCOMMERCE") // WOOCOMMERCE | SHOPIFY | CUSTOM_API
+  siteUrl                 String    @default("")
+  customProductsPath      String?   @default("/products")
+  customOrdersPath        String?   @default("/orders")
+  customAuthMethod        String    @default("BEARER_TOKEN") // NONE | BEARER_TOKEN | API_KEY_HEADER | BASIC_AUTH
+  customAuthHeader        String?   @default("Authorization")
+  productsListKey         String?   @default("products")
+  ordersListKey           String?   @default("orders")
+  productMappingJson      String?
+  orderMappingJson        String?
+  apiVersion              String    @default("2025-01")
+  consumerKeyEnc          String?
+  consumerSecretEnc       String?
+  accessTokenEnc          String?
+  webhookSecret           String?
+  syncProducts            Boolean   @default(true)
+  syncOrders              Boolean   @default(true)
+  connectionVerified      Boolean   @default(false)
+  lastSyncStatus          String    @default("NOT_TESTED") // NOT_TESTED | CONNECTED | ERROR
+  lastSyncAt              DateTime?
+  lastSyncError           String?
+  lastSyncedProductsCount Int       @default(0)
+  lastSyncedOrdersCount   Int       @default(0)
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+}
+
+// -----------------------------------------------------------------------------
+// 15. Instagram Professional Integrations (Official Meta OAuth per Tenant)
+// -----------------------------------------------------------------------------
+
+model InstagramConnection {
+  id                String    @id @default(cuid())
+  shopId            String    @unique
+  oauthProvider     String    @default("INSTAGRAM_LOGIN") // INSTAGRAM_LOGIN | FACEBOOK_LOGIN
+  instagramUserId   String?
+  instagramUsername String?
+  accountType       String?
+  profilePicUrl     String?
+  facebookPageId    String?
+  facebookPageName  String?
+  accessTokenEnc    String?
+  tokenExpiresAt    DateTime?
+  grantedScopes     String?
+  connectionStatus  String    @default("NOT_CONNECTED") // NOT_CONNECTED | CONNECTED | TOKEN_EXPIRED | PERMISSION_MISSING | ERROR
+  lastSyncAt        DateTime?
+  lastError         String?
+  lastErrorCode     String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+}
+
+model InstagramConversation {
+  id                    String    @id @default(cuid())
+  shopId                String
+  customerId            String?
+  convertedOrderId      String?
+  assignedUserId        String?
+  igThreadId            String
+  participantIgId       String
+  participantUsername   String?
+  participantName       String?
+  participantProfilePic String?
+  status                String    @default("OPEN") // OPEN | INQUIRY | ORDER_PENDING | WAITING_FOR_OWNER | RESOLVED | ARCHIVED
+  categoryTag           String    @default("GENERAL") // GENERAL | ORDER_INQUIRY | CUSTOM_CAKE | SUPPORT | VIP
+  aiPaused              Boolean   @default(false)
+  pendingAiDraft        String?
+  pendingAiDraftAt      DateTime?
+  internalNotes         String?
+  unreadCount           Int       @default(0)
+  lastInboundAt         DateTime?
+  lastMessageAt         DateTime  @default(now())
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  shop           Shop               @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  customer       Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  convertedOrder Order?             @relation(fields: [convertedOrderId], references: [id], onDelete: SetNull)
+  assignedUser   User?              @relation("InstagramAssignedStaff", fields: [assignedUserId], references: [id], onDelete: SetNull)
+  messages       InstagramMessage[]
+
+  @@unique([shopId, igThreadId])
+  @@index([shopId, status])
+  @@index([shopId, lastMessageAt])
+}
+
+model InstagramMessage {
+  id             String   @id @default(cuid())
+  shopId         String
+  conversationId String
+  igMessageId    String?
+  direction      String   // INBOUND | OUTBOUND
+  senderType     String   // CUSTOMER | OWNER | STAFF | AI_ASSISTANT
+  body           String
+  mediaUrl       String?
+  mediaType      String   @default("TEXT") // TEXT | IMAGE | VIDEO | AUDIO | STORY_MENTION | OTHER
+  deliveryStatus String   @default("SENT") // RECEIVED | SENT | DELIVERED | READ | FAILED
+  deliveryError  String?
+  sentAt         DateTime @default(now())
+  createdAt      DateTime @default(now())
+
+  shop         Shop                  @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  conversation InstagramConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, conversationId, sentAt])
+}
+
+model InstagramComment {
+  id                    String    @id @default(cuid())
+  shopId                String
+  igCommentId           String
+  igMediaId             String?
+  mediaCaption          String?
+  mediaPermalink        String?
+  commenterIgId         String?
+  commenterUsername     String?
+  text                  String
+  timestamp             DateTime  @default(now())
+  status                String    @default("OPEN") // OPEN | REPLIED | PRIVATE_REPLIED | IGNORED
+  publicReplyText       String?
+  publicRepliedAt       DateTime?
+  privateReplyText      String?
+  privateRepliedAt      DateTime?
+  privateReplyMessageId String?
+  privateReplySent      Boolean   @default(false)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@unique([shopId, igCommentId])
+  @@index([shopId, timestamp])
+}
+
+model InstagramWebhookEvent {
+  id             String   @id @default(cuid())
+  shopId         String?
+  eventKey       String   @unique
+  eventType      String   // MESSAGE | DELIVERY | READ | COMMENT | OTHER
+  status         String   // PROCESSED | DUPLICATE_SKIPPED | IGNORED_DISABLED | FAILED
+  errorMessage   String?
+  payloadSummary String?
+  processedAt    DateTime @default(now())
+
+  shop Shop? @relation(fields: [shopId], references: [id], onDelete: SetNull)
+
+  @@index([shopId, processedAt])
+}
+
+// -----------------------------------------------------------------------------
+// 16. WhatsApp Cloud & Business App Coexistence Connection + Webhook Log
+// -----------------------------------------------------------------------------
+
+model WhatsAppConnection {
+  id                  String    @id @default(cuid())
+  shopId              String    @unique
+  onboardingMode      String    @default("CLOUD_API") // CLOUD_API | COEXISTENCE_QR
+  businessId          String?
+  wabaId              String?
+  phoneNumberId       String?   @unique
+  displayPhoneNumber  String?
+  verifiedName        String?
+  coexistenceEligible Boolean   @default(false)
+  coexistenceActive   Boolean   @default(false)
+  accessTokenEnc      String?
+  tokenExpiresAt      DateTime?
+  grantedScopes       String?
+  connectionStatus    String    @default("NOT_CONNECTED") // NOT_CONNECTED | PENDING_VERIFICATION | CONNECTED | COEXISTENCE_ACTIVE | TOKEN_EXPIRED | PERMISSION_MISSING | ERROR
+  webhookSubscribed   Boolean   @default(false)
+  lastSyncAt          DateTime?
+  lastError           String?
+  lastErrorCode       String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+}
+
+model WhatsAppWebhookEvent {
+  id             String   @id @default(cuid())
+  shopId         String?
+  eventKey       String   @unique
+  eventType      String   // MESSAGE | SMB_ECHO | STATUS | HISTORY | OTHER
+  status         String   // PROCESSED | DUPLICATE_SKIPPED | IGNORED_DISABLED | FAILED
+  errorMessage   String?
+  payloadSummary String?
+  processedAt    DateTime @default(now())
+
+  shop Shop? @relation(fields: [shopId], references: [id], onDelete: SetNull)
+
+  @@index([shopId, processedAt])
+}
+
+// -----------------------------------------------------------------------------
+// 17. SaaS Membership Payments & Per-Tenant AI Usage/Cost Telemetry
+// -----------------------------------------------------------------------------
+
+model MembershipTransaction {
+  id                String    @id @default(cuid())
+  shopId            String
+  planTier          String    // FREE_TRIAL | MONTHLY | QUARTERLY | HALF_YEARLY | YEARLY | LIFETIME | CUSTOM_ENTERPRISE | STARTER | PRO_SAAS | ENTERPRISE
+  planId            String?
+  planCode          String?
+  planNameSnapshot  String?
+  durationDays      Int?
+  agreedUnitPrice   Float?
+  discountAmount    Float     @default(0)
+  upgradeCreditInr  Float     @default(0)
+  taxAmount         Float     @default(0)
+  amount            Float
+  currency          String    @default("INR")
+  status            String    @default("PENDING") // PENDING | PAID | FAILED | REFUNDED | CANCELLED
+  gateway           String    @default("RAZORPAY") // RAZORPAY | STRIPE | MANUAL | FREE_TRIAL
+  paymentMethod     String    @default("RAZORPAY") // RAZORPAY | STRIPE | TEST_MODE | MANUAL | UPI | CARD | NETBANKING | FREE_TRIAL
+  providerReference String?
+  gatewayOrderId    String?
+  gatewayPaymentId  String?
+  gatewaySignature  String?
+  couponCode        String?
+  invoiceNumber     String?   @unique
+  idempotencyKey    String?
+  webhookEventId    String?
+  refundAmount      Float     @default(0)
+  refundReference   String?
+  refundReason      String?
+  refundedAt        DateTime?
+  failureReason     String?
+  isRenewal         Boolean   @default(false)
+  notes             String?
+  checkoutUrl       String?
+  periodStart       DateTime?
+  periodEnd         DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@unique([shopId, idempotencyKey])
+  @@index([shopId, createdAt])
+  @@index([gatewayOrderId])
+}
+
+model AiUsageLog {
+  id                   String   @id @default(cuid())
+  shopId               String
+  channel              String   // WHATSAPP | INSTAGRAM | TEST_SANDBOX
+  configMode           String   @default("PLATFORM_MANAGED") // PLATFORM_MANAGED | BYOK
+  model                String
+  provider             String   @default("openai")
+  inputTokens          Int      @default(0)
+  outputTokens         Int      @default(0)
+  totalTokens          Int      @default(0)
+  estimatedCostUsd     Float    @default(0)
+  estimatedCostInr     Float    @default(0)
+  blockedByEntitlement Boolean  @default(false)
+  status               String   @default("SUCCESS") // SUCCESS | BLOCKED_ENTITLEMENT | BLOCKED_BUDGET | BLOCKED_RATE_LIMIT | PROVIDER_ERROR
+  errorMessage         String?
+  conversationId       String?
+  createdAt            DateTime @default(now())
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, createdAt])
+  @@index([shopId, channel])
+}
+
+model PlatformAiConfig {
+  id               String    @id @default("default")
+  provider         String    @default("openai") // openai | gemini | deepseek | claude | custom_openai | self_hosted
+  model            String    @default("gpt-4.1-mini")
+  apiKeyEnc        String?
+  apiKeyMask       String?
+  customEndpoint   String?
+  enabled          Boolean   @default(true)
+  allowFallback    Boolean   @default(false)
+  fallbackProvider String?
+  fallbackModel    String?
+  lastTestedAt     DateTime?
+  lastTestStatus   String?
+  lastTestError    String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+model WhatsAppUsageLog {
+  id                  String   @id @default(cuid())
+  shopId              String
+  conversationId      String?
+  category            String   // SERVICE_FREE_WINDOW | SERVICE_PAID | UTILITY_TEMPLATE | MARKETING_TEMPLATE | MANUAL_APP
+  withinServiceWindow Boolean  @default(true)
+  withinFreeQuota     Boolean  @default(true)
+  estimatedCostUsd    Float    @default(0)
+  estimatedCostInr    Float    @default(0)
+  blockedByPolicy     Boolean  @default(false)
+  blockReason         String?
+  waMessageId         String?
+  createdAt           DateTime @default(now())
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, createdAt])
+  @@index([shopId, category])
+}
+
+model SecurityAuditLog {
+  id          String   @id @default(cuid())
+  shopId      String
+  actorUserId String?
+  actorRole   String   @default("SYSTEM")
+  action      String   // PROVIDER_UPDATED | API_KEY_ROTATED | PROVIDER_TEST | MEMBERSHIP_UPDATED | CUSTOM_CAKE_QUOTED | AI_PAUSED | AI_RESUMED | FALLBACK_CHANGED
+  summary     String
+  status      String   @default("OK") // OK | BLOCKED | ERROR
+  createdAt   DateTime @default(now())
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, createdAt])
+  @@index([shopId, action])
+}
+
+// -----------------------------------------------------------------------------
+// 18. Phase 6: Split Payments, Offers, Stock Movements & POS Audit Logs
+// -----------------------------------------------------------------------------
+
+model InvoicePayment {
+  id                String   @id @default(cuid())
+  shopId            String
+  invoiceId         String
+  method            String   // CASH | UPI | CARD | BANK_TRANSFER | OTHER | STRIPE
+  amount            Float
+  reference         String?
+  status            String   @default("PAID") // PAID | PENDING | REFUNDED
+  collectedByUserId String?
+  collectedByName   String?
+  paidAt            DateTime @default(now())
+  createdAt         DateTime @default(now())
+
+  shop    Shop    @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, invoiceId])
+  @@index([shopId, paidAt])
+}
+
+model CouponOffer {
+  id             String   @id @default(cuid())
+  shopId         String
+  code           String
+  description    String?
+  discountType   String   @default("PERCENT") // PERCENT | FIXED
+  discountValue  Float
+  maxDiscountInr Float?
+  minOrderInr    Float    @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@unique([shopId, code])
+  @@index([shopId, isActive])
+}
+
+model StockMovement {
+  id           String   @id @default(cuid())
+  shopId       String
+  productId    String
+  invoiceId    String?
+  changeQty    Int
+  reason       String   // POS_SALE | REFUND_RESTORE | MANUAL_ADJUST | RESTOCK
+  balanceAfter Int
+  actorUserId  String?
+  actorName    String?
+  note         String?
+  createdAt    DateTime @default(now())
+
+  shop    Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  product Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  invoice Invoice? @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+
+  @@index([shopId, productId, createdAt])
+  @@index([shopId, createdAt])
+}
+
+model PosAuditLog {
+  id          String   @id @default(cuid())
+  shopId      String
+  invoiceId   String?
+  actorUserId String?
+  actorName   String?
+  actorRole   String   @default("STAFF")
+  action      String   // BILL_CREATED | PAYMENT_RECORDED | INVOICE_REFUNDED | INVOICE_CANCELLED | STOCK_ADJUSTED | DISCOUNT_APPLIED | TAX_UPDATED
+  summary     String
+  createdAt   DateTime @default(now())
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, createdAt])
+  @@index([shopId, action])
+}
+
+// -----------------------------------------------------------------------------
+// 19. Phase 7: Universal Printer Integration, Routing, Print Queue & Bridge
+// -----------------------------------------------------------------------------
+
+model PrinterProfile {
+  id               String    @id @default(cuid())
+  shopId           String
+  name             String
+  printerRole      String    @default("COUNTER") // COUNTER | KITCHEN | PACKING | OFFICE | GENERAL
+  connectionType   String    @default("BROWSER") // USB | LAN_ETHERNET | WIFI | BLUETOOTH | OS_SYSTEM | BROWSER
+  paperSize        String    @default("80MM") // 58MM | 80MM | A4
+  ipAddress        String?
+  port             Int?
+  deviceIdentifier String?
+  vendorId         String?
+  productId        String?
+  driverOrAppNote  String?
+  requiresBridge   Boolean   @default(false)
+  isDefault        Boolean   @default(false)
+  isActive         Boolean   @default(true)
+  status           String    @default("UNVERIFIED") // UNVERIFIED | READY | OFFLINE | ERROR | BRIDGE_REQUIRED
+  copies           Int       @default(1)
+  lastTestedAt     DateTime?
+  lastError        String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  shop   Shop                 @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  routes PrinterRoutingRule[]
+  jobs   PrintJob[]
+
+  @@index([shopId, isDefault])
+  @@index([shopId, printerRole])
+}
+
+model PrinterRoutingRule {
+  id           String   @id @default(cuid())
+  shopId       String
+  printerId    String
+  documentType String   // INVOICE_RECEIPT | KITCHEN_TICKET | PACKING_SLIP
+  orderSource  String   @default("ALL") // ALL | POS | WEBSITE | WHATSAPP | INSTAGRAM
+  categoryId   String?
+  priority     Int      @default(10)
+  copies       Int      @default(1)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  shop    Shop           @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  printer PrinterProfile @relation(fields: [printerId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, documentType, isActive])
+}
+
+model PrinterBridgeDevice {
+  id                   String    @id @default(cuid())
+  shopId               String
+  name                 String
+  tokenHash            String    @unique
+  tokenPrefix          String
+  hostPlatform         String?
+  reportedPrintersJson String?
+  status               String    @default("PAIRED") // PAIRED | ONLINE | OFFLINE
+  lastSeenAt           DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, status])
+}
+
+model PrintJob {
+  id              String    @id @default(cuid())
+  shopId          String
+  printerId       String?
+  printerName     String
+  invoiceId       String?
+  orderId         String?
+  documentType    String    // INVOICE_RECEIPT | KITCHEN_TICKET | PACKING_SLIP | TEST_PAGE
+  paperSize       String    @default("80MM") // 58MM | 80MM | A4
+  connectionType  String    @default("BROWSER")
+  title           String
+  status          String    @default("PENDING") // PENDING | QUEUED_FOR_BRIDGE | PRINTING | COMPLETED | FAILED | CANCELLED
+  attempts        Int       @default(1)
+  maxAttempts     Int       @default(3)
+  isReprint       Boolean   @default(false)
+  dedupeKey       String?
+  errorMessage    String?
+  printableHtml   String?
+  escPosBase64    String?
+  createdByUserId String?
+  createdByName   String?
+  completedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  shop    Shop            @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  printer PrinterProfile? @relation(fields: [printerId], references: [id], onDelete: SetNull)
+
+  @@unique([shopId, dedupeKey])
+  @@index([shopId, status, createdAt])
+  @@index([shopId, invoiceId])
+}
+
+// -----------------------------------------------------------------------------
+// 20. Phase 8: Dynamic SaaS Subscription Plans, Gateways, Coupons & Governance
+// -----------------------------------------------------------------------------
+
+model SaasPlan {
+  id                String    @id @default(cuid())
+  code              String    @unique // FREE_TRIAL | MONTHLY | QUARTERLY | HALF_YEARLY | YEARLY | LIFETIME | CUSTOM_ENTERPRISE
+  tierKey           String    @default("PRO_SAAS") // Backward compat entitlement family: STARTER | PRO_SAAS | ENTERPRISE
+  name              String
+  tagline           String?
+  description       String?
+  billingCycle      String    @default("MONTHLY") // TRIAL | MONTHLY | QUARTERLY | HALF_YEARLY | YEARLY | LIFETIME | CUSTOM
+  durationDays      Int       @default(30)
+  priceInr          Float?    // Null until Super Admin configures (never hardcoded for paid plans; 0 only for FREE_TRIAL)
+  promoPriceInr     Float?
+  discountPercent   Float?
+  effectiveFrom     DateTime  @default(now())
+  isEnabled         Boolean   @default(false)
+  isPopular         Boolean   @default(false)
+  isArchived        Boolean   @default(false)
+  isTrialEligible   Boolean   @default(true)
+  isLifetime        Boolean   @default(false)
+  lifetimeScopeNote String?
+  renewalPolicy     String    @default("MANUAL_OR_MANDATE") // AUTO_MANDATE | MANUAL_ONLY | MANUAL_OR_MANDATE | NON_RENEWING
+  sortOrder         Int       @default(10)
+  featuresJson      String    // JSON map of feature entitlements
+  limitsJson        String    // JSON map of quantitative usage caps
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  priceHistory SaasPlanPriceHistory[]
+
+  @@index([isEnabled, isArchived, sortOrder])
+}
+
+model SaasPlanPriceHistory {
+  id               String   @id @default(cuid())
+  planId           String
+  planCode         String
+  previousPriceInr Float?
+  newPriceInr      Float?
+  previousPromoInr Float?
+  newPromoInr      Float?
+  effectiveAt      DateTime @default(now())
+  changedByUserId  String?
+  changedByName    String?
+  reason           String?
+  createdAt        DateTime @default(now())
+
+  plan SaasPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@index([planId, createdAt])
+}
+
+model SaasCoupon {
+  id               String    @id @default(cuid())
+  code             String    @unique
+  description      String?
+  discountType     String    @default("PERCENT") // PERCENT | FIXED
+  discountValue    Float
+  maxDiscountInr   Float?
+  minPurchaseInr   Float     @default(0)
+  eligiblePlanCsv  String?   // Empty = all paid plans
+  firstPurchaseOnly Boolean  @default(false)
+  referralTag      String?
+  maxUses          Int?
+  perBakeryLimit   Int       @default(1)
+  usedCount        Int       @default(0)
+  startsAt         DateTime?
+  expiresAt        DateTime?
+  isActive         Boolean   @default(true)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  redemptions SaasCouponRedemption[]
+
+  @@index([code, isActive])
+}
+
+model SaasCouponRedemption {
+  id            String   @id @default(cuid())
+  couponId      String
+  shopId        String
+  transactionId String?
+  discountInr   Float
+  createdAt     DateTime @default(now())
+
+  coupon SaasCoupon @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  shop   Shop       @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([couponId, shopId])
+}
+
+model SaasPlatformPolicy {
+  id                    String   @id @default("default")
+  companyName           String   @default("AI Bakery Assistant Pro SaaS Pvt Ltd")
+  companyAddress        String   @default("Mumbai, Maharashtra, India")
+  companyGstin          String?
+  companyEmail          String   @default("billing@aibakerypro.in")
+  activePaymentGateway  String   @default("RAZORPAY") // RAZORPAY | STRIPE
+  gstRatePercent        Float    @default(18)
+  graceDays             Int      @default(3)
+  graceAllowNewOrders   Boolean  @default(true)
+  gracePauseAi          Boolean  @default(true)
+  gracePauseChannels    Boolean  @default(false)
+  graceAllowPos         Boolean  @default(true)
+  graceAllowExport      Boolean  @default(true)
+  prorationPolicy       String   @default("CREDIT_PRORATION") // CREDIT_PRORATION | IMMEDIATE_FULL | END_OF_CYCLE
+  trialReminderHoursCsv String   @default("24,6,0")
+  pricingPageTitle      String   @default("Bakery SaaS Membership Plans")
+  pricingPageSubtitle   String   @default("Transparent INR plans controlled centrally. Start with a 3-day free trial or pick a billing cycle.")
+  updatedAt             DateTime @updatedAt
+}
+
+model SaasNotificationTemplate {
+  id        String   @id @default(cuid())
+  eventKey  String   @unique // FREE_TRIAL_STARTED | TRIAL_EXPIRING_SOON | TRIAL_EXPIRED | PAYMENT_SUCCESS | PAYMENT_FAILED | SUBSCRIPTION_ACTIVATED | SUBSCRIPTION_RENEWED | SUBSCRIPTION_CANCELLED | SUBSCRIPTION_EXPIRING_SOON | SUBSCRIPTION_EXPIRED | UPGRADE_CONFIRMED
+  title     String
+  body      String
+  sendEmail Boolean  @default(true)
+  sendInApp Boolean  @default(true)
+  sendWa    Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model SaasNotificationLog {
+  id        String   @id @default(cuid())
+  shopId    String
+  eventKey  String
+  title     String
+  message   String
+  channel   String   @default("IN_APP") // IN_APP | EMAIL | WHATSAPP
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, isRead, createdAt])
+}
+
+model SaasSubscriptionAudit {
+  id            String   @id @default(cuid())
+  shopId        String
+  actorUserId   String?
+  actorName     String?
+  action        String   // TRIAL_STARTED | TRIAL_EXTENDED | TRIAL_GRANTED | TRIAL_REVOKED | MANUAL_ASSIGN | PLAN_CHANGED | EXPIRY_EXTENDED | SUSPENDED | REACTIVATED | CANCELLED | REFUNDED | SPECIAL_PRICE
+  reason        String?
+  previousValue String?
+  newValue      String?
+  createdAt     DateTime @default(now())
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, createdAt])
+}
+
+model TrialIdentityRecord {
+  id           String   @id @default(cuid())
+  identityHash String   @unique // Normalized hash of owner email/phone/shop slug pattern to prevent repeat trial abuse
+  firstShopId  String
+  createdAt    DateTime @default(now())
+
+  @@index([identityHash])
+}
+
+model SaasWebhookEvent {
+  id        String   @id @default(cuid())
+  gateway   String   // RAZORPAY | STRIPE
+  eventId   String
+  eventType String
+  shopId    String?
+  createdAt DateTime @default(now())
+
+  @@unique([gateway, eventId])
+  @@index([createdAt])
+}
+
+// -----------------------------------------------------------------------------
+// 21. Phase 9: Production Readiness, Backups, Monitoring, Privacy & Legal Docs
+// -----------------------------------------------------------------------------
+
+model DatabaseBackupRecord {
+  id                String    @id @default(cuid())
+  filename          String    @unique
+  checksumSha256    String
+  sizeBytes         Int
+  isEncrypted       Boolean   @default(false)
+  status            String    @default("SUCCESS") // SUCCESS | FAILED
+  restoreTestedAt   DateTime?
+  restoreTestStatus String?   // PASSED | FAILED
+  restoreTestNote   String?
+  triggeredByUserId String?
+  triggeredByName   String?
+  notes             String?
+  createdAt         DateTime  @default(now())
+
+  @@index([createdAt])
+}
+
+model SystemMonitorEvent {
+  id             String   @id @default(cuid())
+  level          String   @default("ERROR") // INFO | WARN | ERROR
+  category       String   // API | PAYMENT | WEBHOOK | BACKUP | AUTH | AI | DB
+  shopId         String?
+  summary        String
+  redactedDetail String?
+  createdAt      DateTime @default(now())
+
+  @@index([category, createdAt])
+  @@index([level, createdAt])
+}
+
+model DataDeletionRequest {
+  id                String    @id @default(cuid())
+  shopId            String
+  shopName          String
+  requestedByUserId String
+  requestedByEmail  String
+  reason            String?
+  status            String    @default("PENDING") // PENDING | APPROVED_DELETED | REJECTED
+  resolvedAt        DateTime?
+  createdAt         DateTime  @default(now())
+
+  @@index([shopId, createdAt])
+  @@index([status, createdAt])
+}
+
+model LegalPolicyDoc {
+  id            String   @id @default(cuid())
+  slug          String   @unique // privacy-policy | terms | subscription-terms | refund-policy | cookie-policy | support-contact
+  title         String
+  content       String
+  updatedByName String?
+  updatedAt     DateTime @updatedAt
+}

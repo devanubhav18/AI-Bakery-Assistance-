@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#EFE6D8"/>
+    </linearGradient>
+    <linearGradient id="glaze" x1="200" y1="120" x2="440" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E221D"/>
+      <stop offset="50%" stop-color="#24110E"/>
+      <stop offset="100%" stop-color="#4A2A23"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg1)"/>
+  <ellipse cx="320" cy="316" rx="188" ry="34" fill="#D9CCB9"/>
+  <ellipse cx="320" cy="306" rx="176" ry="28" fill="#FFFFFF" stroke="#C9A24D" stroke-width="2"/>
+  <path d="M180 185 C180 160 460 160 460 185 L460 282 C460 306 180 306 180 282 Z" fill="url(#glaze)"/>
+  <ellipse cx="320" cy="185" rx="140" ry="32" fill="#3B201B" stroke="#C9A24D" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M235 170 C265 148 310 156 320 175 C334 150 385 148 405 172" stroke="#C9A24D" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="320" cy="156" r="14" fill="#5B1A2B"/>
+  <circle cx="320" cy="156" r="6" fill="#C9A24D"/>
+  <path d="M210 218 Q265 232 320 220 T430 218" stroke="#C9A24D" stroke-opacity="0.5" stroke-width="2" fill="none"/>
+  <text x="320" y="378" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#5B1A2B" letter-spacing="1.5">VALRHONA DARK CHOCOLATE ENTREMET</text>
+</svg>

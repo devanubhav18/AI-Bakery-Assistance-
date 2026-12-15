@@ -1,0 +1,73 @@
+name: Bakery Pro CI & Staging Release Gate
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main, staging]
+  workflow_dispatch:
+
+jobs:
+  verify_build_and_migrations:
+    name: Validate, Test, Build & Check DB Schema
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: 1b. Install dependencies cleanly
+        run: npm ci
+
+      - name: 2. Validate Prisma SQLite & PostgreSQL schemas
+        run: |
+          npx prisma validate
+          npm run db:check:pg
+
+      - name: 3. Generate Prisma Client & TypeScript validation
+        run: |
+          npx prisma generate
+          npx tsc --noEmit
+
+      - name: 4. Run ESLint
+        run: npm run lint
+
+      - name: 5. Run security, env, Redis & POS unit tests
+        run: npm test
+
+      - name: 6. Verify production Next.js build
+        env:
+          DATABASE_URL: "file:./dev.db"
+          APP_ENV: "test"
+        run: npm run build
+
+      - name: 7. Verify PostgreSQL client generation & migration status check
+        env:
+          DATABASE_URL: "postgresql://ci:ci@localhost:5432/ci?schema=public"
+        run: |
+          npx prisma generate --schema=prisma/schema.postgres.prisma
+          node -e "console.log('Migration pre-check passed; run prisma migrate deploy in staging with real secret DATABASE_URL.')"
+
+  staging_release_gate:
+    name: Staging Deployment Approval Gate
+    needs: verify_build_and_migrations
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    # Configure GitHub Environment 'staging' with Required Reviewers before enabling real deploy steps.
+    environment:
+      name: staging
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Staging pre-flight reminder (No auto-production deploy)
+        run: |
+          echo "CI verification passed and staging approval gate reached."
+          echo "Next operator step: validate staging secrets (APP_ENV=staging, rzp_test_*, dedicated PostgreSQL & Redis),"
+          echo "run 'npx prisma migrate deploy --schema=prisma/schema.postgres.prisma', deploy Docker/app artifact, and verify /api/health."

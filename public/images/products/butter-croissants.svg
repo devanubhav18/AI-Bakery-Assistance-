@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#FAF7F2"/>
+  <rect x="130" y="135" width="380" height="175" rx="18" fill="#F3EDE2" stroke="#C9A24D" stroke-width="2"/>
+  <ellipse cx="235" cy="222" rx="68" ry="38" transform="rotate(-12 235 222)" fill="#D99B43" stroke="#9C621B" stroke-width="2"/>
+  <ellipse cx="325" cy="224" rx="70" ry="40" fill="#E3A84E" stroke="#9C621B" stroke-width="2"/>
+  <ellipse cx="412" cy="222" rx="68" ry="38" transform="rotate(12 412 222)" fill="#D4923A" stroke="#9C621B" stroke-width="2"/>
+  <path d="M295 190 Q325 215 355 190" stroke="#9C621B" stroke-width="2" fill="none"/>
+  <path d="M290 225 Q325 250 360 225" stroke="#9C621B" stroke-width="2" fill="none"/>
+  <text x="320" y="378" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#5B1A2B" letter-spacing="1.5">CULTURED BUTTER CROISSANT BOX (6 PCS)</text>
+</svg>

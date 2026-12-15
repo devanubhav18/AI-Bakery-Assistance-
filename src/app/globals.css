@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #F5F8FC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #EDF3F9;
+  --bg-section-soft: #E8F0F8;
+  --border-subtle: #DCE5EF;
+  --text-primary: #253344;
+  --text-secondary: #68798B;
+  --text-muted: #8A98A8;
+  --accent-sky: #83C5F2;
+  --accent-sky-strong: #55A9E6;
+  --accent-sky-soft: #E5F4FF;
+  --accent-sky-border: #B8DDF7;
+  --accent-sky-text: #286C9F;
+  --accent-burgundy: #286C9F;
+  --accent-burgundy-hover: #1E5782;
+  --accent-burgundy-soft: #E5F4FF;
+  --accent-gold: #C98268;
+  --accent-gold-soft: #F9EEE9;
+  --nav-bg: #172638;
+  --nav-surface: #20354A;
+  --nav-text: #C8D5E3;
+  --nav-label: #91A5BA;
+  --nav-active-bg: #D9EEFF;
+  --nav-active-text: #173B59;
+  --nav-hover: #294158;
+}
+
+.dark {
+  --bg-canvas: #0E1722;
+  --bg-surface: #152232;
+  --bg-surface-muted: #1C2D42;
+  --bg-section-soft: #19283B;
+  --border-subtle: #263B54;
+  --text-primary: #F1F5F9;
+  --text-secondary: #9FB2C7;
+  --text-muted: #7C92AB;
+  --accent-sky: #83C5F2;
+  --accent-sky-strong: #55A9E6;
+  --accent-sky-soft: #18324C;
+  --accent-sky-border: #2C567E;
+  --accent-sky-text: #83C5F2;
+  --accent-burgundy: #3983BA;
+  --accent-burgundy-hover: #55A9E6;
+  --accent-burgundy-soft: #18324C;
+  --accent-gold: #D9937A;
+  --accent-gold-soft: #2D211D;
+  --nav-bg: #111D2C;
+  --nav-surface: #1A2B3F;
+  --nav-text: #C8D5E3;
+  --nav-label: #91A5BA;
+  --nav-active-bg: #D9EEFF;
+  --nav-active-text: #173B59;
+  --nav-hover: #243950;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-section-soft: var(--bg-section-soft);
+  --color-border-subtle: var(--border-subtle);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-ink-subtle: var(--text-muted);
+  --color-sky: var(--accent-sky);
+  --color-sky-strong: var(--accent-sky-strong);
+  --color-sky-soft: var(--accent-sky-soft);
+  --color-sky-border: var(--accent-sky-border);
+  --color-sky-text: var(--accent-sky-text);
+  --color-burgundy: var(--accent-burgundy);
+  --color-burgundy-hover: var(--accent-burgundy-hover);
+  --color-burgundy-soft: var(--accent-burgundy-soft);
+  --color-gold: var(--accent-gold);
+  --color-gold-soft: var(--accent-gold-soft);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, Cambria, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-burgundy);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-invoice,
+  #printable-invoice * {
+    visibility: visible;
+  }
+  #printable-invoice {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 16px;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  #printable-invoice[data-paper-size="58MM"] {
+    width: 58mm !important;
+    max-width: 58mm !important;
+    padding: 2mm !important;
+  }
+  #printable-invoice[data-paper-size="80MM"] {
+    width: 80mm !important;
+    max-width: 80mm !important;
+    padding: 3mm !important;
+  }
 }

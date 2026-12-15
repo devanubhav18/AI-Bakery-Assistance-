@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#FAF7F2"/>
+  <ellipse cx="320" cy="245" rx="170" ry="86" fill="#E6DDD0"/>
+  <ellipse cx="320" cy="232" rx="156" ry="74" fill="#D29E5A" stroke="#A87434" stroke-width="4"/>
+  <ellipse cx="320" cy="228" rx="136" ry="60" fill="#B87A35"/>
+  <circle cx="275" cy="220" r="24" fill="#5B1A2B"/>
+  <circle cx="275" cy="220" r="14" fill="#B64964"/>
+  <circle cx="330" cy="212" r="26" fill="#461220"/>
+  <circle cx="330" cy="212" r="15" fill="#C45C75"/>
+  <circle cx="372" cy="236" r="22" fill="#5B1A2B"/>
+  <circle cx="372" cy="236" r="12" fill="#B64964"/>
+  <text x="320" y="378" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#5B1A2B" letter-spacing="1.5">SALTED CARAMEL &amp; FIG TART</text>
+</svg>
