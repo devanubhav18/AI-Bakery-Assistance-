@@ -1,3 +1,4 @@
+import { invalidateStaleAiDraftsForShop } from "@/lib/ai/catalogSync";
 import { requireApiSession } from "@/lib/auth";
 import { checkBackendFeatureAccess } from "@/lib/membership";
 import { parsePagination } from "@/lib/pagination";
@@ -5,6 +6,8 @@ import { calculatePosTotals } from "@/lib/posCalculations";
 import { prisma } from "@/lib/prisma";
 import { serializeBillingCounter, serializeInvoice } from "@/lib/serializers";
 import type { DiscountKind, GstTaxType } from "@/types/database";
+
+class InsufficientStockError extends Error {}
 
 export async function GET(request: Request) {
   const auth = await requireApiSession(["OWNER", "MANAGER", "STAFF"]);
@@ -85,6 +88,8 @@ export async function POST(request: Request) {
     notes?: string;
     items?: {
       productId?: string;
+      variantId?: string;
+      variantName?: string;
       title: string;
       description?: string;
       weight?: string;
@@ -189,10 +194,50 @@ export async function POST(request: Request) {
       }
     }
 
+    const variantIds = body.items
+      .map((i) => i.variantId)
+      .filter((id): id is string => Boolean(id));
+
+    const variantMap = new Map<
+      string,
+      {
+        id: string;
+        productId: string;
+        name: string;
+        price: number;
+        trackStock: boolean;
+        stockQty: number;
+      }
+    >();
+
+    if (variantIds.length > 0) {
+      const foundVariants = await prisma.productVariant.findMany({
+        where: { id: { in: variantIds }, shopId },
+        select: {
+          id: true,
+          productId: true,
+          name: true,
+          price: true,
+          trackStock: true,
+          stockQty: true,
+        },
+      });
+      for (const v of foundVariants) variantMap.set(v.id, v);
+      for (const vid of variantIds) {
+        if (!variantMap.has(vid)) {
+          return Response.json(
+            { error: "One or more selected product variants do not belong to this bakery." },
+            { status: 400 }
+          );
+        }
+      }
+    }
+
     const isDraft = body.mode === "DRAFT";
 
     // Check price integrity & stock quantities before transaction
     const qtyByProduct = new Map<string, number>();
+    const qtyByVariant = new Map<string, number>();
     for (const item of body.items) {
       const qty = Math.max(1, Math.round(Number(item.quantity) || 1));
       const unitPrice = Number(item.unitPrice);
@@ -203,13 +248,21 @@ export async function POST(request: Request) {
         );
       }
 
+      const dbVar = item.variantId ? variantMap.get(item.variantId) : undefined;
       if (item.productId) {
         const dbProd = productMap.get(item.productId)!;
+        if (dbVar && dbVar.productId !== dbProd.id) {
+          return Response.json(
+            { error: `Variant "${dbVar.name}" does not belong to "${dbProd.name}".` },
+            { status: 400 }
+          );
+        }
+        const refPrice = dbVar ? dbVar.price : dbProd.price;
         // Staff cannot slash catalog price downward below allowed discount cap unless Owner/Manager
         if (
           auth.session.role === "STAFF" &&
-          dbProd.price > 0 &&
-          unitPrice < dbProd.price * (1 - (shop.staffMaxDiscountPct ?? 10) / 100)
+          refPrice > 0 &&
+          unitPrice < refPrice * (1 - (shop.staffMaxDiscountPct ?? 10) / 100)
         ) {
           return Response.json(
             {
@@ -218,14 +271,29 @@ export async function POST(request: Request) {
             { status: 403 }
           );
         }
-        qtyByProduct.set(
-          dbProd.id,
-          (qtyByProduct.get(dbProd.id) ?? 0) + qty
-        );
+        if (dbVar && dbVar.trackStock) {
+          qtyByVariant.set(dbVar.id, (qtyByVariant.get(dbVar.id) ?? 0) + qty);
+        } else {
+          qtyByProduct.set(
+            dbProd.id,
+            (qtyByProduct.get(dbProd.id) ?? 0) + qty
+          );
+        }
       }
     }
 
     if (!isDraft) {
+      for (const [vid, reqQty] of qtyByVariant.entries()) {
+        const v = variantMap.get(vid)!;
+        if (v.trackStock && v.stockQty < reqQty) {
+          return Response.json(
+            {
+              error: `Insufficient stock for variant "${v.name}": available ${v.stockQty}, requested ${reqQty}.`,
+            },
+            { status: 409 }
+          );
+        }
+      }
       for (const [pid, reqQty] of qtyByProduct.entries()) {
         const p = productMap.get(pid)!;
         if (p.trackStock && p.stockQty < reqQty) {
@@ -303,8 +371,11 @@ export async function POST(request: Request) {
 
     const lineInputs = body.items.map((item) => {
       const dbProd = item.productId ? productMap.get(item.productId) : undefined;
+      const dbVar = item.variantId ? variantMap.get(item.variantId) : undefined;
       return {
         productId: item.productId || undefined,
+        variantId: item.variantId || undefined,
+        variantName: item.variantName?.trim() || dbVar?.name || undefined,
         title: item.title.trim() || dbProd?.name || "Bakery Item",
         description: item.description?.trim() || undefined,
         weight: item.weight?.trim() || undefined,
@@ -315,7 +386,7 @@ export async function POST(request: Request) {
         catalogPrice:
           item.catalogPrice !== undefined
             ? Number(item.catalogPrice)
-            : dbProd?.price,
+            : dbVar?.price ?? dbProd?.price,
         unitCostSnapshot: dbProd?.costPrice ?? undefined,
         itemDiscountAmount: Math.max(0, Number(item.itemDiscountAmount ?? 0) || 0),
         itemGstRate:
@@ -460,7 +531,9 @@ export async function POST(request: Request) {
           ? "WEBSITE"
           : "POS");
 
-    const created = await prisma.$transaction(async (tx) => {
+    let created;
+    try {
+      created = await prisma.$transaction(async (tx) => {
       // Atomic gap-free sequential numbering per bakery, skipping any legacy seed collisions
       let updatedShopSeq = await tx.shop.update({
         where: { id: shopId },
@@ -645,6 +718,8 @@ export async function POST(request: Request) {
             create: calc.lines.map((l) => ({
               shopId,
               productId: l.productId ?? null,
+              variantId: l.variantId ?? null,
+              variantName: l.variantName ?? null,
               title: l.title,
               description: l.description ?? null,
               weight: l.weight ?? null,
@@ -675,15 +750,62 @@ export async function POST(request: Request) {
         include: { counter: true, items: true, payments: true },
       });
 
-      // Atomic stock deduction + movement log for tracked inventory products
+      // Atomic concurrency-safe stock deduction + movement log inside the ACID transaction
       if (!isDraft) {
+        for (const [vid, reqQty] of qtyByVariant.entries()) {
+          const v = variantMap.get(vid)!;
+          if (!v.trackStock) continue;
+          const decVar = await tx.productVariant.updateMany({
+            where: { id: vid, shopId, trackStock: true, stockQty: { gte: reqQty } },
+            data: { stockQty: { decrement: reqQty } },
+          });
+          if (decVar.count === 0) {
+            const latestVar = await tx.productVariant.findFirst({
+              where: { id: vid, shopId },
+              select: { name: true, stockQty: true },
+            });
+            throw new InsufficientStockError(
+              `Insufficient stock for variant "${latestVar?.name ?? v.name}": available ${latestVar?.stockQty ?? 0}, requested ${reqQty}.`
+            );
+          }
+          const updatedVar = await tx.productVariant.findUnique({
+            where: { id: vid },
+            select: { stockQty: true },
+          });
+          await tx.stockMovement.create({
+            data: {
+              shopId,
+              productId: v.productId,
+              variantId: vid,
+              invoiceId: createdInv.id,
+              changeQty: -reqQty,
+              reason: "POS_SALE",
+              balanceAfter: updatedVar?.stockQty ?? 0,
+              actorUserId: auth.session.userId,
+              actorName: auth.session.fullName,
+              note: `Deducted (${v.name}) for ${invoiceNumber}`,
+            },
+          });
+        }
         for (const [pid, reqQty] of qtyByProduct.entries()) {
           const p = productMap.get(pid)!;
           if (!p.trackStock) continue;
-          const nextBal = Math.max(0, p.stockQty - reqQty);
-          await tx.product.update({
+          const decProd = await tx.product.updateMany({
+            where: { id: pid, shopId, trackStock: true, stockQty: { gte: reqQty } },
+            data: { stockQty: { decrement: reqQty } },
+          });
+          if (decProd.count === 0) {
+            const latestProd = await tx.product.findFirst({
+              where: { id: pid, shopId },
+              select: { name: true, stockQty: true },
+            });
+            throw new InsufficientStockError(
+              `Insufficient stock for "${latestProd?.name ?? p.name}": available ${latestProd?.stockQty ?? 0}, requested ${reqQty}.`
+            );
+          }
+          const updatedProd = await tx.product.findUnique({
             where: { id: pid },
-            data: { stockQty: nextBal },
+            select: { stockQty: true },
           });
           await tx.stockMovement.create({
             data: {
@@ -692,7 +814,7 @@ export async function POST(request: Request) {
               invoiceId: createdInv.id,
               changeQty: -reqQty,
               reason: "POS_SALE",
-              balanceAfter: nextBal,
+              balanceAfter: updatedProd?.stockQty ?? 0,
               actorUserId: auth.session.userId,
               actorName: auth.session.fullName,
               note: `Deducted for ${invoiceNumber}`,
@@ -715,6 +837,16 @@ export async function POST(request: Request) {
 
       return createdInv;
     });
+    } catch (err) {
+      if (err instanceof InsufficientStockError) {
+        return Response.json({ error: err.message }, { status: 409 });
+      }
+      throw err;
+    }
+
+    if (!isDraft && (qtyByProduct.size > 0 || qtyByVariant.size > 0)) {
+      await invalidateStaleAiDraftsForShop(shopId);
+    }
 
     return Response.json({ invoice: serializeInvoice(created) }, { status: 201 });
   }

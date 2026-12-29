@@ -359,13 +359,88 @@ export interface ProductImage {
   sortOrder: number;
 }
 
+export interface ProductVariant {
+  id: string;
+  shopId: string;
+  productId: string;
+  name: string;
+  packSize?: string;
+  unit?: string;
+  sku?: string;
+  barcode?: string;
+  mrp?: number;
+  price: number;
+  trackStock: boolean;
+  stockQty: number;
+  lowStockThreshold: number;
+  isDefault: boolean;
+  isAvailable: boolean;
+  sortOrder: number;
+}
+
+export interface UniversalProductVariantPreset {
+  name: string;
+  packSize?: string;
+  unit?: string;
+  sku?: string;
+  barcode?: string;
+  mrp?: number;
+  imageUrl?: string;
+}
+
+export interface UniversalCategoryView {
+  id: string;
+  name: string;
+  slug: string;
+  description?: string;
+  sortOrder: number;
+  isActive: boolean;
+  productCount?: number;
+}
+
+export type UniversalImageStatus = "VERIFIED" | "IMAGE_PENDING";
+
+export interface UniversalProductView {
+  id: string;
+  name: string;
+  brand?: string;
+  description?: string;
+  categoryName: string;
+  imageUrl?: string;
+  imageStatus: UniversalImageStatus;
+  imageSource?: string;
+  imageLicense?: string;
+  imageAttribution?: string;
+  imageSourceUrl?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  barcode?: string;
+  sku?: string;
+  packSize?: string;
+  unit: string;
+  mrp?: number;
+  aliases?: string;
+  variants: UniversalProductVariantPreset[];
+  providerSource: string;
+  externalRefId?: string;
+  isActive: boolean;
+  adoptedInShop?: boolean;
+  shopProductId?: string;
+}
+
 export interface Product {
   id: string;
   shopId: string;
   categoryId: string;
+  masterProductId?: string;
   name: string;
   slug: string;
+  brand?: string;
   sku?: string;
+  barcode?: string;
+  packSize?: string;
+  mrp?: number;
+  aliases?: string;
   description?: string;
   /** Controlled exclusively by bakery owner/staff */
   price: number;
@@ -377,6 +452,10 @@ export interface Product {
   ingredients?: string;
   isAvailable: boolean;
   isCustomOnly: boolean;
+  showInPos?: boolean;
+  showInWhatsapp?: boolean;
+  allowAiImageShare?: boolean;
+  allowAiPriceShare?: boolean;
   leadTimeHours: number;
   trackStock?: boolean;
   stockQty?: number;
@@ -386,6 +465,7 @@ export interface Product {
   externalSource?: WebsitePlatform;
   externalProductId?: string;
   images?: ProductImage[];
+  variants?: ProductVariant[];
 }
 
 export interface OrderItem {
@@ -554,6 +634,8 @@ export interface InvoiceItem {
   shopId: string;
   invoiceId: string;
   productId?: string;
+  variantId?: string;
+  variantName?: string;
   title: string;
   description?: string;
   weight?: string;
@@ -631,6 +713,7 @@ export interface StockMovementView {
   id: string;
   shopId: string;
   productId: string;
+  variantId?: string;
   productName?: string;
   invoiceId?: string;
   changeQty: number;
@@ -665,6 +748,14 @@ export interface WhatsAppMessage {
   sentAt: string;
 }
 
+export interface AiProductMediaAttachment {
+  productId: string;
+  name: string;
+  imageUrl: string;
+  caption: string;
+  priceDisplay?: string | null;
+}
+
 export interface WhatsAppConversation {
   id: string;
   shopId: string;
@@ -678,6 +769,7 @@ export interface WhatsAppConversation {
   aiPaused: boolean;
   pendingAiDraft?: string;
   pendingAiDraftAt?: string;
+  pendingAiMedia?: AiProductMediaAttachment[];
   lastInboundAt?: string;
   unreadCount: number;
   lastMessageAt: string;

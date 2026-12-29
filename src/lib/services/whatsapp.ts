@@ -1,8 +1,15 @@
 import crypto from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { checkAndRecordWhatsAppDispatchPolicy } from "@/lib/ai/cost-analytics";
 import { decryptSecret, encryptSecret, signHmacState } from "@/lib/crypto";
 import { prisma } from "@/lib/prisma";
+import {
+  resolveWhatsAppMediaSource,
+  type ResolvedWhatsAppMedia,
+} from "@/lib/services/whatsappMedia";
 import type { WhatsAppOnboardingMode } from "@/types/database";
+
+export { resolveWhatsAppMediaSource, type ResolvedWhatsAppMedia };
 
 const GRAPH_VERSION = process.env.META_GRAPH_API_VERSION || "v21.0";
 
@@ -10,6 +17,8 @@ export interface WhatsAppSendResult {
   sent: boolean;
   configured: boolean;
   waMessageId?: string;
+  mediaId?: string;
+  skippedReason?: string;
   error?: string;
   missingVars?: string[];
 }
@@ -518,6 +527,231 @@ export async function sendWhatsAppTextMessage(
       sent: false,
       configured: true,
       error: err instanceof Error ? err.message : "Network error sending message.",
+    };
+  }
+}
+
+/**
+ * Sends a real product photograph with caption through Meta WhatsApp Cloud API.
+ * Uses `image.link` for public HTTPS URLs or Meta's `/media` upload API for local `/uploads/` files.
+ */
+export async function sendWhatsAppImageMessage(
+  recipientPhone: string,
+  imageUrl: string,
+  caption: string,
+  options?: {
+    shopId?: string;
+    conversationId?: string;
+    lastInboundAt?: Date | null;
+    messageType?: "FREE_FORM_REPLY" | "UTILITY_TEMPLATE" | "MARKETING_TEMPLATE";
+  }
+): Promise<WhatsAppSendResult> {
+  const mediaSource = resolveWhatsAppMediaSource(imageUrl);
+  if (!mediaSource.ok) {
+    return {
+      sent: false,
+      configured: true,
+      skippedReason: mediaSource.reason,
+      error: mediaSource.reason,
+    };
+  }
+
+  let phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim() || "";
+  let accessToken = process.env.WHATSAPP_ACCESS_TOKEN?.trim() || "";
+  let policyLogData: Awaited<
+    ReturnType<typeof checkAndRecordWhatsAppDispatchPolicy>
+  > | null = null;
+
+  if (options?.shopId) {
+    let effectiveLastInbound = options.lastInboundAt ?? null;
+    if (!effectiveLastInbound && options.conversationId) {
+      const conv = await prisma.whatsAppConversation.findFirst({
+        where: { id: options.conversationId, shopId: options.shopId },
+        select: { lastInboundAt: true },
+      });
+      effectiveLastInbound = conv?.lastInboundAt ?? null;
+    }
+
+    policyLogData = await checkAndRecordWhatsAppDispatchPolicy({
+      shopId: options.shopId,
+      conversationId: options.conversationId,
+      messageType: options.messageType ?? "FREE_FORM_REPLY",
+      lastInboundAt: effectiveLastInbound,
+    });
+    if (!policyLogData.allowed) {
+      return {
+        sent: false,
+        configured: true,
+        error:
+          policyLogData.blockReason || "Blocked by WhatsApp cost control policy.",
+      };
+    }
+
+    const conn = await prisma.whatsAppConnection.findUnique({
+      where: { shopId: options.shopId },
+    });
+    const decrypted = decryptSecret(conn?.accessTokenEnc);
+    if (conn && conn.phoneNumberId && decrypted) {
+      if (conn.tokenExpiresAt && conn.tokenExpiresAt.getTime() < Date.now()) {
+        return {
+          sent: false,
+          configured: true,
+          error: "WhatsApp access token expired. Please reconnect.",
+        };
+      }
+      phoneNumberId = conn.phoneNumberId;
+      accessToken = decrypted;
+    }
+  }
+
+  if (!accessToken || !phoneNumberId) {
+    const missingVars = getWhatsAppMissingEnv();
+    return {
+      sent: false,
+      configured: false,
+      missingVars:
+        missingVars.length > 0
+          ? missingVars
+          : ["WHATSAPP_ACCESS_TOKEN", "WHATSAPP_PHONE_NUMBER_ID"],
+      error:
+        "WhatsApp Cloud API credentials are not configured for this bakery tenant or server .env.",
+    };
+  }
+
+  const baseUrl =
+    process.env.WHATSAPP_API_BASE_URL ||
+    `https://graph.facebook.com/${GRAPH_VERSION}`;
+  const to = normalizeWhatsAppRecipient(recipientPhone);
+  if (!to) {
+    return {
+      sent: false,
+      configured: true,
+      error: "Invalid recipient phone number.",
+    };
+  }
+
+  try {
+    let imagePayload: { id?: string; link?: string; caption?: string };
+    let uploadedMediaId: string | undefined;
+
+    if (mediaSource.mode === "LOCAL_FILE") {
+      let fileBuf: Buffer;
+      try {
+        fileBuf = await readFile(mediaSource.filePath);
+      } catch {
+        return {
+          sent: false,
+          configured: true,
+          skippedReason: "Product image file missing on disk.",
+          error: "Product image file missing on disk.",
+        };
+      }
+      if (fileBuf.length > 5 * 1024 * 1024) {
+        return {
+          sent: false,
+          configured: true,
+          skippedReason: "Product image exceeds WhatsApp 5 MB limit.",
+          error: "Product image exceeds WhatsApp 5 MB limit.",
+        };
+      }
+      const fd = new FormData();
+      fd.append("messaging_product", "whatsapp");
+      fd.append("type", mediaSource.mimeType);
+      fd.append(
+        "file",
+        new Blob([new Uint8Array(fileBuf)], { type: mediaSource.mimeType }),
+        mediaSource.filename
+      );
+
+      const uploadRes = await fetch(`${baseUrl}/${phoneNumberId}/media`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${accessToken}` },
+        body: fd,
+        signal: AbortSignal.timeout(15000),
+      });
+      const uploadJson = (await uploadRes.json()) as {
+        id?: string;
+        error?: { message?: string };
+      };
+      if (!uploadRes.ok || !uploadJson.id) {
+        return {
+          sent: false,
+          configured: true,
+          error:
+            uploadJson.error?.message ||
+            `WhatsApp media upload failed (${uploadRes.status}).`,
+        };
+      }
+      uploadedMediaId = uploadJson.id;
+      imagePayload = {
+        id: uploadedMediaId,
+        caption: caption.slice(0, 1024),
+      };
+    } else {
+      imagePayload = {
+        link: mediaSource.url,
+        caption: caption.slice(0, 1024),
+      };
+    }
+
+    const res = await fetch(`${baseUrl}/${phoneNumberId}/messages`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        messaging_product: "whatsapp",
+        recipient_type: "individual",
+        to,
+        type: "image",
+        image: imagePayload,
+      }),
+      signal: AbortSignal.timeout(12000),
+    });
+
+    const data = (await res.json()) as {
+      messages?: { id: string }[];
+      error?: { message?: string; code?: number };
+    };
+
+    if (!res.ok) {
+      return {
+        sent: false,
+        configured: true,
+        error: data.error?.message || `WhatsApp image API error (${res.status})`,
+      };
+    }
+
+    if (options?.shopId && policyLogData?.allowed) {
+      await prisma.whatsAppUsageLog
+        .create({
+          data: {
+            shopId: options.shopId,
+            conversationId: options.conversationId ?? null,
+            category: policyLogData.category,
+            withinServiceWindow: policyLogData.withinServiceWindow,
+            withinFreeQuota: policyLogData.withinFreeQuota,
+            estimatedCostUsd: policyLogData.estimatedCostUsd,
+            estimatedCostInr: policyLogData.estimatedCostInr,
+            blockedByPolicy: false,
+            waMessageId: data.messages?.[0]?.id ?? null,
+          },
+        })
+        .catch(() => {});
+    }
+
+    return {
+      sent: true,
+      configured: true,
+      waMessageId: data.messages?.[0]?.id,
+      mediaId: uploadedMediaId,
+    };
+  } catch (err) {
+    return {
+      sent: false,
+      configured: true,
+      error: err instanceof Error ? err.message : "Network error sending image.",
     };
   }
 }

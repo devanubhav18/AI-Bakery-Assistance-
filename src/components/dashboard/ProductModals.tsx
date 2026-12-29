@@ -16,9 +16,30 @@ import { Modal } from "@/components/ui/Modal";
 import { DEFAULT_CURRENCY, formatCurrency } from "@/lib/currency";
 import type { Category, Product, ProductImage } from "@/types/database";
 
+export interface ProductVariantFormValue {
+  id?: string;
+  name: string;
+  packSize?: string;
+  unit?: string;
+  sku?: string;
+  barcode?: string;
+  mrp?: number | null;
+  price: number;
+  trackStock?: boolean;
+  stockQty?: number;
+  lowStockThreshold?: number;
+  isDefault?: boolean;
+  isAvailable?: boolean;
+}
+
 export interface ProductFormValues {
   name: string;
   categoryId: string;
+  brand?: string;
+  barcode?: string;
+  packSize?: string;
+  mrp?: number | null;
+  aliases?: string;
   price: number;
   priceOnRequest?: boolean;
   unit: string;
@@ -31,12 +52,17 @@ export interface ProductFormValues {
   description: string;
   isAvailable: boolean;
   isCustomOnly: boolean;
+  showInPos?: boolean;
+  showInWhatsapp?: boolean;
+  allowAiImageShare?: boolean;
+  allowAiPriceShare?: boolean;
   trackStock?: boolean;
   stockQty?: number;
   lowStockThreshold?: number;
   costPrice?: number;
   itemGstRate?: number;
   imageUrls: string[];
+  variants?: ProductVariantFormValue[];
 }
 
 const PRESET_PRODUCT_IMAGES = [
@@ -164,6 +190,18 @@ export function ProductDetailModal({
                 {product.isAvailable ? "Available" : "Paused"}
               </Badge>
               {product.isCustomOnly && <Badge variant="gold">Custom Only</Badge>}
+              <Badge variant={product.showInPos !== false ? "neutral" : "warning"}>
+                {product.showInPos !== false ? "POS: Visible" : "POS: Hidden"}
+              </Badge>
+              <Badge variant={product.showInWhatsapp !== false ? "success" : "warning"}>
+                {product.showInWhatsapp !== false ? "WhatsApp: On" : "WhatsApp: Off"}
+              </Badge>
+              <Badge variant={product.allowAiImageShare !== false ? "neutral" : "warning"}>
+                {product.allowAiImageShare !== false ? "AI Photo: Allowed" : "AI Photo: Off"}
+              </Badge>
+              <Badge variant={product.allowAiPriceShare !== false ? "neutral" : "warning"}>
+                {product.allowAiPriceShare !== false ? "AI Price: Allowed" : "AI Price: Off"}
+              </Badge>
             </div>
 
             <div className="rounded-xl border border-gold/40 bg-gold-soft p-3.5">
@@ -262,6 +300,13 @@ export function ProductFormModal({
   const [categoryId, setCategoryId] = useState(
     initialProduct?.categoryId ?? defaultCategoryId ?? categories[0]?.id ?? ""
   );
+  const [brand, setBrand] = useState(initialProduct?.brand ?? "");
+  const [barcode, setBarcode] = useState(initialProduct?.barcode ?? "");
+  const [packSize, setPackSize] = useState(initialProduct?.packSize ?? "");
+  const [mrp, setMrp] = useState(
+    initialProduct?.mrp !== undefined ? String(initialProduct.mrp) : ""
+  );
+  const [aliases, setAliases] = useState(initialProduct?.aliases ?? "");
   const [price, setPrice] = useState(
     initialProduct ? String(initialProduct.price) : ""
   );
@@ -288,6 +333,18 @@ export function ProductFormModal({
   const [isCustomOnly, setIsCustomOnly] = useState(
     initialProduct?.isCustomOnly ?? false
   );
+  const [showInPos, setShowInPos] = useState(
+    initialProduct?.showInPos ?? true
+  );
+  const [showInWhatsapp, setShowInWhatsapp] = useState(
+    initialProduct?.showInWhatsapp ?? true
+  );
+  const [allowAiImageShare, setAllowAiImageShare] = useState(
+    initialProduct?.allowAiImageShare ?? true
+  );
+  const [allowAiPriceShare, setAllowAiPriceShare] = useState(
+    initialProduct?.allowAiPriceShare ?? true
+  );
   const [trackStock, setTrackStock] = useState(
     initialProduct?.trackStock ?? false
   );
@@ -307,6 +364,27 @@ export function ProductFormModal({
   );
   const [imageUrls, setImageUrls] = useState<string[]>(
     initialProduct?.images?.map((i) => i.url) ?? []
+  );
+  const [variantsDraft, setVariantsDraft] = useState<
+    {
+      name: string;
+      packSize: string;
+      sku: string;
+      barcode: string;
+      mrp: string;
+      price: string;
+      stockQty: string;
+    }[]
+  >(
+    initialProduct?.variants?.map((v) => ({
+      name: v.name,
+      packSize: v.packSize ?? "",
+      sku: v.sku ?? "",
+      barcode: v.barcode ?? "",
+      mrp: v.mrp !== undefined ? String(v.mrp) : "",
+      price: String(v.price),
+      stockQty: String(v.stockQty ?? 0),
+    })) ?? []
   );
   const [newImageUrl, setNewImageUrl] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -386,9 +464,44 @@ export function ProductFormModal({
       return;
     }
 
+    const parsedVariants: ProductVariantFormValue[] = [];
+    for (const v of variantsDraft) {
+      if (!v.name.trim()) continue;
+      const vp = Number.parseFloat(v.price);
+      if (!priceOnRequest && (Number.isNaN(vp) || vp <= 0)) {
+        setErrorMsg(`Variant "${v.name}" requires an owner-set selling price > 0.`);
+        return;
+      }
+      const vMrp = v.mrp.trim() ? Number.parseFloat(v.mrp) : null;
+      parsedVariants.push({
+        name: v.name.trim(),
+        packSize: v.packSize.trim() || undefined,
+        unit: unit.trim(),
+        sku: v.sku.trim() || undefined,
+        barcode: v.barcode.trim() || undefined,
+        mrp: vMrp !== null && Number.isFinite(vMrp) && vMrp >= 0 ? vMrp : null,
+        price: priceOnRequest ? 0 : vp,
+        trackStock,
+        stockQty: Math.max(0, Number.parseInt(v.stockQty || "0", 10) || 0),
+        lowStockThreshold: Math.max(0, Number.parseInt(lowStockThreshold || "5", 10) || 5),
+        isDefault: parsedVariants.length === 0,
+        isAvailable: true,
+      });
+    }
+
+    const parsedMrp = mrp.trim() ? Number.parseFloat(mrp) : null;
+
     onSubmit({
       name: name.trim(),
       categoryId,
+      brand: brand.trim() || undefined,
+      barcode: barcode.trim() || undefined,
+      packSize: packSize.trim() || undefined,
+      mrp:
+        parsedMrp !== null && Number.isFinite(parsedMrp) && parsedMrp >= 0
+          ? parsedMrp
+          : null,
+      aliases: aliases.trim() || undefined,
       price: priceOnRequest ? 0 : parsedPrice,
       priceOnRequest,
       unit: unit.trim(),
@@ -401,6 +514,10 @@ export function ProductFormModal({
       description: description.trim(),
       isAvailable,
       isCustomOnly,
+      showInPos,
+      showInWhatsapp,
+      allowAiImageShare,
+      allowAiPriceShare,
       trackStock,
       stockQty: Math.max(0, Number.parseInt(stockQty || "0", 10) || 0),
       lowStockThreshold: Math.max(
@@ -416,6 +533,7 @@ export function ProductFormModal({
           ? Math.max(0, Number.parseFloat(itemGstRate))
           : undefined,
       imageUrls,
+      variants: parsedVariants,
     });
     onClose();
   };
@@ -529,6 +647,74 @@ export function ProductFormModal({
                 className="mt-1 w-full rounded-xl border border-border-subtle bg-canvas px-3.5 py-2 text-sm text-ink focus:border-burgundy focus:outline-none"
               />
             </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-ink">
+              Brand
+            </label>
+            <input
+              type="text"
+              value={brand}
+              onChange={(e) => setBrand(e.target.value)}
+              placeholder="e.g. Cadbury, Oreo, House Bakery"
+              className="mt-1 w-full rounded-xl border border-border-subtle bg-canvas px-3.5 py-2 text-sm text-ink focus:border-burgundy focus:outline-none"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-ink">
+                Barcode / GTIN
+              </label>
+              <input
+                type="text"
+                value={barcode}
+                onChange={(e) => setBarcode(e.target.value)}
+                placeholder="8901234567890"
+                className="mt-1 w-full rounded-xl border border-border-subtle bg-canvas px-3.5 py-2 text-sm text-ink focus:border-burgundy focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-ink">
+                Pack Size
+              </label>
+              <input
+                type="text"
+                value={packSize}
+                onChange={(e) => setPackSize(e.target.value)}
+                placeholder="50g / 500ml"
+                className="mt-1 w-full rounded-xl border border-border-subtle bg-canvas px-3.5 py-2 text-sm text-ink focus:border-burgundy focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-ink">
+              MRP ({currency}, Reference Only)
+            </label>
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              value={mrp}
+              onChange={(e) => setMrp(e.target.value)}
+              placeholder="Optional printed MRP"
+              className="mt-1 w-full rounded-xl border border-border-subtle bg-canvas px-3.5 py-2 text-sm text-ink focus:border-burgundy focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-ink">
+              Search Aliases (Smart POS)
+            </label>
+            <input
+              type="text"
+              value={aliases}
+              onChange={(e) => setAliases(e.target.value)}
+              placeholder="e.g. dm, dairy, cadbury"
+              className="mt-1 w-full rounded-xl border border-border-subtle bg-canvas px-3.5 py-2 text-sm text-ink focus:border-burgundy focus:outline-none"
+            />
           </div>
 
           <div>
@@ -647,6 +833,113 @@ export function ProductFormModal({
               className="mt-1 w-full rounded-xl border border-border-subtle bg-canvas px-3.5 py-2 text-sm text-ink focus:border-burgundy focus:outline-none"
             />
           </div>
+
+          <div className="sm:col-span-2 space-y-2 rounded-xl border border-border-subtle bg-canvas p-3 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-ink">
+                Pack Variants / Sizes ({variantsDraft.length})
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setVariantsDraft((prev) => [
+                    ...prev,
+                    {
+                      name: "",
+                      packSize: "",
+                      sku: "",
+                      barcode: "",
+                      mrp: "",
+                      price: price || "",
+                      stockQty: "0",
+                    },
+                  ])
+                }
+                className="rounded-lg border border-sky-border bg-sky-soft px-2.5 py-1 font-semibold text-sky-text"
+              >
+                + Add Variant
+              </button>
+            </div>
+            {variantsDraft.map((v, idx) => (
+              <div
+                key={idx}
+                className="grid gap-2 rounded-lg border border-border-subtle bg-surface p-2 sm:grid-cols-6"
+              >
+                <input
+                  type="text"
+                  value={v.name}
+                  onChange={(e) =>
+                    setVariantsDraft((prev) =>
+                      prev.map((row, i) => (i === idx ? { ...row, name: e.target.value } : row))
+                    )
+                  }
+                  placeholder="Variant (e.g. 500g)"
+                  className="rounded-lg border border-border-subtle bg-canvas px-2 py-1 text-ink sm:col-span-2"
+                />
+                <input
+                  type="text"
+                  value={v.barcode}
+                  onChange={(e) =>
+                    setVariantsDraft((prev) =>
+                      prev.map((row, i) => (i === idx ? { ...row, barcode: e.target.value } : row))
+                    )
+                  }
+                  placeholder="Barcode"
+                  className="rounded-lg border border-border-subtle bg-canvas px-2 py-1 text-ink"
+                />
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={v.mrp}
+                  onChange={(e) =>
+                    setVariantsDraft((prev) =>
+                      prev.map((row, i) => (i === idx ? { ...row, mrp: e.target.value } : row))
+                    )
+                  }
+                  placeholder="MRP"
+                  className="rounded-lg border border-border-subtle bg-canvas px-2 py-1 text-ink"
+                />
+                <input
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  value={v.price}
+                  onChange={(e) =>
+                    setVariantsDraft((prev) =>
+                      prev.map((row, i) => (i === idx ? { ...row, price: e.target.value } : row))
+                    )
+                  }
+                  placeholder="Sell Price *"
+                  className="rounded-lg border border-border-subtle bg-canvas px-2 py-1 text-ink"
+                />
+                <div className="flex items-center gap-1">
+                  <input
+                    type="number"
+                    min="0"
+                    value={v.stockQty}
+                    onChange={(e) =>
+                      setVariantsDraft((prev) =>
+                        prev.map((row, i) => (i === idx ? { ...row, stockQty: e.target.value } : row))
+                      )
+                    }
+                    placeholder="Stock"
+                    className="w-full rounded-lg border border-border-subtle bg-canvas px-2 py-1 text-ink"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVariantsDraft((prev) => prev.filter((_, i) => i !== idx))
+                    }
+                    className="rounded px-1.5 py-1 text-rose-600 hover:bg-rose-50"
+                    aria-label="Remove variant"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Product Images */}
@@ -718,31 +1011,90 @@ export function ProductFormModal({
                   >
                     ×
                   </button>
+                  {idx === 0 ? (
+                    <span className="absolute bottom-1 left-1 rounded bg-emerald-700/90 px-1.5 py-0.5 text-[9px] font-bold text-white">
+                      Cover
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setImageUrls((prev) => [
+                          url,
+                          ...prev.filter((u) => u !== url),
+                        ])
+                      }
+                      className="absolute bottom-1 left-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-semibold text-white hover:bg-burgundy"
+                    >
+                      Set Cover
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        <div className="flex flex-wrap gap-5 pt-1 text-xs">
-          <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink">
-            <input
-              type="checkbox"
-              checked={isAvailable}
-              onChange={(e) => setIsAvailable(e.target.checked)}
-              className="h-4 w-4 accent-burgundy"
-            />
-            Available for orders
-          </label>
-          <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink">
-            <input
-              type="checkbox"
-              checked={isCustomOnly}
-              onChange={(e) => setIsCustomOnly(e.target.checked)}
-              className="h-4 w-4 accent-burgundy"
-            />
-            Custom order only
-          </label>
+        <div className="space-y-3 rounded-xl border border-sky-border bg-sky-soft/40 p-3.5 text-xs">
+          <p className="font-semibold text-sky-text">
+            POS, WhatsApp &amp; AI Visibility Controls
+          </p>
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={isAvailable}
+                onChange={(e) => setIsAvailable(e.target.checked)}
+                className="h-4 w-4 accent-burgundy"
+              />
+              Enable Product (Active)
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={showInPos}
+                onChange={(e) => setShowInPos(e.target.checked)}
+                className="h-4 w-4 accent-burgundy"
+              />
+              Show in POS
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={showInWhatsapp}
+                onChange={(e) => setShowInWhatsapp(e.target.checked)}
+                className="h-4 w-4 accent-burgundy"
+              />
+              Show in WhatsApp
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={allowAiImageShare}
+                onChange={(e) => setAllowAiImageShare(e.target.checked)}
+                className="h-4 w-4 accent-burgundy"
+              />
+              Allow AI to share image
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={allowAiPriceShare}
+                onChange={(e) => setAllowAiPriceShare(e.target.checked)}
+                className="h-4 w-4 accent-burgundy"
+              />
+              Allow AI to share price
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={isCustomOnly}
+                onChange={(e) => setIsCustomOnly(e.target.checked)}
+                className="h-4 w-4 accent-burgundy"
+              />
+              Custom order only
+            </label>
+          </div>
         </div>
 
         <div className="flex items-center justify-end gap-2.5 border-t border-border-subtle pt-4">

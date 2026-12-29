@@ -89,6 +89,10 @@ export async function POST(
     data: {
       pendingAiDraft: aiRes.reply,
       pendingAiDraftAt: new Date(),
+      pendingAiMediaJson:
+        aiRes.mediaAttachments && aiRes.mediaAttachments.length > 0
+          ? JSON.stringify(aiRes.mediaAttachments)
+          : null,
       ...(aiRes.customCakeIntentDetected || aiRes.humanHandoverRequested
         ? { status: "WAITING_FOR_OWNER", aiPaused: true }
         : {}),
@@ -102,6 +106,7 @@ export async function POST(
   return Response.json({
     configured: true,
     draft: aiRes.reply,
+    mediaAttachments: aiRes.mediaAttachments ?? [],
     customCakeIntentDetected: aiRes.customCakeIntentDetected,
     conversation: serializeConversation(updated),
   });

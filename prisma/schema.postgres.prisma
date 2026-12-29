@@ -166,6 +166,7 @@ model Shop {
   customers             Customer[]
   categories            Category[]
   products              Product[]
+  productVariants       ProductVariant[]
   productImages         ProductImage[]
   orders                Order[]
   orderItems            OrderItem[]
@@ -299,12 +300,18 @@ model Category {
 // -----------------------------------------------------------------------------
 
 model Product {
-  id            String   @id @default(cuid())
-  shopId        String
-  categoryId    String
-  name          String
-  slug          String
-  sku           String?
+  id                String   @id @default(cuid())
+  shopId            String
+  categoryId        String
+  masterProductId   String?
+  name              String
+  slug              String
+  brand             String?
+  sku               String?
+  barcode           String?
+  packSize          String?
+  mrp               Float?
+  aliases           String?
   description       String?
   price             Float
   priceOnRequest    Boolean  @default(false)
@@ -315,6 +322,10 @@ model Product {
   ingredients       String?
   isAvailable       Boolean  @default(true)
   isCustomOnly      Boolean  @default(false)
+  showInPos         Boolean  @default(true)
+  showInWhatsapp    Boolean  @default(true)
+  allowAiImageShare Boolean  @default(true)
+  allowAiPriceShare Boolean  @default(true)
   leadTimeHours     Int      @default(24)
   trackStock        Boolean  @default(false)
   stockQty          Int      @default(0)
@@ -326,14 +337,19 @@ model Product {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
-  shop           Shop            @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  category       Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  shop           Shop              @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  category       Category          @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  masterProduct  UniversalProduct? @relation(fields: [masterProductId], references: [id], onDelete: SetNull)
   images         ProductImage[]
+  variants       ProductVariant[]
   orderItems     OrderItem[]
   stockMovements StockMovement[]
 
   @@unique([shopId, slug])
   @@index([shopId, categoryId])
+  @@index([shopId, barcode])
+  @@index([shopId, sku])
+  @@index([masterProductId])
   @@index([shopId, externalSource, externalProductId])
 }
 
@@ -594,6 +610,8 @@ model InvoiceItem {
   shopId           String
   invoiceId        String
   productId        String?
+  variantId        String?
+  variantName      String?
   title            String
   description      String?
   weight           String?
@@ -630,6 +648,7 @@ model WhatsAppConversation {
   aiPaused              Boolean   @default(false)
   pendingAiDraft        String?
   pendingAiDraftAt      DateTime?
+  pendingAiMediaJson    String?
   lastInboundAt         DateTime?
   participantProfilePic String?
   unreadCount           Int       @default(0)
@@ -1049,6 +1068,7 @@ model StockMovement {
   id           String   @id @default(cuid())
   shopId       String
   productId    String
+  variantId    String?
   invoiceId    String?
   changeQty    Int
   reason       String   // POS_SALE | REFUND_RESTORE | MANUAL_ADJUST | RESTOCK
@@ -1422,4 +1442,84 @@ model LegalPolicyDoc {
   content       String
   updatedByName String?
   updatedAt     DateTime @updatedAt
+}
+
+// -----------------------------------------------------------------------------
+// 22. Phase 13–14: Smart POS 2.0 — Universal Product Library & Variants
+// -----------------------------------------------------------------------------
+
+model UniversalCategory {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model UniversalProduct {
+  id               String   @id @default(cuid())
+  name             String
+  brand            String?
+  description      String?
+  categoryName     String
+  imageUrl         String?
+  imageStatus      String   @default("IMAGE_PENDING") // VERIFIED | IMAGE_PENDING
+  imageSource      String?
+  imageLicense     String?
+  imageAttribution String?
+  imageSourceUrl   String?
+  imageWidth       Int?
+  imageHeight      Int?
+  barcode          String?  @unique
+  sku              String?
+  packSize         String?
+  unit             String   @default("item")
+  mrp              Float?
+  aliases          String?
+  variantsJson     String?  // Optional JSON list of standard pack variants
+  providerSource   String   @default("INTERNAL_CATALOG") // INTERNAL_CATALOG | GS1_DATAKART | CUSTOM_MASTER
+  externalRefId    String?
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  shopProducts Product[]
+
+  @@index([categoryName, isActive])
+  @@index([imageStatus, isActive])
+  @@index([brand])
+  @@index([name])
+}
+
+model ProductVariant {
+  id                String   @id @default(cuid())
+  shopId            String
+  productId         String
+  name              String
+  packSize          String?
+  unit              String?
+  sku               String?
+  barcode           String?
+  mrp               Float?
+  price             Float
+  trackStock        Boolean  @default(false)
+  stockQty          Int      @default(0)
+  lowStockThreshold Int      @default(5)
+  isDefault         Boolean  @default(false)
+  isAvailable       Boolean  @default(true)
+  sortOrder         Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  shop    Shop    @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, productId])
+  @@index([shopId, barcode])
+  @@index([shopId, sku])
 }

@@ -1,0 +1,5461 @@
+{
+  "categories": [
+    {
+      "name": "Chips & Crisps",
+      "slug": "chips-and-crisps",
+      "sortOrder": 1,
+      "description": "Lay's potato chips, Uncle Chipps, Bingo Mad Angles, Balaji Wafers & Pringles."
+    },
+    {
+      "name": "Kurkure & Extruded Snacks",
+      "slug": "kurkure-and-extruded-snacks",
+      "sortOrder": 2,
+      "description": "Kurkure Masala Munch, Green Chutney, Chilli Chatka, Bingo Tedhe Medhe, TakaTak & Popcorn."
+    },
+    {
+      "name": "Biscuits & Cookies",
+      "slug": "biscuits-and-cookies",
+      "sortOrder": 3,
+      "description": "Parle-G, Good Day, Marie Gold, Bourbon, Milk Bikis, 50-50, Oreo, Hide & Seek, Monaco & KrackJack."
+    },
+    {
+      "name": "Namkeen & Mixtures",
+      "slug": "namkeen-and-mixtures",
+      "sortOrder": 4,
+      "description": "Haldiram Aloo Bhujia, Khatta Meetha, Moong Dal, Navrattan Mix, Bikaji Bhujia & Peanuts."
+    },
+    {
+      "name": "Chocolates",
+      "slug": "chocolates",
+      "sortOrder": 5,
+      "description": "Dairy Milk, Silk, KitKat, 5 Star, Perk, Munch, Gems, Nutties, Amul Dark & Compound."
+    },
+    {
+      "name": "Candies & Toffees",
+      "slug": "candies-and-toffees",
+      "sortOrder": 6,
+      "description": "Happydent, Center Fresh, Mentos, Pulse Candy, Alpenliebe & Cadbury Choclairs."
+    },
+    {
+      "name": "Wafers",
+      "slug": "wafers",
+      "sortOrder": 7,
+      "description": "Britannia Treat Creme Wafers, Gone Mad Choco Wafer Rolls & Pickwick Wafers."
+    },
+    {
+      "name": "Cakes & Bakery Snacks",
+      "slug": "cakes-and-bakery-snacks",
+      "sortOrder": 8,
+      "description": "Fresh cakes, pastries, cupcakes, muffins, brownies, donuts, puffs & baked patties."
+    },
+    {
+      "name": "Rusk & Toast",
+      "slug": "rusk-and-toast",
+      "sortOrder": 9,
+      "description": "Britannia Toastea Rusk, Milk Rusk, Crispy Khari, White Bread & Ladi Pav."
+    },
+    {
+      "name": "Cold Drinks & Beverages",
+      "slug": "cold-drinks-and-beverages",
+      "sortOrder": 10,
+      "description": "Coca-Cola, Thums Up, Sprite, Fanta, Limca, Maaza, Slice, Real Juice, Bisleri & Energy Drinks."
+    },
+    {
+      "name": "Bakery Accessories",
+      "slug": "bakery-accessories",
+      "sortOrder": 11,
+      "description": "Birthday candles, number candles, cake toppers, sparklers, sprinkles, cake boxes, boards & balloons."
+    },
+    {
+      "name": "Packaged Dairy and Spreads",
+      "slug": "packaged-dairy-and-spreads",
+      "sortOrder": 12,
+      "description": "Amul & Mother Dairy Milk, Butter, Paneer, Cheese, Fresh Cream, Milkmaid, Peanut Butter, Honey, Mayo & Jam."
+    },
+    {
+      "name": "Dry Fruits & Nuts",
+      "slug": "dry-fruits-and-nuts",
+      "sortOrder": 13,
+      "description": "Almonds, Cashews, Dates, Raisins, Pistachios, Walnuts, Figs, Makhana, Chia & Pumpkin Seeds."
+    }
+  ],
+  "products": [
+    {
+      "id": "univ_dairy_milk",
+      "name": "Cadbury Dairy Milk",
+      "brand": "Cadbury",
+      "description": "Classic Indian Cadbury Dairy Milk creamy chocolate bar.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/univ_dairy_milk_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "7622210410511",
+      "sku": "SKU-DAIRY_MILK",
+      "packSize": "110g",
+      "unit": "bar",
+      "mrp": 125,
+      "aliases": "dairy milk,cadbury,milk chocolate,dm,dairy",
+      "variants": [
+        {
+          "name": "Dairy Milk Family Pack 110g",
+          "packSize": "110g",
+          "unit": "bar",
+          "mrp": 125,
+          "imageUrl": "/images/universal/univ_dairy_milk_ai.jpg"
+        },
+        {
+          "name": "Dairy Milk Classic 48g",
+          "packSize": "48g",
+          "unit": "bar",
+          "mrp": 45
+        },
+        {
+          "name": "Dairy Milk Bar 24g",
+          "packSize": "24g",
+          "unit": "bar",
+          "barcode": "7622210410511",
+          "mrp": 20
+        },
+        {
+          "name": "Dairy Milk Mini 13.2g",
+          "packSize": "13.2g",
+          "unit": "bar",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_dairy_milk_silk",
+      "name": "Cadbury Dairy Milk Silk",
+      "brand": "Cadbury",
+      "description": "Smooth creamy Cadbury Dairy Milk Silk chocolate bar.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/univ_dairy_milk_silk__v3.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": "https://world.openfoodfacts.org/product/7622202233975",
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "7622202233975",
+      "sku": "SKU-DAIRY_MILK_SILK",
+      "packSize": "60g",
+      "unit": "bar",
+      "mrp": 90,
+      "aliases": "silk,dairy milk silk,cadbury silk,bubbly",
+      "variants": [
+        {
+          "name": "Dairy Milk Silk Plain 60g",
+          "packSize": "60g",
+          "unit": "bar",
+          "barcode": "7622202233975",
+          "mrp": 90,
+          "imageUrl": "/images/universal/univ_dairy_milk_silk__v3.jpg"
+        },
+        {
+          "name": "Dairy Milk Silk Bubbly 50g",
+          "packSize": "50g",
+          "unit": "bar",
+          "barcode": "8901233034300",
+          "mrp": 100
+        },
+        {
+          "name": "Dairy Milk Silk Roast Almond 52g",
+          "packSize": "52g",
+          "unit": "bar",
+          "barcode": "7622202326172",
+          "mrp": 95
+        },
+        {
+          "name": "Dairy Milk Silk Family Bar 150g",
+          "packSize": "150g",
+          "unit": "bar",
+          "mrp": 210
+        }
+      ]
+    },
+    {
+      "id": "univ_dairy_milk_crackle",
+      "name": "Cadbury Dairy Milk Crackle",
+      "brand": "Cadbury",
+      "description": "Crispy rice-crisp milk chocolate bar.",
+      "categoryName": "Chocolates",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "7622202815096",
+      "sku": "SKU-DAIRY_MILK_CRACKLE",
+      "packSize": "36g",
+      "unit": "bar",
+      "mrp": 50,
+      "aliases": "crackle,dairy milk crackle,roast almond,fruit and nut",
+      "variants": [
+        {
+          "name": "Crackle 36g",
+          "packSize": "36g",
+          "unit": "bar",
+          "mrp": 50
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_chocolate",
+      "name": "Amul Dark Chocolate (55% Rich Cocoa)",
+      "brand": "Amul",
+      "description": "Crisp uncreased Amul 55% rich cocoa dark chocolate bar.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/univ_amul_dark_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901262070454",
+      "sku": "SKU-AMUL_CHOCOLATE",
+      "packSize": "150g",
+      "unit": "bar",
+      "mrp": 200,
+      "aliases": "dark chocolate,amul dark chocolate,amul chocolate,55% cocoa,amul bitter",
+      "variants": [
+        {
+          "name": "Amul Dark Chocolate 55% 150g",
+          "packSize": "150g",
+          "unit": "bar",
+          "barcode": "8901262070454",
+          "mrp": 200,
+          "imageUrl": "/images/universal/univ_amul_dark_ai.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_deep_chocolate",
+      "name": "Deep Dark Chocolate (70% Intense Cocoa)",
+      "brand": "Artisan Dark",
+      "description": "Rich 70% deep dark cocoa chocolate bar stocked at bakery and retail counters.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/univ_deep_chocolate_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-DEEP_CHOCOLATE",
+      "packSize": "100g",
+      "unit": "bar",
+      "mrp": 150,
+      "aliases": "deep chocolate,deep dark chocolate,70% dark chocolate,intense dark",
+      "variants": [
+        {
+          "name": "Deep Dark 70% Bar 100g",
+          "packSize": "100g",
+          "unit": "bar",
+          "mrp": 150,
+          "imageUrl": "/images/universal/univ_deep_chocolate_ai.jpg"
+        },
+        {
+          "name": "Deep Dark 70% Mini 50g",
+          "packSize": "50g",
+          "unit": "bar",
+          "mrp": 80
+        }
+      ]
+    },
+    {
+      "id": "univ_dark_chocolate_compound",
+      "name": "Dark Chocolate Baking Compound Slab",
+      "brand": "Morde / Bakery Essentials",
+      "description": "Essential Indian bakery dark chocolate compound slab for cakes, ganache & brownies.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/univ_dark_chocolate_compound_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-DARK_CHOCOLATE_COMPOUND",
+      "packSize": "400g",
+      "unit": "slab",
+      "mrp": 165,
+      "aliases": "dark chocolate compound,morde compound,cooking chocolate,ganache slab,dark chocolate",
+      "variants": [
+        {
+          "name": "500g Bakery Block",
+          "packSize": "500g",
+          "unit": "slab",
+          "mrp": 195
+        }
+      ]
+    },
+    {
+      "id": "univ_nutties",
+      "name": "Cadbury Nutties Chocolate",
+      "brand": "Cadbury",
+      "description": "Crunchy roasted cashew centres coated in smooth Cadbury milk chocolate.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/cand_nutties.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": "https://world.openfoodfacts.org/product/7622202335488",
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "7622202335488",
+      "sku": "SKU-NUTTIES",
+      "packSize": "30g",
+      "unit": "box",
+      "mrp": 45,
+      "aliases": "nutties,cadbury nutties,cashew chocolate,chocolate balls",
+      "variants": [
+        {
+          "name": "Nutties 30g Box",
+          "packSize": "30g",
+          "unit": "box",
+          "barcode": "7622202335488",
+          "mrp": 45,
+          "imageUrl": "/images/universal/cand_nutties.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_choki_choki",
+      "name": "Choki Choki XL Choco Milk",
+      "brand": "Mayora",
+      "description": "Popular Indian choco-milk creamy treat sticks.",
+      "categoryName": "Chocolates",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8907459000631",
+      "sku": "SKU-CHOKI_CHOKI",
+      "packSize": "45g",
+      "unit": "pack",
+      "mrp": 30,
+      "aliases": "choki choki,choco stick,chocolate paste,mayora",
+      "variants": [
+        {
+          "name": "Single Stick ₹5",
+          "packSize": "9g",
+          "unit": "piece",
+          "mrp": 5
+        },
+        {
+          "name": "Choki Choki XL Pack",
+          "packSize": "45g",
+          "unit": "pack",
+          "mrp": 30
+        }
+      ]
+    },
+    {
+      "id": "univ_bournville",
+      "name": "Cadbury Bournville Dark Chocolate",
+      "brand": "Cadbury",
+      "description": "Cadbury Bournville rich cocoa dark chocolate bar.",
+      "categoryName": "Chocolates",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "7622202030727",
+      "sku": "SKU-BOURNVILLE",
+      "packSize": "80g",
+      "unit": "bar",
+      "mrp": 140,
+      "aliases": "bournville,dark chocolate,cadbury dark chocolate,70% dark",
+      "variants": [
+        {
+          "name": "Bournville 50% Dark 80g",
+          "packSize": "80g",
+          "unit": "bar",
+          "barcode": "7622202030727",
+          "mrp": 140
+        }
+      ]
+    },
+    {
+      "id": "univ_5_star",
+      "name": "Cadbury 5 Star",
+      "brand": "Cadbury",
+      "description": "Caramel and nougat chocolate bar.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/univ_5_star.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": "https://world.openfoodfacts.org/product/8901233020273",
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901233020273",
+      "sku": "SKU-5_STAR",
+      "packSize": "22g",
+      "unit": "bar",
+      "mrp": 20,
+      "aliases": "5 star,five star,5star,cadbury 5 star",
+      "variants": [
+        {
+          "name": "5 Star 22g Pack",
+          "packSize": "22g",
+          "unit": "bar",
+          "barcode": "8901233020273",
+          "mrp": 20,
+          "imageUrl": "/images/universal/univ_5_star.jpg"
+        },
+        {
+          "name": "5 Star 21g Pack",
+          "packSize": "21g",
+          "unit": "bar",
+          "mrp": 10
+        },
+        {
+          "name": "5 Star 40g Pack",
+          "packSize": "40g",
+          "unit": "bar",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_kitkat",
+      "name": "Nestle KitKat Wafer Chocolate",
+      "brand": "Nestle",
+      "description": "Crispy wafer fingers covered in chocolate.",
+      "categoryName": "Chocolates",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "4901059046345",
+      "sku": "SKU-KITKAT",
+      "packSize": "37.3g",
+      "unit": "bar",
+      "mrp": 40,
+      "aliases": "kitkat,kit kat,nestle wafer,chocolate wafer",
+      "variants": [
+        {
+          "name": "KitKat 2-Finger 18g",
+          "packSize": "18g",
+          "unit": "bar",
+          "mrp": 10
+        },
+        {
+          "name": "KitKat 3-Finger 37.3g",
+          "packSize": "37.3g",
+          "unit": "bar",
+          "mrp": 20
+        },
+        {
+          "name": "KitKat 4-Finger 38.5g",
+          "packSize": "38.5g",
+          "unit": "bar",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_perk",
+      "name": "Cadbury Perk",
+      "brand": "Cadbury",
+      "description": "Light glucose wafer bar dipped in milk chocolate.",
+      "categoryName": "Chocolates",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "7622202336058",
+      "sku": "SKU-PERK",
+      "packSize": "13g",
+      "unit": "bar",
+      "mrp": 10,
+      "aliases": "perk,cadbury perk,wafer chocolate",
+      "variants": [
+        {
+          "name": "Perk Single 13g",
+          "packSize": "13g",
+          "unit": "bar",
+          "mrp": 5
+        },
+        {
+          "name": "Perk Double 28g",
+          "packSize": "28g",
+          "unit": "bar",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_munch",
+      "name": "Nestle Munch",
+      "brand": "Nestle",
+      "description": "Crunchy wafer bar coated with cocoa.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/univ_munch__v2.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": "https://world.openfoodfacts.org/product/0941458905571",
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "0941458905571",
+      "sku": "SKU-MUNCH",
+      "packSize": "14g",
+      "unit": "bar",
+      "mrp": 10,
+      "aliases": "munch,nestle munch,crunchy wafer",
+      "variants": [
+        {
+          "name": "Munch ₹10 Pack 14g",
+          "packSize": "14g",
+          "unit": "bar",
+          "mrp": 10,
+          "imageUrl": "/images/universal/univ_munch__v2.jpg"
+        },
+        {
+          "name": "Munch 10g Pack",
+          "packSize": "10g",
+          "unit": "bar",
+          "mrp": 5
+        },
+        {
+          "name": "Munch Maha 28g",
+          "packSize": "28g",
+          "unit": "bar",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_gems",
+      "name": "Cadbury Gems",
+      "brand": "Cadbury",
+      "description": "Colourful candy-coated milk chocolate buttons.",
+      "categoryName": "Chocolates",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "7622201798260",
+      "sku": "SKU-GEMS",
+      "packSize": "23.7g",
+      "unit": "pack",
+      "mrp": 20,
+      "aliases": "gems,cadbury gems,chocolate buttons",
+      "variants": [
+        {
+          "name": "Gems 8g Mini Pack",
+          "packSize": "8g",
+          "unit": "pack",
+          "mrp": 5
+        },
+        {
+          "name": "Gems ₹10 Pack 10.6g",
+          "packSize": "10.6g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "Gems More Chocolaty 23.7g",
+          "packSize": "23.7g",
+          "unit": "pack",
+          "barcode": "7622201798260",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_fuse",
+      "name": "Cadbury Fuse",
+      "brand": "Cadbury",
+      "description": "Crunchy peanuts & caramel fudge coated in milk chocolate.",
+      "categoryName": "Chocolates",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "7622202325250",
+      "sku": "SKU-FUSE",
+      "packSize": "45g",
+      "unit": "bar",
+      "mrp": 45,
+      "aliases": "fuse,cadbury fuse,peanut chocolate",
+      "variants": [
+        {
+          "name": "Fuse 24g Bar",
+          "packSize": "24g",
+          "unit": "bar",
+          "mrp": 25
+        },
+        {
+          "name": "Fuse 45g Bar",
+          "packSize": "45g",
+          "unit": "bar",
+          "mrp": 45
+        }
+      ]
+    },
+    {
+      "id": "univ_milkybar",
+      "name": "Nestle Milkybar",
+      "brand": "Nestle",
+      "description": "Creamy Nestle white chocolate & Milkybar Choo treat.",
+      "categoryName": "Chocolates",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901058028935",
+      "sku": "SKU-MILKYBAR",
+      "packSize": "25g",
+      "unit": "bar",
+      "mrp": 20,
+      "aliases": "milkybar,milky bar,white chocolate,milkybar choo",
+      "variants": [
+        {
+          "name": "Milkybar Choo Classic",
+          "packSize": "10g",
+          "unit": "pack",
+          "barcode": "8901058028935",
+          "mrp": 10
+        },
+        {
+          "name": "Milkybar White Chocolate 25g",
+          "packSize": "25g",
+          "unit": "bar",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_snickers",
+      "name": "Snickers Chocolate Bar",
+      "brand": "Mars",
+      "description": "Milk chocolate packed with roasted peanuts, caramel and nougat.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/univ_snickers_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "0040000524311",
+      "sku": "SKU-SNICKERS",
+      "packSize": "45g",
+      "unit": "bar",
+      "mrp": 50,
+      "aliases": "snickers,peanut chocolate bar",
+      "variants": [
+        {
+          "name": "Snickers 45g",
+          "packSize": "45g",
+          "unit": "bar",
+          "barcode": "0040000524311",
+          "mrp": 50,
+          "imageUrl": "/images/universal/univ_snickers_ai.jpg"
+        },
+        {
+          "name": "Snickers 22g",
+          "packSize": "22g",
+          "unit": "bar",
+          "mrp": 25
+        }
+      ]
+    },
+    {
+      "id": "univ_mars",
+      "name": "Mars Chocolate Bar",
+      "brand": "Mars",
+      "description": "Caramel & nougat milk chocolate bar.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/univ_mars.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": "https://world.openfoodfacts.org/product/5000159470476",
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "5000159470476",
+      "sku": "SKU-MARS",
+      "packSize": "51g",
+      "unit": "bar",
+      "mrp": 50,
+      "aliases": "mars,mars bar",
+      "variants": [
+        {
+          "name": "Mars Bar 51g",
+          "packSize": "51g",
+          "unit": "bar",
+          "barcode": "5000159470476",
+          "mrp": 50,
+          "imageUrl": "/images/universal/univ_mars.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_ferrero_rocher",
+      "name": "Ferrero Rocher",
+      "brand": "Ferrero",
+      "description": "Crisp hazelnut milk chocolate specialty pack.",
+      "categoryName": "Chocolates",
+      "imageUrl": "/images/universal/univ_ferrero_rocher.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": "https://world.openfoodfacts.org/product/0000980012301",
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "0000980012301",
+      "sku": "SKU-FERRERO_ROCHER",
+      "packSize": "37.5g (3 pcs)",
+      "unit": "box",
+      "mrp": 150,
+      "aliases": "ferrero,rocher,hazelnut gift",
+      "variants": [
+        {
+          "name": "Pack of 3 (T3)",
+          "packSize": "37.5g",
+          "unit": "pack",
+          "barcode": "0000980012301",
+          "mrp": 150,
+          "imageUrl": "/images/universal/univ_ferrero_rocher.jpg"
+        },
+        {
+          "name": "Gift Box (T16)",
+          "packSize": "200g",
+          "unit": "box",
+          "mrp": 550
+        }
+      ]
+    },
+    {
+      "id": "univ_kinder_joy",
+      "name": "Kinder Joy",
+      "brand": "Kinder",
+      "description": "Milky & cocoa cream treat with crispy wafer balls and surprise toy.",
+      "categoryName": "Chocolates",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-KINDER_JOY",
+      "packSize": "20g",
+      "unit": "pack",
+      "mrp": 45,
+      "aliases": "kinder joy,kinder,toy chocolate",
+      "variants": [
+        {
+          "name": "Single Egg 20g",
+          "packSize": "20g",
+          "unit": "pack",
+          "mrp": 45
+        }
+      ]
+    },
+    {
+      "id": "univ_tedhe_medhe",
+      "name": "Bingo! Tedhe Medhe Masala Tadka",
+      "brand": "Bingo!",
+      "description": "Crunchy spiced Indian corn sticks snack.",
+      "categoryName": "Kurkure & Extruded Snacks",
+      "imageUrl": "/images/universal/cand_tedhe.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": "https://world.openfoodfacts.org/product/8909081007163",
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8909081007163",
+      "sku": "SKU-TEDHE_MEDHE",
+      "packSize": "70g",
+      "unit": "pack",
+      "mrp": 20,
+      "aliases": "tedhe medhe,bingo tedhe medhe,kurkure sticks,masala tadka,snack",
+      "variants": [
+        {
+          "name": "Tedhe Medhe ₹20 Pack 70g",
+          "packSize": "70g",
+          "unit": "pack",
+          "barcode": "8909081007163",
+          "mrp": 20,
+          "imageUrl": "/images/universal/cand_tedhe.jpg"
+        },
+        {
+          "name": "Tedhe Medhe ₹10 Pack 30g",
+          "packSize": "30g",
+          "unit": "pack",
+          "barcode": "8901725118938",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_masala_snacks",
+      "name": "Bikaji Bikaneri Bhujia",
+      "brand": "Bikaji",
+      "description": "Authentic spicy Bikaneri bhujia crispy namkeen pouch.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": "/images/universal/univ_masala_snacks_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8905950003434",
+      "sku": "SKU-MASALA_SNACKS",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 55,
+      "aliases": "bikaneri bhujia,bikaji bhujia,bikaji,namkeen",
+      "variants": [
+        {
+          "name": "Bikaji Bhujia 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "barcode": "8905950003434",
+          "mrp": 55,
+          "imageUrl": "/images/universal/univ_masala_snacks_ai.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_kurkure",
+      "name": "Kurkure Masala Munch",
+      "brand": "Kurkure",
+      "description": "India's classic crunchy spiced corn puffs snack.",
+      "categoryName": "Kurkure & Extruded Snacks",
+      "imageUrl": "/images/universal/univ_kurkure_masala_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901491361026",
+      "sku": "SKU-KURKURE",
+      "packSize": "40g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "kurkure,masala munch,snacks",
+      "variants": [
+        {
+          "name": "17g Pack",
+          "packSize": "17g",
+          "unit": "pack",
+          "mrp": 5,
+          "imageUrl": "/images/universal/univ_kurkure_masala_ai.jpg"
+        },
+        {
+          "name": "40g Pack",
+          "packSize": "40g",
+          "unit": "pack",
+          "mrp": 10,
+          "imageUrl": "/images/universal/univ_kurkure_masala_ai.jpg"
+        },
+        {
+          "name": "75g Pack",
+          "packSize": "75g",
+          "unit": "pack",
+          "barcode": "8901491361026",
+          "mrp": 20,
+          "imageUrl": "/images/universal/univ_kurkure_masala_ai.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_kurkure_green_chutney",
+      "name": "Kurkure Green Chutney Style",
+      "brand": "Kurkure",
+      "description": "Zesty Indian mint-coriander green chutney flavoured Kurkure.",
+      "categoryName": "Kurkure & Extruded Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-KURKURE_GREEN_CHUTNEY",
+      "packSize": "36g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "kurkure green chutney,green chutney,rajasthani style,kurkure",
+      "variants": [
+        {
+          "name": "Green Chutney 36g",
+          "packSize": "36g",
+          "unit": "pack",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_kurkure_chilli_chatka",
+      "name": "Kurkure Chilli Chatka",
+      "brand": "Kurkure",
+      "description": "Fiery Indian spiced chilli chatka puffed corn sticks.",
+      "categoryName": "Kurkure & Extruded Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-KURKURE_CHILLI_CHATKA",
+      "packSize": "72g",
+      "unit": "pack",
+      "mrp": 20,
+      "aliases": "kurkure chilli chatka,chilli chatka,green pack kurkure",
+      "variants": [
+        {
+          "name": "Chilli Chatka 72g",
+          "packSize": "72g",
+          "unit": "pack",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_takatak",
+      "name": "Haldiram's TakaTak Chatpata Masala",
+      "brand": "Haldiram's",
+      "description": "Spicy chatpata Indian crunchy corn sticks from Haldiram's.",
+      "categoryName": "Kurkure & Extruded Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-TAKATAK",
+      "packSize": "65g",
+      "unit": "pack",
+      "mrp": 20,
+      "aliases": "takatak,taka tak,haldiram takatak,chatpata masala,sticks snack",
+      "variants": [
+        {
+          "name": "TakaTak ₹10 Pack 30g",
+          "packSize": "30g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "TakaTak ₹20 Pack 65g",
+          "packSize": "65g",
+          "unit": "pack",
+          "mrp": 20
+        },
+        {
+          "name": "TakaTak Family Pack 100g",
+          "packSize": "100g",
+          "unit": "pack",
+          "mrp": 25
+        }
+      ]
+    },
+    {
+      "id": "univ_lays_classic",
+      "name": "Lay's Classic Salted",
+      "brand": "Lay's",
+      "description": "Crisp golden lightly salted Lay's potato chips.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": "/images/universal/univ_lays_classic_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-LAYS_CLASSIC",
+      "packSize": "26g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "lays classic,classic salted,yellow lays,potato chips",
+      "variants": [
+        {
+          "name": "26g Pack",
+          "packSize": "26g",
+          "unit": "pack",
+          "mrp": 10,
+          "imageUrl": "/images/universal/univ_lays_classic_ai.jpg"
+        },
+        {
+          "name": "50g Pack",
+          "packSize": "50g",
+          "unit": "pack",
+          "mrp": 20,
+          "imageUrl": "/images/universal/univ_lays_classic_ai.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_lays_magic_masala",
+      "name": "Lay's India's Magic Masala",
+      "brand": "Lay's",
+      "description": "India's iconic spiced ridged blue Lay's potato chips.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": "/images/universal/univ_lays_magic_masala_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901491000789",
+      "sku": "SKU-LAYS_MAGIC_MASALA",
+      "packSize": "26g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "lays magic masala,blue lays,magic masala,chips",
+      "variants": [
+        {
+          "name": "26g Pack",
+          "packSize": "26g",
+          "unit": "pack",
+          "mrp": 10,
+          "imageUrl": "/images/universal/univ_lays_magic_masala_ai.jpg"
+        },
+        {
+          "name": "50g Pack",
+          "packSize": "50g",
+          "unit": "pack",
+          "barcode": "8901491000789",
+          "mrp": 20,
+          "imageUrl": "/images/universal/univ_lays_magic_masala_ai.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_lays_tomato",
+      "name": "Lay's Spanish Tomato Tango",
+      "brand": "Lay's",
+      "description": "Tangy sweet-spicy tomato flavoured crisp potato chips.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-LAYS_TOMATO",
+      "packSize": "26g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "lays tomato,spanish tomato tango,red lays,chips",
+      "variants": [
+        {
+          "name": "26g Pack",
+          "packSize": "26g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "50g Pack",
+          "packSize": "50g",
+          "unit": "pack",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_bingo",
+      "name": "Bingo! Mad Angles",
+      "brand": "Bingo!",
+      "description": "Crunchy triangular chips in bold Indian masala flavours.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901725198329",
+      "sku": "SKU-BINGO",
+      "packSize": "36g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "bingo,mad angles,achari masti,chips",
+      "variants": [
+        {
+          "name": "Mad Angles 36g",
+          "packSize": "36g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "Mad Angles Achaari Masti 60g",
+          "packSize": "60g",
+          "unit": "pack",
+          "barcode": "8901725198329",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_uncle_chipps",
+      "name": "Uncle Chipps",
+      "brand": "Uncle Chipps",
+      "description": "Classic Indian rippled potato wafers.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901491400008",
+      "sku": "SKU-UNCLE_CHIPPS",
+      "packSize": "30g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "uncle chipps,uncle chips,plain salted,spicy treat",
+      "variants": [
+        {
+          "name": "Spicy Treat 30g",
+          "packSize": "30g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "Plain Salted 50g",
+          "packSize": "50g",
+          "unit": "pack",
+          "barcode": "8901491400008",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_haldirams",
+      "name": "Haldiram's Aloo Bhujia",
+      "brand": "Haldiram's",
+      "description": "Classic Indian Haldiram's Aloo Bhujia spiced potato sev.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": "/images/universal/univ_haldiram_aloo_bhujia_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8904063218124",
+      "sku": "SKU-HALDIRAMS",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 55,
+      "aliases": "haldiram,aloo bhujia,bhujia sev,namkeen",
+      "variants": [
+        {
+          "name": "Aloo Bhujia 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "barcode": "8904063218124",
+          "mrp": 55,
+          "imageUrl": "/images/universal/univ_haldiram_aloo_bhujia_ai.jpg"
+        },
+        {
+          "name": "Aloo Bhujia 55g",
+          "packSize": "55g",
+          "unit": "pack",
+          "mrp": 15
+        }
+      ]
+    },
+    {
+      "id": "univ_haldiram_moong_dal",
+      "name": "Haldiram's Moong Dal",
+      "brand": "Haldiram's",
+      "description": "Light salted crispy yellow moong dal snack.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8904004403732",
+      "sku": "SKU-HALDIRAM_MOONG_DAL",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 55,
+      "aliases": "moong dal,haldiram moong dal,salted dal,namkeen",
+      "variants": [
+        {
+          "name": "Moong Dal 35g",
+          "packSize": "35g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "Moong Dal 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "barcode": "8904004403732",
+          "mrp": 55
+        }
+      ]
+    },
+    {
+      "id": "univ_haldiram_khatta_meetha",
+      "name": "Haldiram's Khatta Meetha Mixture",
+      "brand": "Haldiram's",
+      "description": "Traditional sweet & tangy Indian boondi, sev & peanut mixture.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": "/images/universal/univ_haldiram_khatta_meetha_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8904063231833",
+      "sku": "SKU-HALDIRAM_KHATTA_MEETHA",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 50,
+      "aliases": "khatta meetha,mixture,namkeen,sweet tangy snack",
+      "variants": [
+        {
+          "name": "Khatta Meetha 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "barcode": "8904063231833",
+          "mrp": 50,
+          "imageUrl": "/images/universal/univ_haldiram_khatta_meetha_ai.jpg"
+        },
+        {
+          "name": "Khatta Meetha 400g",
+          "packSize": "400g",
+          "unit": "pack",
+          "mrp": 95
+        }
+      ]
+    },
+    {
+      "id": "univ_haldiram_navrattan",
+      "name": "Haldiram's Navrattan Mix",
+      "brand": "Haldiram's",
+      "description": "Classic spicy multi-grain & nuts Indian Navrattan namkeen mixture.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-HALDIRAM_NAVRATTAN",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 55,
+      "aliases": "navrattan mix,haldiram navrattan,spicy mixture",
+      "variants": [
+        {
+          "name": "Navrattan Mix 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 55
+        }
+      ]
+    },
+    {
+      "id": "univ_masala_peanuts",
+      "name": "Spiced Masala Peanuts",
+      "brand": "Haldiram's",
+      "description": "Crunchy spiced chickpea-coated roasted masala peanuts.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MASALA_PEANUTS",
+      "packSize": "100g",
+      "unit": "pack",
+      "mrp": 30,
+      "aliases": "masala peanuts,tasty nuts,besan coated peanuts,sing bhujia",
+      "variants": [
+        {
+          "name": "Masala Peanuts 100g",
+          "packSize": "100g",
+          "unit": "pack",
+          "mrp": 30
+        }
+      ]
+    },
+    {
+      "id": "univ_salted_peanuts",
+      "name": "Classic Salted Peanuts",
+      "brand": "Haldiram's",
+      "description": "Golden roasted crisp salted peanuts snack pouch.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-SALTED_PEANUTS",
+      "packSize": "100g",
+      "unit": "pack",
+      "mrp": 25,
+      "aliases": "salted peanuts,moongphali,namkeen peanuts",
+      "variants": [
+        {
+          "name": "Salted Peanuts 100g",
+          "packSize": "100g",
+          "unit": "pack",
+          "mrp": 25
+        }
+      ]
+    },
+    {
+      "id": "univ_popcorn",
+      "name": "Act II Packaged Popcorn",
+      "brand": "Act II",
+      "description": "Crispy ready-to-eat butter & cheese popcorn pouch.",
+      "categoryName": "Kurkure & Extruded Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901512562609",
+      "sku": "SKU-POPCORN",
+      "packSize": "30g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "popcorn,act ii,butter popcorn,cheese popcorn",
+      "variants": [
+        {
+          "name": "Butter Savers ₹10 Pack 30g",
+          "packSize": "30g",
+          "unit": "pack",
+          "barcode": "8901512562609",
+          "mrp": 10
+        },
+        {
+          "name": "Instant Butter Delite 90g",
+          "packSize": "90g",
+          "unit": "pack",
+          "mrp": 35
+        }
+      ]
+    },
+    {
+      "id": "univ_potato_chips_generic",
+      "name": "Balaji Simply Salted Potato Wafers",
+      "brand": "Balaji Wafers",
+      "description": "Crisp lightly salted Indian potato wafers.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8906010503512",
+      "sku": "SKU-POTATO_CHIPS_GENERIC",
+      "packSize": "40g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "balaji,crunchex,potato wafers,salted chips",
+      "variants": [
+        {
+          "name": "Crunchex Simply Salted 40g",
+          "packSize": "40g",
+          "unit": "pack",
+          "barcode": "8906010503512",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_banana_chips",
+      "name": "South Indian Salted & Pepper Banana Chips",
+      "brand": "House Bakery / Regional",
+      "description": "Crisp golden coconut-oil fried Nendran banana chips stocked in Indian bakeries.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BANANA_CHIPS",
+      "packSize": "100g",
+      "unit": "pack",
+      "mrp": 45,
+      "aliases": "banana chips,kela wafers,yellow chips",
+      "variants": [
+        {
+          "name": "Banana Chips 100g",
+          "packSize": "100g",
+          "unit": "pack",
+          "mrp": 45
+        },
+        {
+          "name": "Banana Chips 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 85
+        }
+      ]
+    },
+    {
+      "id": "univ_pringles",
+      "name": "Pringles Original Potato Crisps",
+      "brand": "Pringles",
+      "description": "Stackable Pringles Original potato crisps canister (Indian pack).",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "5053990111503",
+      "sku": "SKU-PRINGLES",
+      "packSize": "107g",
+      "unit": "can",
+      "mrp": 120,
+      "aliases": "pringles,original crisps",
+      "variants": [
+        {
+          "name": "Pringles Mini 40g",
+          "packSize": "40g",
+          "unit": "can",
+          "mrp": 50
+        },
+        {
+          "name": "Pringles Original 107g",
+          "packSize": "107g",
+          "unit": "can",
+          "mrp": 120
+        }
+      ]
+    },
+    {
+      "id": "univ_doritos",
+      "name": "Doritos Nacho Cheese",
+      "brand": "Doritos",
+      "description": "Bold nacho cheese corn tortilla chips.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "5900259094704",
+      "sku": "SKU-DORITOS",
+      "packSize": "82.5g",
+      "unit": "pack",
+      "mrp": 50,
+      "aliases": "doritos,nacho chips",
+      "variants": [
+        {
+          "name": "Doritos 44g Pack",
+          "packSize": "44g",
+          "unit": "pack",
+          "mrp": 20
+        },
+        {
+          "name": "Doritos 82.5g Pack",
+          "packSize": "82.5g",
+          "unit": "pack",
+          "barcode": "5900259094704",
+          "mrp": 50
+        }
+      ]
+    },
+    {
+      "id": "univ_parle_g",
+      "name": "Parle-G Original Gluco Biscuits",
+      "brand": "Parle",
+      "description": "Classic sealed Parle-G Original Gluco biscuits.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": "/images/universal/univ_parle_g_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901719255144",
+      "sku": "SKU-PARLE_G",
+      "packSize": "65g",
+      "unit": "pack",
+      "mrp": 5,
+      "aliases": "parle g,parle-g,glucose biscuit",
+      "variants": [
+        {
+          "name": "Parle-G ₹5 Pack 65g",
+          "packSize": "65g",
+          "unit": "pack",
+          "mrp": 5,
+          "imageUrl": "/images/universal/univ_parle_g_ai.jpg"
+        },
+        {
+          "name": "Parle-G 50g Pack",
+          "packSize": "50g",
+          "unit": "pack",
+          "mrp": 5
+        },
+        {
+          "name": "Parle-G ₹10 Pack 100g",
+          "packSize": "100g",
+          "unit": "pack",
+          "barcode": "8901719255144",
+          "mrp": 10
+        },
+        {
+          "name": "Parle-G Family Pack 250g",
+          "packSize": "250g",
+          "unit": "pack",
+          "mrp": 25
+        }
+      ]
+    },
+    {
+      "id": "univ_bourbon",
+      "name": "Britannia Bourbon Biscuits",
+      "brand": "Britannia",
+      "description": "Chocolate creme biscuits dusted with sugar crystals.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": "/images/universal/univ_bourbon.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "3948063139213",
+      "sku": "SKU-BOURBON",
+      "packSize": "150g",
+      "unit": "pack",
+      "mrp": 40,
+      "aliases": "bourbon,chocolate cream biscuit",
+      "variants": [
+        {
+          "name": "Bourbon 150g",
+          "packSize": "150g",
+          "unit": "pack",
+          "barcode": "3948063139213",
+          "mrp": 40,
+          "imageUrl": "/images/universal/univ_bourbon.jpg"
+        },
+        {
+          "name": "Bourbon 120g",
+          "packSize": "120g",
+          "unit": "pack",
+          "mrp": 20
+        },
+        {
+          "name": "Bourbon 60g",
+          "packSize": "60g",
+          "unit": "pack",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_monaco",
+      "name": "Parle Monaco Classic Salted",
+      "brand": "Parle",
+      "description": "Light crispy salted biscuits.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": "/images/universal/univ_monaco.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901719135163",
+      "sku": "SKU-MONACO",
+      "packSize": "400g (8 Packs)",
+      "unit": "pack",
+      "mrp": 80,
+      "aliases": "monaco,salted cracker,parle",
+      "variants": [
+        {
+          "name": "Monaco Value Pack 400g (8 Packs)",
+          "packSize": "400g (8 Packs)",
+          "unit": "pack",
+          "barcode": "8901719135163",
+          "mrp": 80,
+          "imageUrl": "/images/universal/univ_monaco.jpg"
+        },
+        {
+          "name": "Monaco ₹10 Pack 63g",
+          "packSize": "63g",
+          "unit": "pack",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_treat",
+      "name": "Britannia Treat Creme Wafers & Biscuits",
+      "brand": "Britannia",
+      "description": "Crispy cream-filled Treat vanilla & choco wafers.",
+      "categoryName": "Wafers",
+      "imageUrl": "/images/universal/univ_treat.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901063032712",
+      "sku": "SKU-TREAT",
+      "packSize": "55g",
+      "unit": "pack",
+      "mrp": 20,
+      "aliases": "treat,britannia treat,cream wafers,wafers",
+      "variants": [
+        {
+          "name": "Treat Rich Creme Wafers 55g",
+          "packSize": "55g",
+          "unit": "pack",
+          "barcode": "8901063032712",
+          "mrp": 20,
+          "imageUrl": "/images/universal/univ_treat.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_gone_mad",
+      "name": "Gone Mad Choco Wafer Rolls",
+      "brand": "Gone Mad",
+      "description": "Crisp rolled wafers filled with smooth chocolate cream.",
+      "categoryName": "Wafers",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-GONE_MAD",
+      "packSize": "30g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "gone mad,wafer roll,choco wafer stick",
+      "variants": [
+        {
+          "name": "Gone Mad ₹10 Pack 30g",
+          "packSize": "30g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "Gone Mad Jar Pack 150g",
+          "packSize": "150g",
+          "unit": "pack",
+          "mrp": 60
+        }
+      ]
+    },
+    {
+      "id": "univ_pickwick_wafers",
+      "name": "Pickwick Creme Wafer Biscuits",
+      "brand": "Pickwick",
+      "description": "Light layered crisp creme wafer biscuits.",
+      "categoryName": "Wafers",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PICKWICK_WAFERS",
+      "packSize": "75g",
+      "unit": "pack",
+      "mrp": 25,
+      "aliases": "pickwick,wafer biscuits,strawberry wafer,chocolate wafer",
+      "variants": [
+        {
+          "name": "Chocolate Wafers 75g",
+          "packSize": "75g",
+          "unit": "pack",
+          "mrp": 25
+        }
+      ]
+    },
+    {
+      "id": "univ_krackjack",
+      "name": "Parle KrackJack Sweet & Salty",
+      "brand": "Parle",
+      "description": "Original Indian sweet and salty crackers.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": "/images/universal/univ_krackjack__v3.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901719135323",
+      "sku": "SKU-KRACKJACK",
+      "packSize": "250g (incl. 50g Extra)",
+      "unit": "pack",
+      "mrp": 40,
+      "aliases": "krackjack,krack jack,sweet salty",
+      "variants": [
+        {
+          "name": "KrackJack 250g (incl. 50g Extra)",
+          "packSize": "250g",
+          "unit": "pack",
+          "barcode": "8901719135323",
+          "mrp": 40,
+          "imageUrl": "/images/universal/univ_krackjack__v3.jpg"
+        },
+        {
+          "name": "KrackJack 60g",
+          "packSize": "60g",
+          "unit": "pack",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_oreo",
+      "name": "Cadbury Oreo Original",
+      "brand": "Oreo",
+      "description": "Crunchy cocoa biscuits filled with smooth vanilla creme.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "0066721000972",
+      "sku": "SKU-OREO",
+      "packSize": "120g",
+      "unit": "pack",
+      "mrp": 35,
+      "aliases": "oreo,oreo original,chocolate cookie,vanilla creme",
+      "variants": [
+        {
+          "name": "Oreo Original 41.75g",
+          "packSize": "41.75g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "Oreo Original 120g",
+          "packSize": "120g",
+          "unit": "pack",
+          "barcode": "0066721000972",
+          "mrp": 35
+        }
+      ]
+    },
+    {
+      "id": "univ_good_day",
+      "name": "Britannia Good Day Butter Cookies",
+      "brand": "Britannia",
+      "description": "Rich crunchy butter cookies from Britannia.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": "/images/universal/univ_good_day_butter_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901063092884",
+      "sku": "SKU-GOOD_DAY",
+      "packSize": "60g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "good day,good day butter,butter cookie,britannia",
+      "variants": [
+        {
+          "name": "Good Day Butter 60g",
+          "packSize": "60g",
+          "unit": "pack",
+          "mrp": 10,
+          "imageUrl": "/images/universal/univ_good_day_butter_ai.jpg"
+        },
+        {
+          "name": "Good Day Butter 250g",
+          "packSize": "250g",
+          "unit": "pack",
+          "barcode": "8901063092884",
+          "mrp": 60,
+          "imageUrl": "/images/universal/univ_good_day_butter_ai.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_good_day_cashew",
+      "name": "Britannia Good Day Cashew Cookies",
+      "brand": "Britannia",
+      "description": "Golden crunchy Britannia Good Day cashew-studded cookies.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-GOOD_DAY_CASHEW",
+      "packSize": "60g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "good day cashew,cashew biscuit,kaju cookie",
+      "variants": [
+        {
+          "name": "Good Day Cashew 60g",
+          "packSize": "60g",
+          "unit": "pack",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_milk_bikis",
+      "name": "Britannia Milk Bikis",
+      "brand": "Britannia",
+      "description": "Classic Indian crunchy milk energy biscuits.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MILK_BIKIS",
+      "packSize": "100g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "milk bikis,milk biscuit,britannia milk",
+      "variants": [
+        {
+          "name": "Milk Bikis 100g",
+          "packSize": "100g",
+          "unit": "pack",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_50_50",
+      "name": "Britannia 50-50 Sweet & Salty",
+      "brand": "Britannia",
+      "description": "Crispy golden sweet and salty snack crackers.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-50_50",
+      "packSize": "70g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "50-50,50 50,sweet salty biscuit,maska chaska",
+      "variants": [
+        {
+          "name": "50-50 70g Pack",
+          "packSize": "70g",
+          "unit": "pack",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_hide_and_seek",
+      "name": "Parle Hide & Seek Choco Chip Cookies",
+      "brand": "Parle",
+      "description": "Moulded chocolate chip cookies.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "6422757913206",
+      "sku": "SKU-HIDE_AND_SEEK",
+      "packSize": "100g",
+      "unit": "pack",
+      "mrp": 30,
+      "aliases": "hide and seek,hide & seek,choco chip cookie",
+      "variants": [
+        {
+          "name": "Hide & Seek 33g",
+          "packSize": "33g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "Hide & Seek 100g",
+          "packSize": "100g",
+          "unit": "pack",
+          "barcode": "6422757913206",
+          "mrp": 30
+        }
+      ]
+    },
+    {
+      "id": "univ_marie_gold",
+      "name": "Britannia Marie Gold",
+      "brand": "Britannia",
+      "description": "Light crispy tea-time Marie biscuits.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901063162648",
+      "sku": "SKU-MARIE_GOLD",
+      "packSize": "60g",
+      "unit": "pack",
+      "mrp": 10,
+      "aliases": "marie gold,marie biscuit",
+      "variants": [
+        {
+          "name": "Marie Gold 60g",
+          "packSize": "60g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "Marie Gold 250g",
+          "packSize": "250g",
+          "unit": "pack",
+          "barcode": "8901063162648",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_dark_fantasy",
+      "name": "Sunfeast Dark Fantasy Choco Fills",
+      "brand": "Sunfeast",
+      "description": "Rich cookie filled with molten chocolate creme.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901725015916",
+      "sku": "SKU-DARK_FANTASY",
+      "packSize": "75g",
+      "unit": "box",
+      "mrp": 35,
+      "aliases": "dark fantasy,choco fills,molten cookie",
+      "variants": [
+        {
+          "name": "Dark Fantasy 75g",
+          "packSize": "75g",
+          "unit": "box",
+          "barcode": "8901725015916",
+          "mrp": 35
+        },
+        {
+          "name": "Dark Fantasy 300g",
+          "packSize": "300g",
+          "unit": "box",
+          "mrp": 140
+        }
+      ]
+    },
+    {
+      "id": "univ_jim_jam",
+      "name": "Britannia Treat Jim Jam",
+      "brand": "Britannia",
+      "description": "Vanilla cream biscuits topped with tangy jam drop.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901063029323",
+      "sku": "SKU-JIM_JAM",
+      "packSize": "138g",
+      "unit": "pack",
+      "mrp": 35,
+      "aliases": "jim jam,jimjam,jam biscuit",
+      "variants": [
+        {
+          "name": "Jim Jam 138g",
+          "packSize": "138g",
+          "unit": "pack",
+          "barcode": "8901063029323",
+          "mrp": 35
+        }
+      ]
+    },
+    {
+      "id": "univ_little_hearts",
+      "name": "Britannia Little Hearts",
+      "brand": "Britannia",
+      "description": "Heart-shaped sugar-glazed crispy puff biscuits.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901063019287",
+      "sku": "SKU-LITTLE_HEARTS",
+      "packSize": "75g",
+      "unit": "pack",
+      "mrp": 20,
+      "aliases": "little hearts,sugar puff biscuit",
+      "variants": [
+        {
+          "name": "Little Hearts 34.5g",
+          "packSize": "34.5g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "Little Hearts 75g",
+          "packSize": "75g",
+          "unit": "pack",
+          "barcode": "8901063019287",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_slice",
+      "name": "Slice Thick Mango Drink",
+      "brand": "Slice",
+      "description": "Thick golden Alphonso mango beverage bottle.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": "/images/universal/univ_slice_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-SLICE",
+      "packSize": "600ml",
+      "unit": "bottle",
+      "mrp": 40,
+      "aliases": "slice,mango slice,tropicana slice",
+      "variants": [
+        {
+          "name": "Slice 600ml",
+          "packSize": "600ml",
+          "unit": "bottle",
+          "mrp": 40,
+          "imageUrl": "/images/universal/univ_slice_ai.jpg"
+        },
+        {
+          "name": "Slice 250ml",
+          "packSize": "250ml",
+          "unit": "bottle",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_coca_cola",
+      "name": "Coca-Cola",
+      "brand": "Coca-Cola",
+      "description": "Chilled carbonated cola beverage.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "9300675001014",
+      "sku": "SKU-COCA_COLA",
+      "packSize": "750ml",
+      "unit": "bottle",
+      "mrp": 40,
+      "aliases": "coke,coca cola,cold drink",
+      "variants": [
+        {
+          "name": "Coca-Cola Can 300ml",
+          "packSize": "300ml",
+          "unit": "can",
+          "mrp": 40
+        },
+        {
+          "name": "Coca-Cola PET Bottle 750ml",
+          "packSize": "750ml",
+          "unit": "bottle",
+          "barcode": "9300675001014",
+          "mrp": 40
+        },
+        {
+          "name": "Coca-Cola Party Bottle 2.25L",
+          "packSize": "2.25L",
+          "unit": "bottle",
+          "mrp": 99
+        }
+      ]
+    },
+    {
+      "id": "univ_thums_up",
+      "name": "Thums Up",
+      "brand": "Thums Up",
+      "description": "India's iconic strong sparkling cola.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901764041259",
+      "sku": "SKU-THUMS_UP",
+      "packSize": "750ml",
+      "unit": "bottle",
+      "mrp": 40,
+      "aliases": "thums up,thumbs up,strong cola",
+      "variants": [
+        {
+          "name": "Thums Up Bottle 250ml",
+          "packSize": "250ml",
+          "unit": "bottle",
+          "mrp": 20
+        },
+        {
+          "name": "Thums Up Can 300ml",
+          "packSize": "300ml",
+          "unit": "can",
+          "barcode": "8901764041259",
+          "mrp": 40
+        },
+        {
+          "name": "Thums Up Bottle 750ml",
+          "packSize": "750ml",
+          "unit": "bottle",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_sprite",
+      "name": "Sprite Lemon-Lime",
+      "brand": "Sprite",
+      "description": "Clear crisp lemon-lime carbonated refresher.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "06746500",
+      "sku": "SKU-SPRITE",
+      "packSize": "750ml",
+      "unit": "bottle",
+      "mrp": 40,
+      "aliases": "sprite,lemon lime soda",
+      "variants": [
+        {
+          "name": "Sprite 250ml",
+          "packSize": "250ml",
+          "unit": "bottle",
+          "mrp": 20
+        },
+        {
+          "name": "Sprite 750ml",
+          "packSize": "750ml",
+          "unit": "bottle",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_fanta",
+      "name": "Fanta Orange (India)",
+      "brand": "Fanta",
+      "description": "Sparkling orange fruit flavoured drink.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-FANTA",
+      "packSize": "750ml",
+      "unit": "bottle",
+      "mrp": 40,
+      "aliases": "fanta,orange cold drink",
+      "variants": [
+        {
+          "name": "Fanta 250ml",
+          "packSize": "250ml",
+          "unit": "bottle",
+          "mrp": 20
+        },
+        {
+          "name": "Fanta 750ml",
+          "packSize": "750ml",
+          "unit": "bottle",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_limca",
+      "name": "Limca Lemon Drink",
+      "brand": "Limca",
+      "description": "Zingy Indian lime-n-lemony refresher.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901764052903",
+      "sku": "SKU-LIMCA",
+      "packSize": "750ml",
+      "unit": "bottle",
+      "mrp": 40,
+      "aliases": "limca,nimbu soda,lime drink",
+      "variants": [
+        {
+          "name": "Limca 250ml Bottle",
+          "packSize": "250ml",
+          "unit": "bottle",
+          "mrp": 20
+        },
+        {
+          "name": "Limca 750ml Bottle",
+          "packSize": "750ml",
+          "unit": "bottle",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_maaza",
+      "name": "Maaza Mango Drink",
+      "brand": "Maaza",
+      "description": "Rich Indian Alphonso mango drink.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "3948764175091",
+      "sku": "SKU-MAAZA",
+      "packSize": "600ml",
+      "unit": "bottle",
+      "mrp": 40,
+      "aliases": "maaza,mango drink,mango juice",
+      "variants": [
+        {
+          "name": "Maaza ₹10 Tetra 135ml",
+          "packSize": "135ml",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "Maaza 600ml Bottle",
+          "packSize": "600ml",
+          "unit": "bottle",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_real_juice",
+      "name": "Real Fruit Power Juice",
+      "brand": "Dabur Real",
+      "description": "India's No. 1 packaged mixed fruit juice tetra pack.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901888040350",
+      "sku": "SKU-REAL_JUICE",
+      "packSize": "1L",
+      "unit": "pack",
+      "mrp": 125,
+      "aliases": "real juice,mixed fruit,dabur real",
+      "variants": [
+        {
+          "name": "Real Mixed Fruit 180ml",
+          "packSize": "180ml",
+          "unit": "pack",
+          "mrp": 20
+        },
+        {
+          "name": "Real Mixed Fruit 1L",
+          "packSize": "1L",
+          "unit": "pack",
+          "barcode": "8901888040350",
+          "mrp": 125
+        }
+      ]
+    },
+    {
+      "id": "univ_packaged_water",
+      "name": "Bisleri Packaged Drinking Water",
+      "brand": "Bisleri",
+      "description": "Sealed chilled packaged drinking water bottle.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PACKAGED_WATER",
+      "packSize": "1L",
+      "unit": "bottle",
+      "mrp": 20,
+      "aliases": "water bottle,bisleri,mineral water",
+      "variants": [
+        {
+          "name": "Bisleri 500ml",
+          "packSize": "500ml",
+          "unit": "bottle",
+          "mrp": 10
+        },
+        {
+          "name": "Bisleri 1L",
+          "packSize": "1L",
+          "unit": "bottle",
+          "mrp": 20
+        },
+        {
+          "name": "Bisleri 2L",
+          "packSize": "2L",
+          "unit": "bottle",
+          "mrp": 35
+        }
+      ]
+    },
+    {
+      "id": "univ_red_bull",
+      "name": "Red Bull Energy Drink",
+      "brand": "Red Bull",
+      "description": "Chilled Red Bull 250ml energy drink can.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "90162909",
+      "sku": "SKU-RED_BULL",
+      "packSize": "250ml",
+      "unit": "can",
+      "mrp": 125,
+      "aliases": "energy drink,red bull",
+      "variants": [
+        {
+          "name": "Red Bull Can 250ml",
+          "packSize": "250ml",
+          "unit": "can",
+          "barcode": "90162909",
+          "mrp": 125
+        }
+      ]
+    },
+    {
+      "id": "univ_pepsi",
+      "name": "Pepsi Cola",
+      "brand": "Pepsi",
+      "description": "Chilled Pepsi soft drink bottle.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8902080104055",
+      "sku": "SKU-PEPSI",
+      "packSize": "750ml",
+      "unit": "bottle",
+      "mrp": 40,
+      "aliases": "pepsi,cola",
+      "variants": [
+        {
+          "name": "Pepsi 250ml",
+          "packSize": "250ml",
+          "unit": "bottle",
+          "mrp": 20
+        },
+        {
+          "name": "Pepsi 750ml",
+          "packSize": "750ml",
+          "unit": "bottle",
+          "barcode": "8902080104055",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_kool",
+      "name": "Amul Kool Flavoured Milk",
+      "brand": "Amul",
+      "description": "Chilled ready-to-drink Amul Kool flavoured milk & cafe.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901262224130",
+      "sku": "SKU-AMUL_KOOL",
+      "packSize": "180ml",
+      "unit": "can",
+      "mrp": 25,
+      "aliases": "amul kool,cold coffee,kesar milk,badam milk",
+      "variants": [
+        {
+          "name": "Amul Kool Cafe 180ml",
+          "packSize": "180ml",
+          "unit": "can",
+          "barcode": "8901262224130",
+          "mrp": 25
+        }
+      ]
+    },
+    {
+      "id": "univ_chocolate_cake",
+      "name": "Chocolate Truffle Cake",
+      "brand": "House Bakery",
+      "description": "Moist chocolate sponge layered with rich dark chocolate truffle ganache.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": "/images/universal/univ_chocolate_cake_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CHOCOLATE_CAKE",
+      "packSize": "500g",
+      "unit": "cake",
+      "mrp": null,
+      "aliases": "chocolate cake,truffle cake,dutch truffle,deep chocolate cake",
+      "variants": [
+        {
+          "name": "Half Kg (500g)",
+          "packSize": "500g",
+          "unit": "cake",
+          "imageUrl": "/images/universal/univ_chocolate_cake_ai.jpg"
+        },
+        {
+          "name": "1 Kg",
+          "packSize": "1kg",
+          "unit": "cake",
+          "imageUrl": "/images/universal/univ_chocolate_cake_ai.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_black_forest_cake",
+      "name": "Black Forest Cake",
+      "brand": "House Bakery",
+      "description": "Whole uncut Indian bakery chocolate sponge, whipped cream, cherries & chocolate curls.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": "/images/universal/univ_black_forest_cake_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BLACK_FOREST_CAKE",
+      "packSize": "500g",
+      "unit": "cake",
+      "mrp": null,
+      "aliases": "black forest,cherry chocolate cake,bf cake",
+      "variants": [
+        {
+          "name": "Half Kg (500g)",
+          "packSize": "500g",
+          "unit": "cake",
+          "imageUrl": "/images/universal/univ_black_forest_cake_ai.jpg"
+        },
+        {
+          "name": "1 Kg",
+          "packSize": "1kg",
+          "unit": "cake",
+          "imageUrl": "/images/universal/univ_black_forest_cake_ai.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_pineapple_cake",
+      "name": "Fresh Cream Pineapple Cake",
+      "brand": "House Bakery",
+      "description": "Vanilla sponge layered with whipped cream, pineapple slices & cherries.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": "/images/universal/univ_pineapple_cake_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PINEAPPLE_CAKE",
+      "packSize": "500g",
+      "unit": "cake",
+      "mrp": null,
+      "aliases": "pineapple cake,eggless pineapple,fruit cake",
+      "variants": [
+        {
+          "name": "Half Kg (500g)",
+          "packSize": "500g",
+          "unit": "cake",
+          "imageUrl": "/images/universal/univ_pineapple_cake_ai.jpg"
+        },
+        {
+          "name": "1 Kg",
+          "packSize": "1kg",
+          "unit": "cake",
+          "imageUrl": "/images/universal/univ_pineapple_cake_ai.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_brownies",
+      "name": "Walnut Chocolate Fudge Brownie",
+      "brand": "House Bakery",
+      "description": "Rich dense chocolate fudge brownie squares.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": "/images/universal/univ_brownies__wm.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Wikimedia Commons",
+      "imageLicense": "CC BY-SA 3.0",
+      "imageAttribution": "Wikimedia Commons (CC BY-SA 3.0)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BROWNIES",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": null,
+      "aliases": "brownie,fudge brownie,deep chocolate brownie",
+      "variants": []
+    },
+    {
+      "id": "univ_donuts",
+      "name": "Chocolate Sprinkles Donut",
+      "brand": "House Bakery",
+      "description": "Whole glazed chocolate doughnut with sprinkles on a white plate.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": "/images/universal/univ_donuts.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Wikimedia Commons",
+      "imageLicense": "CC BY 2.0",
+      "imageAttribution": "Wikimedia Commons (CC BY 2.0)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-DONUTS",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": null,
+      "aliases": "donut,doughnut,chocolate donut",
+      "variants": []
+    },
+    {
+      "id": "univ_bread",
+      "name": "White Sandwich Loaf Bread",
+      "brand": "House Bakery / Harvest Gold",
+      "description": "Soft sliced Indian white sandwich bread loaf.",
+      "categoryName": "Rusk & Toast",
+      "imageUrl": "/images/universal/univ_bread_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BREAD",
+      "packSize": "400g",
+      "unit": "loaf",
+      "mrp": 45,
+      "aliases": "bread,white bread,sandwich bread,milk bread",
+      "variants": [
+        {
+          "name": "Regular Loaf 400g",
+          "packSize": "400g",
+          "unit": "loaf",
+          "mrp": 45,
+          "imageUrl": "/images/universal/univ_bread_ai.jpg"
+        },
+        {
+          "name": "Jumbo Sandwich Bread 800g",
+          "packSize": "800g",
+          "unit": "loaf",
+          "mrp": 85,
+          "imageUrl": "/images/universal/univ_bread_ai.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_croissant",
+      "name": "Butter Croissant",
+      "brand": "House Bakery",
+      "description": "Flaky laminated golden butter croissant.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": "/images/universal/cand_croissant.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Wikimedia Commons",
+      "imageLicense": "CC0",
+      "imageAttribution": "Wikimedia Commons (CC0 Public Domain)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CROISSANT",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": null,
+      "aliases": "croissant,butter croissant",
+      "variants": []
+    },
+    {
+      "id": "univ_birthday_cake",
+      "name": "Birthday Celebration Cake",
+      "brand": "House Bakery",
+      "description": "Fresh cream celebration cake made to order.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BIRTHDAY_CAKE",
+      "packSize": "500g",
+      "unit": "cake",
+      "mrp": null,
+      "aliases": "birthday cake,celebration cake,cream cake",
+      "variants": [
+        {
+          "name": "Half Kg (500g)",
+          "packSize": "500g",
+          "unit": "cake"
+        },
+        {
+          "name": "1 Kg",
+          "packSize": "1kg",
+          "unit": "cake"
+        }
+      ]
+    },
+    {
+      "id": "univ_red_velvet_cake",
+      "name": "Red Velvet Cake",
+      "brand": "House Bakery",
+      "description": "Crimson red velvet sponge layered with smooth cream cheese icing.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-RED_VELVET_CAKE",
+      "packSize": "500g",
+      "unit": "cake",
+      "mrp": null,
+      "aliases": "red velvet,red velvet cake",
+      "variants": [
+        {
+          "name": "Half Kg (500g)",
+          "packSize": "500g",
+          "unit": "cake"
+        },
+        {
+          "name": "1 Kg",
+          "packSize": "1kg",
+          "unit": "cake"
+        }
+      ]
+    },
+    {
+      "id": "univ_butterscotch_cake",
+      "name": "Butterscotch Crunch Cake",
+      "brand": "House Bakery",
+      "description": "Classic Indian bakery caramel drizzle & crunchy butterscotch praline cake.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BUTTERSCOTCH_CAKE",
+      "packSize": "500g",
+      "unit": "cake",
+      "mrp": null,
+      "aliases": "butterscotch cake,caramel cake,praline cake",
+      "variants": [
+        {
+          "name": "Half Kg (500g)",
+          "packSize": "500g",
+          "unit": "cake"
+        },
+        {
+          "name": "1 Kg",
+          "packSize": "1kg",
+          "unit": "cake"
+        }
+      ]
+    },
+    {
+      "id": "univ_pastries",
+      "name": "Assorted Bakery Pastries (Slice)",
+      "brand": "House Bakery",
+      "description": "Single-serve counter pastries (Chocolate / Pineapple / Black Forest).",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PASTRIES",
+      "packSize": "1 slice",
+      "unit": "piece",
+      "mrp": null,
+      "aliases": "pastry,pastries,cake slice",
+      "variants": []
+    },
+    {
+      "id": "univ_cupcakes",
+      "name": "Frosted Cupcakes",
+      "brand": "House Bakery",
+      "description": "Fresh baked cupcakes topped with buttercream swirl.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CUPCAKES",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": null,
+      "aliases": "cupcake,cupcakes",
+      "variants": []
+    },
+    {
+      "id": "univ_muffins",
+      "name": "Choco Chip & Vanilla Muffins",
+      "brand": "House Bakery",
+      "description": "Soft baked single-serve bakery muffins.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MUFFINS",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": null,
+      "aliases": "muffin,muffins,choco muffin",
+      "variants": []
+    },
+    {
+      "id": "univ_pav",
+      "name": "Ladi Pav & Burger Buns",
+      "brand": "House Bakery",
+      "description": "Soft fresh ladi pav and sesame burger buns.",
+      "categoryName": "Rusk & Toast",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PAV",
+      "packSize": "6 pcs",
+      "unit": "pack",
+      "mrp": null,
+      "aliases": "pav,ladi pav,vada pav bun,burger bun",
+      "variants": []
+    },
+    {
+      "id": "univ_puffs",
+      "name": "Crispy Veg Puff Pastry",
+      "brand": "House Bakery",
+      "description": "Flaky golden puff pastry filled with spiced vegetables.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PUFFS",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": null,
+      "aliases": "veg puff,paneer puff,bakery puff",
+      "variants": []
+    },
+    {
+      "id": "univ_patties",
+      "name": "Masala Aloo Baked Patties",
+      "brand": "House Bakery",
+      "description": "Crisp layered baked Indian potato patties.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PATTIES",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": null,
+      "aliases": "patty,patties,aloo patties,paneer patty",
+      "variants": []
+    },
+    {
+      "id": "univ_cream_roll",
+      "name": "Vanilla Bakery Cream Roll",
+      "brand": "House Bakery",
+      "description": "Crisp flaky pastry horn piped with sweet whipped vanilla cream.",
+      "categoryName": "Cakes & Bakery Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CREAM_ROLL",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": null,
+      "aliases": "cream roll,puff cone,bakery cream roll",
+      "variants": []
+    },
+    {
+      "id": "univ_rusk",
+      "name": "Britannia Toastea Crispy Rusk",
+      "brand": "Britannia",
+      "description": "Twice-baked golden crunchy tea-time toast rusks.",
+      "categoryName": "Rusk & Toast",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901063325708",
+      "sku": "SKU-RUSK",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 40,
+      "aliases": "rusk,toast,milk rusk,suji rusk,chai toast",
+      "variants": [
+        {
+          "name": "Toastea Rusk 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "barcode": "8901063325708",
+          "mrp": 40
+        },
+        {
+          "name": "Toastea Rusk 400g",
+          "packSize": "400g",
+          "unit": "pack",
+          "mrp": 75
+        }
+      ]
+    },
+    {
+      "id": "univ_bakery_khari",
+      "name": "Crispy Bakery Khari & Toast",
+      "brand": "House Bakery",
+      "description": "Flaky butter khari and bakery tea-time toast pack.",
+      "categoryName": "Rusk & Toast",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BAKERY_KHARI",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 45,
+      "aliases": "khari,puff toast,tea rusk,jeera butter",
+      "variants": [
+        {
+          "name": "Butter Khari 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 45
+        },
+        {
+          "name": "Elaichi Bakery Rusk 250g",
+          "packSize": "250g",
+          "unit": "pack",
+          "mrp": 55
+        }
+      ]
+    },
+    {
+      "id": "univ_birthday_candles",
+      "name": "Birthday Wax Candles (Pack of 12)",
+      "brand": "Party Celebration",
+      "description": "Spiral metallic birthday cake candles with holders.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": "/images/universal/univ_birthday_candles_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BIRTHDAY_CANDLES",
+      "packSize": "12 pcs",
+      "unit": "pack",
+      "mrp": 30,
+      "aliases": "birthday candles,candles,wax candles",
+      "variants": []
+    },
+    {
+      "id": "univ_cake_sprinkles",
+      "name": "Rainbow Cake Sprinkles",
+      "brand": "Baking Essentials",
+      "description": "Edible rainbow sugar sprinkles and pearls.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": "/images/universal/univ_cake_sprinkles.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Wikimedia Commons",
+      "imageLicense": "Public domain",
+      "imageAttribution": "Wikimedia Commons (Public domain)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CAKE_SPRINKLES",
+      "packSize": "100g",
+      "unit": "bottle",
+      "mrp": 80,
+      "aliases": "sprinkles,sugar pearls,vermicelli",
+      "variants": []
+    },
+    {
+      "id": "univ_number_candles",
+      "name": "Number Birthday Candles (0-9)",
+      "brand": "Party Celebration",
+      "description": "Numeral candles for milestone birthday cakes.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-NUMBER_CANDLES",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": 35,
+      "aliases": "number candle,digit candle,numeral candle",
+      "variants": []
+    },
+    {
+      "id": "univ_cake_toppers",
+      "name": "Happy Birthday Cake Topper",
+      "brand": "Party Celebration",
+      "description": "Decorative Happy Birthday cake topper.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CAKE_TOPPERS",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": 50,
+      "aliases": "cake topper,happy birthday topper,acrylic topper",
+      "variants": []
+    },
+    {
+      "id": "univ_cake_sparklers",
+      "name": "Cake Fountain Sparkler Candle",
+      "brand": "Party Celebration",
+      "description": "Celebration fountain sparkler candle for cakes.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CAKE_SPARKLERS",
+      "packSize": "4 pcs",
+      "unit": "pack",
+      "mrp": 60,
+      "aliases": "sparkler,cake sparkler,fountain candle,anardana",
+      "variants": []
+    },
+    {
+      "id": "univ_cake_decorations",
+      "name": "Edible Fondant Cake Decorations",
+      "brand": "Baking Essentials",
+      "description": "Edible fondant toppers and decorative accents.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CAKE_DECORATIONS",
+      "packSize": "1 set",
+      "unit": "pack",
+      "mrp": null,
+      "aliases": "fondant decoration,cake decor,sugar flowers",
+      "variants": []
+    },
+    {
+      "id": "univ_cake_boxes",
+      "name": "White Corrugated Cake Boxes",
+      "brand": "Bakery Packaging",
+      "description": "Food-grade white takeaway cake boxes (1/2 kg & 1 kg).",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CAKE_BOXES",
+      "packSize": "10 pcs",
+      "unit": "pack",
+      "mrp": null,
+      "aliases": "cake box,pastry box,half kg box",
+      "variants": []
+    },
+    {
+      "id": "univ_cake_boards",
+      "name": "Gold & Silver Cake Base Boards",
+      "brand": "Bakery Packaging",
+      "description": "Round laminated gold and silver cake base drums.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CAKE_BOARDS",
+      "packSize": "10 pcs",
+      "unit": "pack",
+      "mrp": null,
+      "aliases": "cake board,cake base,drum board",
+      "variants": []
+    },
+    {
+      "id": "univ_balloons",
+      "name": "Metallic Party Latex Balloons",
+      "brand": "Party Celebration",
+      "description": "Assorted glossy celebration latex balloons.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BALLOONS",
+      "packSize": "25 pcs",
+      "unit": "pack",
+      "mrp": 99,
+      "aliases": "balloons,birthday balloons,party balloon",
+      "variants": []
+    },
+    {
+      "id": "univ_party_popper",
+      "name": "Party Popper & Birthday Accessories",
+      "brand": "Party Celebration",
+      "description": "Confetti party popper, snow spray & celebration items.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PARTY_POPPER",
+      "packSize": "1 pc",
+      "unit": "piece",
+      "mrp": 80,
+      "aliases": "party popper,snow spray,cake knife,birthday cap",
+      "variants": []
+    },
+    {
+      "id": "univ_center_fresh",
+      "name": "Center Fresh Chewing Gum",
+      "brand": "Center Fresh",
+      "description": "Liquid-filled mint chewing gum counter jar and retail packs.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": "/images/universal/univ_center_fresh.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901393026672",
+      "sku": "SKU-CENTER_FRESH",
+      "packSize": "280g (225 pcs Jar)",
+      "unit": "jar",
+      "mrp": 210,
+      "aliases": "center fresh,chewing gum,spearmint",
+      "variants": [
+        {
+          "name": "Center Fresh Counter Jar (225 pcs)",
+          "packSize": "280g (225 pcs)",
+          "unit": "jar",
+          "barcode": "8901393026672",
+          "mrp": 210,
+          "imageUrl": "/images/universal/univ_center_fresh.jpg"
+        },
+        {
+          "name": "Center Fresh Pocket Pack 15.6g",
+          "packSize": "15.6g",
+          "unit": "pack",
+          "mrp": 10
+        }
+      ]
+    },
+    {
+      "id": "univ_mentos",
+      "name": "Mentos Mint Roll",
+      "brand": "Mentos",
+      "description": "Chewy mint candy roll.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": "/images/universal/univ_mentos.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "0073390003852",
+      "sku": "SKU-MENTOS",
+      "packSize": "37.5g",
+      "unit": "roll",
+      "mrp": 20,
+      "aliases": "mentos,mint roll",
+      "variants": []
+    },
+    {
+      "id": "univ_happydent",
+      "name": "Happydent White Chewing Gum",
+      "brand": "Happydent",
+      "description": "Indian mint chewing gum counter jar & blister packs.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901393019018",
+      "sku": "SKU-HAPPYDENT",
+      "packSize": "160g",
+      "unit": "jar",
+      "mrp": 100,
+      "aliases": "happydent,chewing gum,mint gum",
+      "variants": []
+    },
+    {
+      "id": "univ_pulse_candy",
+      "name": "Pass Pass Pulse Kachcha Aam Candy",
+      "brand": "DS Group",
+      "description": "Tangy Indian raw mango hard candy with masala centre.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8904340700328",
+      "sku": "SKU-PULSE_CANDY",
+      "packSize": "190g",
+      "unit": "jar",
+      "mrp": 100,
+      "aliases": "pulse,pulse candy,kachcha aam,toffee",
+      "variants": []
+    },
+    {
+      "id": "univ_alpenliebe",
+      "name": "Alpenliebe Juzt Jelly & Caramel",
+      "brand": "Alpenliebe",
+      "description": "Popular Indian Alpenliebe soft jelly & caramel candies.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901393018530",
+      "sku": "SKU-ALPENLIEBE",
+      "packSize": "100g",
+      "unit": "pack",
+      "mrp": 50,
+      "aliases": "alpenliebe,juzt jelly,caramel toffee",
+      "variants": []
+    },
+    {
+      "id": "univ_choclairs",
+      "name": "Cadbury Choclairs Gold",
+      "brand": "Cadbury",
+      "description": "Caramel toffees with rich chocolate centre.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "7622202035944",
+      "sku": "SKU-CHOCLAIRS",
+      "packSize": "150g",
+      "unit": "pack",
+      "mrp": 50,
+      "aliases": "choclairs,eclairs,chocolate toffee",
+      "variants": []
+    },
+    {
+      "id": "univ_amul_cheese",
+      "name": "Amul Processed Cheese Slices",
+      "brand": "Amul",
+      "description": "10 individually wrapped Amul pure milk cheese slices.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": "/images/universal/univ_amul_cheese.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "Open Food Facts",
+      "imageLicense": "CC-BY-SA-3.0",
+      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "2000000136641",
+      "sku": "SKU-AMUL_CHEESE",
+      "packSize": "200g (10 Slices)",
+      "unit": "pack",
+      "mrp": 145,
+      "aliases": "amul cheese,cheese slices,sandwich cheese",
+      "variants": [
+        {
+          "name": "10 Cheese Slices (200g)",
+          "packSize": "200g",
+          "unit": "pack",
+          "barcode": "2000000136641",
+          "mrp": 145,
+          "imageUrl": "/images/universal/univ_amul_cheese.jpg"
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_butter",
+      "name": "Amul Pasteurised Butter",
+      "brand": "Amul",
+      "description": "Utterly Butterly Delicious Amul salted table butter.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901262010023",
+      "sku": "SKU-AMUL_BUTTER",
+      "packSize": "100g",
+      "unit": "pack",
+      "mrp": 62,
+      "aliases": "amul butter,butter,makkhan",
+      "variants": [
+        {
+          "name": "Amul Butter 100g",
+          "packSize": "100g",
+          "unit": "pack",
+          "barcode": "8901262010023",
+          "mrp": 62
+        },
+        {
+          "name": "Amul Butter 500g",
+          "packSize": "500g",
+          "unit": "pack",
+          "mrp": 295
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_cream",
+      "name": "Amul Fresh Cream",
+      "brand": "Amul",
+      "description": "Amul 25% milk fat UHT treated fresh cream tetra pack.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "3948262151863",
+      "sku": "SKU-AMUL_CREAM",
+      "packSize": "250ml",
+      "unit": "pack",
+      "mrp": 70,
+      "aliases": "amul cream,fresh cream,whipping cream",
+      "variants": [
+        {
+          "name": "Amul Fresh Cream 250ml",
+          "packSize": "250ml",
+          "unit": "pack",
+          "barcode": "3948262151863",
+          "mrp": 70
+        }
+      ]
+    },
+    {
+      "id": "univ_nutella",
+      "name": "Nutella Hazelnut Spread",
+      "brand": "Ferrero",
+      "description": "Creamy hazelnut cocoa spread jar.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-NUTELLA",
+      "packSize": "350g",
+      "unit": "jar",
+      "mrp": 410,
+      "aliases": "nutella,hazelnut spread,chocolate spread",
+      "variants": [
+        {
+          "name": "Nutella 180g Jar",
+          "packSize": "180g",
+          "unit": "jar",
+          "mrp": 225
+        },
+        {
+          "name": "Nutella 350g Jar",
+          "packSize": "350g",
+          "unit": "jar",
+          "mrp": 410
+        }
+      ]
+    },
+    {
+      "id": "univ_kissan_jam",
+      "name": "Kissan Mixed Fruit Jam",
+      "brand": "Kissan",
+      "description": "Classic Indian Kissan 100% real fruit mixed jam.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": "8901030831690",
+      "sku": "SKU-KISSAN_JAM",
+      "packSize": "200g",
+      "unit": "jar",
+      "mrp": 75,
+      "aliases": "kissan jam,fruit jam,bread jam",
+      "variants": [
+        {
+          "name": "Kissan Jam 200g",
+          "packSize": "200g",
+          "unit": "jar",
+          "barcode": "8901030831690",
+          "mrp": 75
+        },
+        {
+          "name": "Kissan Jam 500g",
+          "packSize": "500g",
+          "unit": "jar",
+          "mrp": 180
+        }
+      ]
+    },
+    {
+      "id": "univ_kurkure_solid_masti",
+      "name": "Kurkure Solid Masti",
+      "brand": "Kurkure",
+      "description": "Crunchy masala twistees corn snack pouch.",
+      "categoryName": "Kurkure & Extruded Snacks",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-KURKURE_SOLID_MASTI",
+      "packSize": "85g",
+      "unit": "pack",
+      "mrp": 20,
+      "aliases": "kurkure solid masti,solid masti,twistees",
+      "variants": [
+        {
+          "name": "Solid Masti 85g",
+          "packSize": "85g",
+          "unit": "pack",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_lays_cream_onion",
+      "name": "Lay's Cream & Onion",
+      "brand": "Lay's",
+      "description": "Crispy potato chips seasoned with cream and herbs.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-LAYS_CREAM_ONION",
+      "packSize": "50g",
+      "unit": "pack",
+      "mrp": 20,
+      "aliases": "lays cream and onion,green lays,american style cream onion",
+      "variants": [
+        {
+          "name": "26g Pack",
+          "packSize": "26g",
+          "unit": "pack",
+          "mrp": 10
+        },
+        {
+          "name": "50g Pack",
+          "packSize": "50g",
+          "unit": "pack",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_haldiram_salted_chips",
+      "name": "Haldiram's Salted Chips",
+      "brand": "Haldiram's",
+      "description": "Crisp thinly sliced salted potato chips.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-HALDIRAM_SALTED_CHIPS",
+      "packSize": "55g",
+      "unit": "pack",
+      "mrp": 20,
+      "aliases": "haldiram chips,classic salted chips",
+      "variants": [
+        {
+          "name": "55g Pack",
+          "packSize": "55g",
+          "unit": "pack",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_too_yumm_multigrain",
+      "name": "Too Yumm! Multigrain",
+      "brand": "Too Yumm!",
+      "description": "Baked multigrain crisps in Indian masala flavours.",
+      "categoryName": "Chips & Crisps",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-TOO_YUMM_MULTIGRAIN",
+      "packSize": "62g",
+      "unit": "pack",
+      "mrp": 30,
+      "aliases": "too yumm,multigrain chips,baked chips",
+      "variants": [
+        {
+          "name": "62g Pack",
+          "packSize": "62g",
+          "unit": "pack",
+          "mrp": 30
+        }
+      ]
+    },
+    {
+      "id": "univ_haldiram_punjabi_tadka",
+      "name": "Haldiram's Punjabi Tadka",
+      "brand": "Haldiram's",
+      "description": "Crispy spicy chickpea flour sticks flavoured with dry spices.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-HALDIRAM_PUNJABI_TADKA",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 55,
+      "aliases": "punjabi tadka,haldiram punjabi tadka,besan sticks",
+      "variants": [
+        {
+          "name": "200g Pack",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 55
+        }
+      ]
+    },
+    {
+      "id": "univ_bikano_bhujia",
+      "name": "Bikano Bikaneri Bhujia",
+      "brand": "Bikano",
+      "description": "Crisp tepary-bean & gram-flour spicy Bikaneri bhujia.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BIKANO_BHUJIA",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 58,
+      "aliases": "bikano bhujia,bikaneri bhujia,bikano",
+      "variants": [
+        {
+          "name": "200g Pack",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 58
+        }
+      ]
+    },
+    {
+      "id": "univ_bikano_salted_peanuts",
+      "name": "Bikano Classic Salted Peanuts",
+      "brand": "Bikano",
+      "description": "Crispy roasted lightly salted peanuts pack.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BIKANO_SALTED_PEANUTS",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 55,
+      "aliases": "bikano peanuts,salted peanuts 200g",
+      "variants": [
+        {
+          "name": "200g Pack",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 55
+        }
+      ]
+    },
+    {
+      "id": "univ_bikaji_nut_cracker",
+      "name": "Bikaji Nut Cracker",
+      "brand": "Bikaji",
+      "description": "Crisp spiced besan-coated peanut crackers.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BIKAJI_NUT_CRACKER",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 60,
+      "aliases": "nut cracker,bikaji nut cracker,coated peanuts",
+      "variants": [
+        {
+          "name": "200g Pack",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 60
+        }
+      ]
+    },
+    {
+      "id": "univ_balaji_ratlami_sev",
+      "name": "Balaji Ratlami Sev",
+      "brand": "Balaji",
+      "description": "Spicy clove-kissed thick gram flour Ratlami sev.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BALAJI_RATLAMI_SEV",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 50,
+      "aliases": "ratlami sev,balaji sev,clove sev",
+      "variants": [
+        {
+          "name": "200g Pack",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 50
+        }
+      ]
+    },
+    {
+      "id": "univ_haldiram_boondi",
+      "name": "Haldiram's Boondi",
+      "brand": "Haldiram's",
+      "description": "Crispy golden gram-flour boondi pearls.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-HALDIRAM_BOONDI",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 55,
+      "aliases": "boondi,kara boondi,raita boondi,haldiram boondi",
+      "variants": [
+        {
+          "name": "200g Pack",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 55
+        }
+      ]
+    },
+    {
+      "id": "univ_haldiram_cornflakes_mix",
+      "name": "Cornflakes Mixture",
+      "brand": "Haldiram's",
+      "description": "Crisp fried golden cornflakes, peanuts & dry-spice mixture.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-HALDIRAM_CORNFLAKES_MIX",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 75,
+      "aliases": "cornflakes mixture,kashmiri mixture,haldiram mixture",
+      "variants": [
+        {
+          "name": "200g Pack",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 75
+        }
+      ]
+    },
+    {
+      "id": "univ_haldiram_diet_chivda",
+      "name": "Diet Chivda",
+      "brand": "Haldiram's",
+      "description": "Lightly spiced roasted rice-flake chivda snack.",
+      "categoryName": "Namkeen & Mixtures",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-HALDIRAM_DIET_CHIVDA",
+      "packSize": "150g",
+      "unit": "pack",
+      "mrp": 55,
+      "aliases": "diet chivda,poha chiwda,roasted chivda",
+      "variants": [
+        {
+          "name": "150g Pack",
+          "packSize": "150g",
+          "unit": "pack",
+          "mrp": 55
+        }
+      ]
+    },
+    {
+      "id": "univ_monster_energy",
+      "name": "Monster Energy Drink",
+      "brand": "Monster",
+      "description": "Chilled Monster Energy Original & Ultra Zero cans.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MONSTER_ENERGY",
+      "packSize": "500ml",
+      "unit": "can",
+      "mrp": 125,
+      "aliases": "monster,monster energy,ultra zero",
+      "variants": [
+        {
+          "name": "Monster Original 500ml",
+          "packSize": "500ml",
+          "unit": "can",
+          "mrp": 125
+        },
+        {
+          "name": "Monster Ultra Zero Sugar 500ml",
+          "packSize": "500ml Zero",
+          "unit": "can",
+          "mrp": 125
+        }
+      ]
+    },
+    {
+      "id": "univ_sting_energy",
+      "name": "Sting Energy Drink",
+      "brand": "Sting",
+      "description": "Popular chilled ₹20 berry energy drink bottle.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-STING_ENERGY",
+      "packSize": "250ml",
+      "unit": "bottle",
+      "mrp": 20,
+      "aliases": "sting,red energy drink",
+      "variants": [
+        {
+          "name": "250ml Bottle",
+          "packSize": "250ml",
+          "unit": "bottle",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_hell_energy",
+      "name": "Hell Energy Drink",
+      "brand": "Hell",
+      "description": "Chilled caffeinated energy drink can.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-HELL_ENERGY",
+      "packSize": "250ml",
+      "unit": "can",
+      "mrp": 60,
+      "aliases": "hell energy,energy can",
+      "variants": [
+        {
+          "name": "250ml Can",
+          "packSize": "250ml",
+          "unit": "can",
+          "mrp": 60
+        }
+      ]
+    },
+    {
+      "id": "univ_gatorade",
+      "name": "Gatorade Blue Bolt",
+      "brand": "Gatorade",
+      "description": "Hydrating electrolyte sports beverage.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-GATORADE",
+      "packSize": "500ml",
+      "unit": "bottle",
+      "mrp": 50,
+      "aliases": "gatorade,sports drink,electrolyte",
+      "variants": [
+        {
+          "name": "500ml Bottle",
+          "packSize": "500ml",
+          "unit": "bottle",
+          "mrp": 50
+        }
+      ]
+    },
+    {
+      "id": "univ_mountain_dew",
+      "name": "Mountain Dew",
+      "brand": "Mountain Dew",
+      "description": "Crisp citrus-flavoured carbonated soft drink.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MOUNTAIN_DEW",
+      "packSize": "750ml",
+      "unit": "bottle",
+      "mrp": 45,
+      "aliases": "mountain dew,dew,citrus soda",
+      "variants": [
+        {
+          "name": "750ml Bottle",
+          "packSize": "750ml",
+          "unit": "bottle",
+          "mrp": 45
+        }
+      ]
+    },
+    {
+      "id": "univ_appy_fizz",
+      "name": "Appy Fizz",
+      "brand": "Parle Agro",
+      "description": "Sparkling crisp apple fruit juice drink.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-APPY_FIZZ",
+      "packSize": "600ml",
+      "unit": "bottle",
+      "mrp": 40,
+      "aliases": "appy fizz,apple fizz,sparkling apple",
+      "variants": [
+        {
+          "name": "600ml Bottle",
+          "packSize": "600ml",
+          "unit": "bottle",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_schweppes_tonic",
+      "name": "Schweppes Tonic Water",
+      "brand": "Schweppes",
+      "description": "Crisp sparkling tonic water can.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-SCHWEPPES_TONIC",
+      "packSize": "300ml",
+      "unit": "can",
+      "mrp": 65,
+      "aliases": "schweppes,tonic water,mixer",
+      "variants": [
+        {
+          "name": "300ml Can",
+          "packSize": "300ml",
+          "unit": "can",
+          "mrp": 65
+        }
+      ]
+    },
+    {
+      "id": "univ_kinley_soda",
+      "name": "Kinley Club Soda",
+      "brand": "Kinley",
+      "description": "Sparkling carbonated club soda water.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-KINLEY_SODA",
+      "packSize": "750ml",
+      "unit": "bottle",
+      "mrp": 20,
+      "aliases": "kinley,soda,club soda",
+      "variants": [
+        {
+          "name": "750ml Bottle",
+          "packSize": "750ml",
+          "unit": "bottle",
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_frooti",
+      "name": "Frooti Mango Drink",
+      "brand": "Frooti",
+      "description": "Classic Indian sweet juicy mango beverage.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-FROOTI",
+      "packSize": "600ml",
+      "unit": "bottle",
+      "mrp": 40,
+      "aliases": "frooti,mango juice,parle agro",
+      "variants": [
+        {
+          "name": "600ml Bottle",
+          "packSize": "600ml",
+          "unit": "bottle",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_tropicana_orange",
+      "name": "Tropicana 100% Orange Juice",
+      "brand": "Tropicana",
+      "description": "Chilled orange fruit beverage carton.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-TROPICANA_ORANGE",
+      "packSize": "1L",
+      "unit": "pack",
+      "mrp": 125,
+      "aliases": "tropicana,orange juice",
+      "variants": [
+        {
+          "name": "1L Pack",
+          "packSize": "1L",
+          "unit": "pack",
+          "mrp": 125
+        }
+      ]
+    },
+    {
+      "id": "univ_paper_boat_aamras",
+      "name": "Paper Boat Aamras",
+      "brand": "Paper Boat",
+      "description": "Traditional Alphonso mango pulp drink pouch.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PAPER_BOAT_AAMRAS",
+      "packSize": "250ml",
+      "unit": "pack",
+      "mrp": 35,
+      "aliases": "paper boat,aamras,mango pouch",
+      "variants": [
+        {
+          "name": "250ml Pouch",
+          "packSize": "250ml",
+          "unit": "pack",
+          "mrp": 35
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_lassi_chaas",
+      "name": "Amul Lassi & Masti Buttermilk",
+      "brand": "Amul",
+      "description": "Chilled sweet Amul Lassi and spiced Masti chaas.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-AMUL_LASSI_CHAAS",
+      "packSize": "200ml",
+      "unit": "pack",
+      "mrp": 20,
+      "aliases": "amul lassi,amul masti,buttermilk,chaas",
+      "variants": [
+        {
+          "name": "Amul Lassi 200ml",
+          "packSize": "200ml",
+          "unit": "pack",
+          "mrp": 20
+        },
+        {
+          "name": "Amul Masti Buttermilk 180ml",
+          "packSize": "180ml",
+          "unit": "pack",
+          "mrp": 14
+        }
+      ]
+    },
+    {
+      "id": "univ_nescafe_iced_latte",
+      "name": "Nescafe Iced Latte",
+      "brand": "Nescafe",
+      "description": "Ready-to-drink chilled milk coffee can.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-NESCAFE_ICED_LATTE",
+      "packSize": "180ml",
+      "unit": "can",
+      "mrp": 40,
+      "aliases": "nescafe,cold coffee,iced latte",
+      "variants": [
+        {
+          "name": "180ml Can",
+          "packSize": "180ml",
+          "unit": "can",
+          "mrp": 40
+        }
+      ]
+    },
+    {
+      "id": "univ_cavins_milkshake",
+      "name": "Cavin's Chocolate Milkshake",
+      "brand": "Cavin's",
+      "description": "Thick chilled chocolate flavoured milkshake.",
+      "categoryName": "Cold Drinks & Beverages",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CAVINS_MILKSHAKE",
+      "packSize": "200ml",
+      "unit": "bottle",
+      "mrp": 35,
+      "aliases": "cavins,chocolate milkshake,milkshake",
+      "variants": [
+        {
+          "name": "200ml Bottle",
+          "packSize": "200ml",
+          "unit": "bottle",
+          "mrp": 35
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_taaza",
+      "name": "Amul Taaza Toned Milk",
+      "brand": "Amul",
+      "description": "Fresh toned UHT & poly-pack milk.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-AMUL_TAAZA",
+      "packSize": "1L",
+      "unit": "pack",
+      "mrp": 62,
+      "aliases": "amul taaza,toned milk,amul milk",
+      "variants": [
+        {
+          "name": "500ml Pack",
+          "packSize": "500ml",
+          "unit": "pack",
+          "mrp": 31
+        },
+        {
+          "name": "1L Carton",
+          "packSize": "1L",
+          "unit": "pack",
+          "mrp": 62
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_gold",
+      "name": "Amul Gold Full Cream Milk",
+      "brand": "Amul",
+      "description": "Rich full cream milk for sweets, paneer & coffee.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-AMUL_GOLD",
+      "packSize": "1L",
+      "unit": "pack",
+      "mrp": 76,
+      "aliases": "amul gold,full cream milk",
+      "variants": [
+        {
+          "name": "500ml Pack",
+          "packSize": "500ml",
+          "unit": "pack",
+          "mrp": 38
+        },
+        {
+          "name": "1L Carton",
+          "packSize": "1L",
+          "unit": "pack",
+          "mrp": 76
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_specialty_milk",
+      "name": "Amul Shakti, Cow, Buffalo & Slim-n-Trim Milk",
+      "brand": "Amul",
+      "description": "Daily Amul milk pouches & UHT variants.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-AMUL_SPECIALTY_MILK",
+      "packSize": "500ml",
+      "unit": "pack",
+      "mrp": 32,
+      "aliases": "amul shakti,amul cow milk,amul buffalo milk,slim n trim",
+      "variants": [
+        {
+          "name": "Amul Shakti 500ml",
+          "packSize": "500ml",
+          "unit": "pack",
+          "mrp": 32
+        },
+        {
+          "name": "Amul Cow Milk 500ml",
+          "packSize": "500ml Cow",
+          "unit": "pack",
+          "mrp": 32
+        },
+        {
+          "name": "Amul Buffalo Milk 500ml",
+          "packSize": "500ml Buffalo",
+          "unit": "pack",
+          "mrp": 42
+        },
+        {
+          "name": "Slim-n-Trim 1L",
+          "packSize": "1L",
+          "unit": "pack",
+          "mrp": 82
+        }
+      ]
+    },
+    {
+      "id": "univ_mother_dairy_milk",
+      "name": "Mother Dairy Milk Range",
+      "brand": "Mother Dairy",
+      "description": "Mother Dairy Toned, Full Cream, Cow, Live Lite & UHT milk.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MOTHER_DAIRY_MILK",
+      "packSize": "1L",
+      "unit": "pack",
+      "mrp": 61,
+      "aliases": "mother dairy milk,toned milk,full cream,live lite",
+      "variants": [
+        {
+          "name": "Mother Dairy Toned 1L",
+          "packSize": "1L Toned",
+          "unit": "pack",
+          "mrp": 61
+        },
+        {
+          "name": "Mother Dairy Full Cream 1L",
+          "packSize": "1L Gold",
+          "unit": "pack",
+          "mrp": 76
+        },
+        {
+          "name": "Mother Dairy Cow Milk 1L",
+          "packSize": "1L Cow",
+          "unit": "pack",
+          "mrp": 65
+        },
+        {
+          "name": "Mother Dairy Live Lite 500ml",
+          "packSize": "500ml",
+          "unit": "pack",
+          "mrp": 27
+        },
+        {
+          "name": "Mother Dairy UHT Toned 1L",
+          "packSize": "1L UHT",
+          "unit": "pack",
+          "mrp": 77
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_cheese_blocks",
+      "name": "Amul Cheese Block & Mozzarella Blend",
+      "brand": "Amul",
+      "description": "Processed cheese blocks and shredded mozzarella pizza blend.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-AMUL_CHEESE_BLOCKS",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 130,
+      "aliases": "amul cheese block,mozzarella,pizza cheese",
+      "variants": [
+        {
+          "name": "Processed Cheese Block 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 130
+        }
+      ]
+    },
+    {
+      "id": "univ_mother_dairy_cheese_butter",
+      "name": "Mother Dairy Cheese & Butter",
+      "brand": "Mother Dairy",
+      "description": "Mother Dairy Cheese Slices, Cubes & Pasteurised Butter.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MOTHER_DAIRY_CHEESE_BUTTER",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 119,
+      "aliases": "mother dairy cheese,mother dairy butter,cheese cubes",
+      "variants": [
+        {
+          "name": "Cheese Slices 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 119
+        },
+        {
+          "name": "Cheese Cubes 180g",
+          "packSize": "180g",
+          "unit": "pack",
+          "mrp": 110
+        },
+        {
+          "name": "Butter 500g",
+          "packSize": "500g",
+          "unit": "pack",
+          "mrp": 321
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_paneer",
+      "name": "Amul Malai Paneer",
+      "brand": "Amul",
+      "description": "Soft fresh Amul Malai Paneer block.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-AMUL_PANEER",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 98,
+      "aliases": "paneer,amul paneer,malai paneer",
+      "variants": [
+        {
+          "name": "200g Block",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 98
+        }
+      ]
+    },
+    {
+      "id": "univ_mother_dairy_dahi",
+      "name": "Mother Dairy Classic Dahi",
+      "brand": "Mother Dairy",
+      "description": "Thick creamy classic curd tub.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MOTHER_DAIRY_DAHI",
+      "packSize": "400g",
+      "unit": "cup",
+      "mrp": 50,
+      "aliases": "dahi,curd,mother dairy curd",
+      "variants": [
+        {
+          "name": "400g Tub",
+          "packSize": "400g",
+          "unit": "cup",
+          "mrp": 50
+        },
+        {
+          "name": "1kg Bucket",
+          "packSize": "1kg",
+          "unit": "tub",
+          "mrp": 85
+        }
+      ]
+    },
+    {
+      "id": "univ_nestle_milkmaid",
+      "name": "Nestle Milkmaid Sweetened Condensed Milk",
+      "brand": "Nestle",
+      "description": "Classic baking & mithai condensed milk tin.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-NESTLE_MILKMAID",
+      "packSize": "380g",
+      "unit": "tin",
+      "mrp": 133,
+      "aliases": "milkmaid,condensed milk,mithai",
+      "variants": [
+        {
+          "name": "380g Tin",
+          "packSize": "380g",
+          "unit": "tin",
+          "mrp": 133
+        }
+      ]
+    },
+    {
+      "id": "univ_pintola_pb",
+      "name": "Pintola All Natural Peanut Butter",
+      "brand": "Pintola",
+      "description": "100% roasted peanuts unsweetened spread jar.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PINTOLA_PB",
+      "packSize": "350g",
+      "unit": "jar",
+      "mrp": 185,
+      "aliases": "pintola,peanut butter,unsweetened peanut butter",
+      "variants": [
+        {
+          "name": "350g Jar",
+          "packSize": "350g",
+          "unit": "jar",
+          "mrp": 185
+        }
+      ]
+    },
+    {
+      "id": "univ_sundrop_pb",
+      "name": "Sundrop Creamy Peanut Butter",
+      "brand": "Sundrop",
+      "description": "Smooth creamy classic peanut butter jar.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-SUNDROP_PB",
+      "packSize": "462g",
+      "unit": "jar",
+      "mrp": 199,
+      "aliases": "sundrop,creamy peanut butter",
+      "variants": [
+        {
+          "name": "462g Jar",
+          "packSize": "462g",
+          "unit": "jar",
+          "mrp": 199
+        }
+      ]
+    },
+    {
+      "id": "univ_myfitness_pb",
+      "name": "MyFitness Chocolate Peanut Butter",
+      "brand": "MyFitness",
+      "description": "Rich chocolate high-protein peanut butter.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MYFITNESS_PB",
+      "packSize": "510g",
+      "unit": "jar",
+      "mrp": 299,
+      "aliases": "myfitness,chocolate peanut butter",
+      "variants": [
+        {
+          "name": "510g Jar",
+          "packSize": "510g",
+          "unit": "jar",
+          "mrp": 299
+        }
+      ]
+    },
+    {
+      "id": "univ_funfoods_mayo",
+      "name": "Dr. Oetker FunFoods Veg Mayonnaise",
+      "brand": "FunFoods",
+      "description": "Smooth 100% veg burger & sandwich mayonnaise.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-FUNFOODS_MAYO",
+      "packSize": "250g",
+      "unit": "pack",
+      "mrp": 99,
+      "aliases": "mayonnaise,veg mayo,funfoods,dr oetker",
+      "variants": [
+        {
+          "name": "250g Spout Pack",
+          "packSize": "250g",
+          "unit": "pack",
+          "mrp": 99
+        }
+      ]
+    },
+    {
+      "id": "univ_amul_garlic_butter",
+      "name": "Amul Garlic & Herbs Butter",
+      "brand": "Amul",
+      "description": "Seasoned garlic-herb butter for garlic bread & toasts.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-AMUL_GARLIC_BUTTER",
+      "packSize": "100g",
+      "unit": "pack",
+      "mrp": 70,
+      "aliases": "garlic butter,amul garlic herb butter",
+      "variants": [
+        {
+          "name": "100g Pack",
+          "packSize": "100g",
+          "unit": "pack",
+          "mrp": 70
+        }
+      ]
+    },
+    {
+      "id": "univ_dabur_honey",
+      "name": "Dabur 100% Pure Honey",
+      "brand": "Dabur",
+      "description": "Pure golden NMR-tested Dabur honey.",
+      "categoryName": "Packaged Dairy and Spreads",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-DABUR_HONEY",
+      "packSize": "250g",
+      "unit": "jar",
+      "mrp": 125,
+      "aliases": "dabur honey,honey,shahad",
+      "variants": [
+        {
+          "name": "250g Bottle",
+          "packSize": "250g",
+          "unit": "jar",
+          "mrp": 125
+        }
+      ]
+    },
+    {
+      "id": "univ_california_almonds",
+      "name": "California Almonds / Badam",
+      "brand": "Loose / Packed",
+      "description": "Whole California, Gurbandi & Kashmiri Mamra almonds.",
+      "categoryName": "Dry Fruits & Nuts",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CALIFORNIA_ALMONDS",
+      "packSize": "250g",
+      "unit": "pack",
+      "mrp": 310,
+      "aliases": "almonds,badam,california almonds,gurbandi,mamra",
+      "variants": [
+        {
+          "name": "California Badam 250g",
+          "packSize": "250g",
+          "unit": "pack",
+          "mrp": 310
+        },
+        {
+          "name": "California Badam 1kg",
+          "packSize": "1kg",
+          "unit": "pack",
+          "mrp": 1350
+        },
+        {
+          "name": "Gurbandi Almonds 250g",
+          "packSize": "250g Gurbandi",
+          "unit": "pack",
+          "mrp": 380
+        },
+        {
+          "name": "Mamra Almonds 250g",
+          "packSize": "250g Mamra",
+          "unit": "pack",
+          "mrp": 690
+        }
+      ]
+    },
+    {
+      "id": "univ_cashew_kaju",
+      "name": "Whole Cashew Nuts (Kaju)",
+      "brand": "Loose / Packed",
+      "description": "Premium W320, W240, Jumbo W180, Roasted & Tukda cashews.",
+      "categoryName": "Dry Fruits & Nuts",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CASHEW_KAJU",
+      "packSize": "250g",
+      "unit": "pack",
+      "mrp": 305,
+      "aliases": "cashew,kaju,w320,w240,w180,kaju tukda",
+      "variants": [
+        {
+          "name": "Cashew W320 250g",
+          "packSize": "250g",
+          "unit": "pack",
+          "mrp": 305
+        },
+        {
+          "name": "Cashew W320 1kg",
+          "packSize": "1kg",
+          "unit": "pack",
+          "mrp": 1055
+        },
+        {
+          "name": "Cashew W240 250g",
+          "packSize": "250g W240",
+          "unit": "pack",
+          "mrp": 340
+        },
+        {
+          "name": "Jumbo Cashew W180 250g",
+          "packSize": "250g W180",
+          "unit": "pack",
+          "mrp": 420
+        },
+        {
+          "name": "Roasted Salted Cashews 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 295
+        },
+        {
+          "name": "Kaju Tukda 250g",
+          "packSize": "250g Tukda",
+          "unit": "pack",
+          "mrp": 245
+        }
+      ]
+    },
+    {
+      "id": "univ_dates_khajoor",
+      "name": "Kimia, Ajwa & Medjool Dates (Khajoor)",
+      "brand": "Kimia / Imported",
+      "description": "Soft Kimia black dates, Ajwa, Medjool & dry dates.",
+      "categoryName": "Dry Fruits & Nuts",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-DATES_KHAJOOR",
+      "packSize": "250g",
+      "unit": "box",
+      "mrp": 229,
+      "aliases": "dates,khajoor,kimia dates,ajwa,medjool,chuhara",
+      "variants": [
+        {
+          "name": "Kimia Black Dates 250g",
+          "packSize": "250g",
+          "unit": "box",
+          "mrp": 229
+        },
+        {
+          "name": "Kimia Black Dates 1kg",
+          "packSize": "1kg",
+          "unit": "box",
+          "mrp": 799
+        },
+        {
+          "name": "Ajwa Dates 250g",
+          "packSize": "250g Ajwa",
+          "unit": "box",
+          "mrp": 480
+        },
+        {
+          "name": "Medjool Dates 250g",
+          "packSize": "250g Medjool",
+          "unit": "box",
+          "mrp": 520
+        },
+        {
+          "name": "Dry Dates Chuhara 250g",
+          "packSize": "250g Chuhara",
+          "unit": "pack",
+          "mrp": 115
+        }
+      ]
+    },
+    {
+      "id": "univ_dry_fruit_combos",
+      "name": "Panchmeva & Ministry of Nuts Gift Mix",
+      "brand": "Farmley / Ministry of Nuts",
+      "description": "Assorted dry fruits, nuts & festive gifting combos.",
+      "categoryName": "Dry Fruits & Nuts",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-DRY_FRUIT_COMBOS",
+      "packSize": "405g",
+      "unit": "pack",
+      "mrp": 428,
+      "aliases": "panchmeva,dry fruit mix,gift combo,ministry of nuts",
+      "variants": [
+        {
+          "name": "Farmley Panchmeva Mix 405g",
+          "packSize": "405g",
+          "unit": "pack",
+          "mrp": 428
+        },
+        {
+          "name": "Ministry of Nuts Combo 600g",
+          "packSize": "600g",
+          "unit": "box",
+          "mrp": 828
+        }
+      ]
+    },
+    {
+      "id": "univ_raisins_kishmish",
+      "name": "Green & Black Raisins (Kishmish)",
+      "brand": "Loose / Packed",
+      "description": "Sweet golden-green and seedless black raisins.",
+      "categoryName": "Dry Fruits & Nuts",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-RAISINS_KISHMISH",
+      "packSize": "250g",
+      "unit": "pack",
+      "mrp": 120,
+      "aliases": "raisins,kishmish,black raisins,munakka",
+      "variants": [
+        {
+          "name": "Green Kishmish 250g",
+          "packSize": "250g",
+          "unit": "pack",
+          "mrp": 120
+        },
+        {
+          "name": "Black Raisins 250g",
+          "packSize": "250g Black",
+          "unit": "pack",
+          "mrp": 165
+        }
+      ]
+    },
+    {
+      "id": "univ_pistachios_walnuts_anjeer",
+      "name": "Pistachios, Walnut Kernels & Afghani Figs",
+      "brand": "Kashmiri / Afghani",
+      "description": "Roasted salted pista, Kashmiri akhrot giri & Afghani anjeer.",
+      "categoryName": "Dry Fruits & Nuts",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PISTACHIOS_WALNUTS_ANJEER",
+      "packSize": "250g",
+      "unit": "pack",
+      "mrp": 390,
+      "aliases": "pista,pistachios,walnut,akhrot,anjeer,figs",
+      "variants": [
+        {
+          "name": "Roasted Salted Pistachios 200g",
+          "packSize": "200g Pista",
+          "unit": "pack",
+          "mrp": 310
+        },
+        {
+          "name": "Walnut Kernels 250g",
+          "packSize": "250g Akhrot",
+          "unit": "pack",
+          "mrp": 390
+        },
+        {
+          "name": "Afghani Anjeer 250g",
+          "packSize": "250g Anjeer",
+          "unit": "pack",
+          "mrp": 430
+        }
+      ]
+    },
+    {
+      "id": "univ_makhana_seeds",
+      "name": "Phool Makhana & Chia / Flax / Pumpkin Seeds",
+      "brand": "Farmley / True Elements",
+      "description": "Roasted fox nuts and superfood nutrition seeds.",
+      "categoryName": "Dry Fruits & Nuts",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MAKHANA_SEEDS",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 199,
+      "aliases": "makhana,fox nuts,chia seeds,flax seeds,pumpkin seeds",
+      "variants": [
+        {
+          "name": "Phool Makhana 100g",
+          "packSize": "100g Makhana",
+          "unit": "pack",
+          "mrp": 145
+        },
+        {
+          "name": "Chia Seeds 200g",
+          "packSize": "200g Chia",
+          "unit": "pack",
+          "mrp": 199
+        },
+        {
+          "name": "Flax Seeds (Alsi) 200g",
+          "packSize": "200g Flax",
+          "unit": "pack",
+          "mrp": 110
+        },
+        {
+          "name": "Pumpkin Seeds 200g",
+          "packSize": "200g Pumpkin",
+          "unit": "pack",
+          "mrp": 215
+        }
+      ]
+    },
+    {
+      "id": "univ_jeera_butter_biscuits",
+      "name": "Bakery Jeera Butter Biscuits",
+      "brand": "Fresh Bakery",
+      "description": "Crisp roasted cumin tea-time bakery butter cookies.",
+      "categoryName": "Biscuits & Cookies",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-JEERA_BUTTER_BISCUITS",
+      "packSize": "250g",
+      "unit": "pack",
+      "mrp": 75,
+      "aliases": "jeera biscuit,zeera butter,bakery biscuit",
+      "variants": [
+        {
+          "name": "250g Box",
+          "packSize": "250g",
+          "unit": "pack",
+          "mrp": 75
+        }
+      ]
+    },
+    {
+      "id": "univ_brown_bread",
+      "name": "Whole Wheat Brown Bread",
+      "brand": "Harvest Gold / House Bakery",
+      "description": "Fresh baked wholesome brown bread loaf.",
+      "categoryName": "Rusk & Toast",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-BROWN_BREAD",
+      "packSize": "400g",
+      "unit": "loaf",
+      "mrp": 50,
+      "aliases": "brown bread,wheat bread,atta bread",
+      "variants": [
+        {
+          "name": "400g Loaf",
+          "packSize": "400g",
+          "unit": "loaf",
+          "mrp": 50
+        }
+      ]
+    },
+    {
+      "id": "univ_cake_rusk",
+      "name": "Crispy Bakery Cake Rusk",
+      "brand": "Fresh Bakery",
+      "description": "Golden buttery twice-baked sponge cake rusk slices.",
+      "categoryName": "Rusk & Toast",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CAKE_RUSK",
+      "packSize": "250g",
+      "unit": "pack",
+      "mrp": 110,
+      "aliases": "cake rusk,tea cake toast",
+      "variants": [
+        {
+          "name": "250g Pack",
+          "packSize": "250g",
+          "unit": "pack",
+          "mrp": 110
+        }
+      ]
+    },
+    {
+      "id": "univ_lotte_choco_pie",
+      "name": "Lotte Choco Pie (6 pcs)",
+      "brand": "Lotte",
+      "description": "Soft sponge cakes filled with marshmallow and coated in chocolate.",
+      "categoryName": "Chocolates",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-LOTTE_CHOCO_PIE",
+      "packSize": "6 pcs",
+      "unit": "box",
+      "mrp": 90,
+      "aliases": "lotte choco pie,choco pie,marshmallow pie",
+      "variants": [
+        {
+          "name": "Box of 6 pcs",
+          "packSize": "6 pcs",
+          "unit": "box",
+          "mrp": 90
+        }
+      ]
+    },
+    {
+      "id": "univ_party_special_candles",
+      "name": "Magic Relighting & Lotus Musical Candles",
+      "brand": "Party Mart",
+      "description": "Magic relighting birthday candles & blooming musical lotus candle.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PARTY_SPECIAL_CANDLES",
+      "packSize": "1 pack",
+      "unit": "pack",
+      "mrp": 95,
+      "aliases": "magic candles,relighting candles,lotus candle,musical candle",
+      "variants": [
+        {
+          "name": "Magic Relighting Candles (10 pcs)",
+          "packSize": "10 pcs",
+          "unit": "pack",
+          "mrp": 40
+        },
+        {
+          "name": "Lotus Musical Candle",
+          "packSize": "1 pc",
+          "unit": "piece",
+          "mrp": 95
+        }
+      ]
+    },
+    {
+      "id": "univ_party_banners_props",
+      "name": "Rainbow / Butterfly Toppers, Foil Banner, Pump, Caps & Knife",
+      "brand": "Party Mart",
+      "description": "Birthday celebration banners, themed cake toppers, pumps, caps & cake knives.",
+      "categoryName": "Bakery Accessories",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-PARTY_BANNERS_PROPS",
+      "packSize": "Assorted",
+      "unit": "piece",
+      "mrp": 65,
+      "aliases": "rainbow topper,butterfly topper,birthday banner,balloon pump,party caps,cake knife",
+      "variants": [
+        {
+          "name": "Rainbow Cake Topper Set",
+          "packSize": "1 set",
+          "unit": "set",
+          "mrp": 65
+        },
+        {
+          "name": "Hand Balloon Pump",
+          "packSize": "1 pc",
+          "unit": "piece",
+          "mrp": 65
+        },
+        {
+          "name": "Party Caps Pack (10 pcs)",
+          "packSize": "10 pcs",
+          "unit": "pack",
+          "mrp": 60
+        }
+      ]
+    }
+  ]
+}

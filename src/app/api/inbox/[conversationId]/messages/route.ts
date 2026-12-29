@@ -2,7 +2,11 @@ import { recordSecurityAudit } from "@/lib/audit";
 import { requireApiSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { serializeConversation } from "@/lib/serializers";
-import { sendWhatsAppTextMessage } from "@/lib/services/whatsapp";
+import {
+  sendWhatsAppImageMessage,
+  sendWhatsAppTextMessage,
+} from "@/lib/services/whatsapp";
+import type { AiProductMediaAttachment } from "@/types/database";
 
 export async function POST(
   request: Request,
@@ -28,6 +32,7 @@ export async function POST(
   const body = (await request.json()) as {
     body?: string;
     approveAiDraft?: boolean;
+    mediaItems?: { imageUrl: string; caption?: string }[];
   };
   const text = body.body?.trim();
   if (!text) {
@@ -72,6 +77,62 @@ export async function POST(
       ? ("OWNER" as const)
       : ("STAFF" as const);
 
+  const mediaQueue: { imageUrl: string; caption: string }[] = [];
+  if (Array.isArray(body.mediaItems)) {
+    for (const m of body.mediaItems) {
+      if (m.imageUrl?.trim()) {
+        mediaQueue.push({
+          imageUrl: m.imageUrl.trim(),
+          caption: m.caption?.trim() || "",
+        });
+      }
+    }
+  } else if (body.approveAiDraft && conversation.pendingAiMediaJson) {
+    try {
+      const parsed = JSON.parse(
+        conversation.pendingAiMediaJson
+      ) as AiProductMediaAttachment[];
+      if (Array.isArray(parsed)) {
+        for (const m of parsed) {
+          if (m.imageUrl?.trim()) {
+            mediaQueue.push({
+              imageUrl: m.imageUrl.trim(),
+              caption: m.caption || m.name || "",
+            });
+          }
+        }
+      }
+    } catch {
+      // ignore malformed pending media json
+    }
+  }
+
+  const sentMediaResults: {
+    imageUrl: string;
+    caption: string;
+    waMessageId?: string;
+  }[] = [];
+  for (const media of mediaQueue.slice(0, 5)) {
+    const imgRes = await sendWhatsAppImageMessage(
+      conversation.customer.phone,
+      media.imageUrl,
+      media.caption,
+      {
+        shopId,
+        conversationId: conversation.id,
+        lastInboundAt: conversation.lastInboundAt,
+        messageType: "FREE_FORM_REPLY",
+      }
+    );
+    if (imgRes.sent) {
+      sentMediaResults.push({
+        imageUrl: media.imageUrl,
+        caption: media.caption,
+        waMessageId: imgRes.waMessageId,
+      });
+    }
+  }
+
   await prisma.$transaction(async (tx) => {
     await tx.whatsAppMessage.create({
       data: {
@@ -85,13 +146,32 @@ export async function POST(
         deliveryStatus: "SENT",
       },
     });
+    for (const sentImg of sentMediaResults) {
+      await tx.whatsAppMessage.create({
+        data: {
+          shopId,
+          conversationId: conversation.id,
+          waMessageId: sentImg.waMessageId ?? null,
+          direction: "OUTBOUND",
+          senderType,
+          body: sentImg.caption,
+          mediaUrl: sentImg.imageUrl,
+          mediaType: "IMAGE",
+          deliveryStatus: "SENT",
+        },
+      });
+    }
     await tx.whatsAppConversation.update({
       where: { id: conversation.id },
       data: {
         lastMessageAt: new Date(),
         unreadCount: 0,
         ...(body.approveAiDraft
-          ? { pendingAiDraft: null, pendingAiDraftAt: null }
+          ? {
+              pendingAiDraft: null,
+              pendingAiDraftAt: null,
+              pendingAiMediaJson: null,
+            }
           : { aiPaused: true }),
       },
     });

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   BarChart3,
@@ -9,14 +9,20 @@ import {
   CheckCircle2,
   CreditCard,
   Download,
+  FileSpreadsheet,
   FileText,
+  Globe2,
+  Minus,
   Monitor,
   PackageCheck,
+  Plus,
   Printer,
   Receipt,
   RefreshCw,
   Save,
+  ScanBarcode,
   Search,
+  ShoppingCart,
   Sparkles,
   Tag,
   Trash2,
@@ -25,14 +31,23 @@ import {
 } from "lucide-react";
 import { InvoicePreviewModal } from "@/components/dashboard/billing/InvoicePreviewModal";
 import type { CustomerFormValues } from "@/components/dashboard/CustomersView";
+import { BulkImportModal } from "@/components/dashboard/pos/BulkImportModal";
+import { ProductLibraryImage } from "@/components/dashboard/pos/ProductLibraryImage";
+import { UniversalCatalogModal } from "@/components/dashboard/pos/UniversalCatalogModal";
+import {
+  ProductFormModal,
+  type ProductFormValues,
+} from "@/components/dashboard/ProductModals";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Modal } from "@/components/ui/Modal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StatCard } from "@/components/ui/StatCard";
+import { BarcodeScanBuffer, isEditableElement } from "@/lib/barcodeScanner";
 import { formatCurrency, formatDateTimeIN } from "@/lib/currency";
 import { calculatePosTotals } from "@/lib/posCalculations";
 import { parseNaturalLanguageOrder, type ParsedPosItem } from "@/lib/posParser";
+import { smartSearchProducts } from "@/lib/posSearch";
 import type {
   BillingCounter,
   Category,
@@ -48,8 +63,10 @@ import type {
   PrinterPaperSize,
   PrinterProfileView,
   Product,
+  ProductVariant,
   Shop,
   StockMovementView,
+  UniversalProductView,
   UserRole,
 } from "@/types/database";
 
@@ -82,6 +99,8 @@ export interface PosBillSubmitPayload {
   notes?: string;
   items: {
     productId?: string;
+    variantId?: string;
+    variantName?: string;
     title: string;
     description?: string;
     weight?: string;
@@ -98,6 +117,8 @@ export interface PosBillSubmitPayload {
 interface BillDraftLine {
   id: string;
   productId?: string;
+  variantId?: string;
+  variantName?: string;
   title: string;
   description?: string;
   weight?: string;
@@ -171,11 +192,15 @@ interface PosBillingViewProps {
   onDeleteCounter: (counterId: string) => Promise<void>;
   onAdjustInventory: (payload: {
     productId: string;
+    variantId?: string;
     changeQty: number;
+    setStockQty?: number;
     reason: "RESTOCK" | "MANUAL_ADJUST";
     note?: string;
     trackStock?: boolean;
     lowStockThreshold?: number;
+    costPrice?: number | null;
+    price?: number;
   }) => Promise<void>;
   onSaveCouponOffer: (payload: {
     code: string;
@@ -199,6 +224,8 @@ interface PosBillingViewProps {
   ) => Promise<void>;
   onPrintKitchenForInvoice?: (invoice: Invoice) => Promise<void>;
   onPrintPackingForInvoice?: (invoice: Invoice) => Promise<void>;
+  onRefreshCatalog?: () => Promise<void>;
+  onQuickCreateProduct?: (values: ProductFormValues) => Promise<void>;
 }
 
 const NL_EXAMPLES = [
@@ -243,6 +270,8 @@ export function PosBillingView({
   onDispatchInvoicePrint,
   onPrintKitchenForInvoice,
   onPrintPackingForInvoice,
+  onRefreshCatalog,
+  onQuickCreateProduct,
 }: PosBillingViewProps) {
   const [activeTab, setActiveTab] = useState<
     "pos" | "history" | "inventory" | "counters" | "reports"
@@ -291,10 +320,33 @@ export function PosBillingView({
     activeCounters[0]?.id ?? ""
   );
   const [catalogSearch, setCatalogSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("ALL");
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
+  const [barcodeInput, setBarcodeInput] = useState("");
+  const [barcodeFeedback, setBarcodeFeedback] = useState<string | null>(null);
+  const [universalOpen, setUniversalOpen] = useState(false);
+  const [bulkImportOpen, setBulkImportOpen] = useState(false);
+  const [nlOpen, setNlOpen] = useState(false);
+  const [unknownBarcodeState, setUnknownBarcodeState] = useState<{
+    open: boolean;
+    code: string;
+    universalMatch: UniversalProductView | null;
+    externalNote: string | null;
+  }>({ open: false, code: "", universalMatch: null, externalNote: null });
+  const [quickBarcodeProductOpen, setQuickBarcodeProductOpen] = useState(false);
+  const checkoutRef = useRef<HTMLDivElement | null>(null);
+  const scannerBufferRef = useRef(new BarcodeScanBuffer({ maxInterKeyMs: 80, minLength: 4 }));
   const [nlInput, setNlInput] = useState("");
   const [pendingParsed, setPendingParsed] = useState<ParsedPosItem[]>([]);
   const [billLines, setBillLines] = useState<BillDraftLine[]>([]);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      setDebouncedSearch(catalogSearch);
+    }, 140);
+    return () => window.clearTimeout(t);
+  }, [catalogSearch]);
 
   // Order link, source & Customer selection
   const [connectOrderId, setConnectOrderId] = useState("");
@@ -401,8 +453,12 @@ export function PosBillingView({
   const [offerMinOrder, setOfferMinOrder] = useState("0");
 
   const [invProductId, setInvProductId] = useState(products[0]?.id ?? "");
+  const [invVariantId, setInvVariantId] = useState("");
+  const [invMode, setInvMode] = useState<"DELTA" | "SET">("DELTA");
   const [invDelta, setInvDelta] = useState("10");
   const [invReason, setInvReason] = useState<"RESTOCK" | "MANUAL_ADJUST">("RESTOCK");
+  const [invCostPrice, setInvCostPrice] = useState("");
+  const [invSellingPrice, setInvSellingPrice] = useState("");
   const [invNote, setInvNote] = useState("");
 
   const canManageAdmin = userRole === "OWNER" || userRole === "MANAGER";
@@ -507,21 +563,40 @@ export function PosBillingView({
     [splitRows]
   );
 
-  // Catalog filtering
-  const filteredProducts = useMemo(() => {
-    const q = catalogSearch.trim().toLowerCase();
-    return products.filter((p) => {
-      if (selectedCategory !== "ALL" && p.categoryId !== selectedCategory) {
-        return false;
-      }
-      if (!q) return true;
-      return (
-        p.name.toLowerCase().includes(q) ||
-        (p.sku || "").toLowerCase().includes(q) ||
-        (p.flavors || "").toLowerCase().includes(q)
-      );
-    });
-  }, [products, catalogSearch, selectedCategory]);
+  // Smart Catalog Search & Category Filtering (Phase 13.3)
+  const sortedCategories = useMemo(
+    () => [...categories].sort((a, b) => a.sortOrder - b.sortOrder),
+    [categories]
+  );
+
+  const categoryMap = useMemo(
+    () => new Map(categories.map((c) => [c.id, c.name])),
+    [categories]
+  );
+
+  const posVisibleProducts = useMemo(
+    () => products.filter((p) => p.showInPos !== false),
+    [products]
+  );
+
+  const smartSearch = useMemo(
+    () =>
+      smartSearchProducts(debouncedSearch, posVisibleProducts, categories, {
+        categoryId: selectedCategory,
+        limit: 80,
+      }),
+    [debouncedSearch, posVisibleProducts, categories, selectedCategory]
+  );
+
+  const filteredProducts = useMemo(
+    () => smartSearch.results.map((r) => r.product),
+    [smartSearch]
+  );
+
+  const totalBillItemsCount = useMemo(
+    () => billLines.reduce((sum, l) => sum + l.quantity, 0),
+    [billLines]
+  );
 
   // Connect existing Website / WhatsApp / Instagram Order into Register without creating duplicate sale
   const handleSelectOnlineOrder = (oid: string) => {
@@ -623,47 +698,223 @@ export function PosBillingView({
     if (pendingParsed.length <= 1) setNlInput("");
   };
 
-  const addCatalogProduct = (product: Product) => {
-    setPosError(null);
-    if (product.priceOnRequest || product.price <= 0) {
-      setPosError(
-        `"${product.name}" has Price on Request. Use "Add Custom Cake / Manual Price" with owner-approved price.`
-      );
-      return;
-    }
-    const currentCartQty = billLines
-      .filter((l) => l.productId === product.id)
-      .reduce((s, l) => s + l.quantity, 0);
-    if (product.trackStock && (product.stockQty ?? 0) <= currentCartQty) {
-      setPosError(
-        `Out of stock for "${product.name}" (available: ${product.stockQty ?? 0}). Restock in Inventory tab.`
-      );
-      return;
-    }
-    setBillLines((prev) => {
-      const existing = prev.find(
-        (l) => l.productId === product.id && l.unitPrice === product.price
-      );
-      if (existing) {
-        return prev.map((l) =>
-          l.id === existing.id ? { ...l, quantity: l.quantity + 1 } : l
-        );
+  const addCatalogProduct = useCallback(
+    (product: Product, variant?: ProductVariant, qtyToAdd = 1) => {
+      setPosError(null);
+      if (!product.isAvailable || (variant && !variant.isAvailable)) {
+        setPosError(`"${product.name}" is currently unavailable / paused.`);
+        return;
       }
-      return [
-        ...prev,
-        {
-          id: `cat_${product.id}_${Date.now().toString(36)}`,
-          productId: product.id,
-          title: product.name,
-          quantity: 1,
-          unitPrice: product.price,
-          catalogPrice: product.price,
-          itemDiscountAmount: 0,
-          itemGstRate: product.itemGstRate,
-        },
-      ];
-    });
+      const effectivePrice = variant ? variant.price : product.price;
+      if (product.priceOnRequest || effectivePrice <= 0) {
+        setPosError(
+          `"${product.name}" has Price on Request. Use "Add Custom Cake / Manual Price" with owner-approved price.`
+        );
+        return;
+      }
+
+      const qtyIncrement = Math.max(1, Math.round(qtyToAdd));
+      const useVariantStock = Boolean(variant && variant.trackStock);
+      const trackStock = useVariantStock ? true : Boolean(product.trackStock);
+      const availableStock = useVariantStock
+        ? variant?.stockQty ?? 0
+        : product.stockQty ?? 0;
+
+      const currentCartQty = billLines
+        .filter((l) =>
+          useVariantStock
+            ? l.productId === product.id && l.variantId === variant?.id
+            : l.productId === product.id
+        )
+        .reduce((s, l) => s + l.quantity, 0);
+
+      if (trackStock && availableStock < currentCartQty + qtyIncrement) {
+        setPosError(
+          `Insufficient stock for "${product.name}${variant ? ` (${variant.name})` : ""}" (available: ${availableStock}). Restock in Inventory tab.`
+        );
+        return;
+      }
+
+      const lineTitle = variant
+        ? `${product.name} (${variant.name})`
+        : product.name;
+
+      setBillLines((prev) => {
+        const existing = prev.find(
+          (l) =>
+            l.productId === product.id &&
+            (l.variantId || undefined) === (variant?.id || undefined) &&
+            l.unitPrice === effectivePrice
+        );
+        if (existing) {
+          return prev.map((l) =>
+            l.id === existing.id
+              ? { ...l, quantity: l.quantity + qtyIncrement }
+              : l
+          );
+        }
+        return [
+          ...prev,
+          {
+            id: `cat_${product.id}_${variant?.id || "base"}_${Date.now().toString(36)}`,
+            productId: product.id,
+            variantId: variant?.id,
+            variantName: variant?.name,
+            title: lineTitle,
+            weight: variant?.packSize || product.packSize,
+            quantity: qtyIncrement,
+            unitPrice: effectivePrice,
+            catalogPrice: effectivePrice,
+            itemDiscountAmount: 0,
+            itemGstRate: product.itemGstRate,
+          },
+        ];
+      });
+    },
+    [billLines]
+  );
+
+  const adjustCatalogProductQty = useCallback(
+    (product: Product, variant: ProductVariant | undefined, delta: number) => {
+      if (delta > 0) {
+        addCatalogProduct(product, variant, delta);
+        return;
+      }
+      setBillLines((prev) => {
+        const target = prev.find(
+          (l) =>
+            l.productId === product.id &&
+            (l.variantId || undefined) === (variant?.id || undefined)
+        );
+        if (!target) return prev;
+        const nextQty = target.quantity + delta;
+        if (nextQty <= 0) {
+          return prev.filter((l) => l.id !== target.id);
+        }
+        return prev.map((l) =>
+          l.id === target.id ? { ...l, quantity: nextQty } : l
+        );
+      });
+    },
+    [addCatalogProduct]
+  );
+
+  const handleBarcodeLookup = async (rawCode: string) => {
+    const code = rawCode.trim();
+    if (!code) return;
+    setPosError(null);
+    setBarcodeFeedback(null);
+    const norm = code.toLowerCase();
+
+    // 1. Instant local match across variants then products
+    for (const p of products) {
+      for (const v of p.variants || []) {
+        if (
+          (v.barcode && v.barcode.trim().toLowerCase() === norm) ||
+          (v.sku && v.sku.trim().toLowerCase() === norm)
+        ) {
+          addCatalogProduct(p, v, 1);
+          setBarcodeFeedback(`Scanned: ${p.name} (${v.name})`);
+          setBarcodeInput("");
+          return;
+        }
+      }
+      if (
+        (p.barcode && p.barcode.trim().toLowerCase() === norm) ||
+        (p.sku && p.sku.trim().toLowerCase() === norm)
+      ) {
+        addCatalogProduct(p, undefined, 1);
+        setBarcodeFeedback(`Scanned: ${p.name}`);
+        setBarcodeInput("");
+        return;
+      }
+    }
+
+    // 2. Fallback server lookup (checks shop DB + Universal Catalogue + external adapter)
+    try {
+      const res = await fetch(
+        `/api/products/barcode?code=${encodeURIComponent(code)}`,
+        { cache: "no-store" }
+      );
+      const data = (await res.json()) as {
+        found?: boolean;
+        product?: Product;
+        variant?: ProductVariant | null;
+        universalMatch?: UniversalProductView | null;
+        externalLookup?: { message?: string } | null;
+        error?: string;
+      };
+      if (res.ok && data.found && data.product) {
+        addCatalogProduct(data.product, data.variant || undefined, 1);
+        setBarcodeFeedback(
+          `Scanned: ${data.product.name}${data.variant ? ` (${data.variant.name})` : ""}`
+        );
+        setBarcodeInput("");
+        return;
+      }
+      setBarcodeInput("");
+      setUnknownBarcodeState({
+        open: true,
+        code,
+        universalMatch: data.universalMatch ?? null,
+        externalNote: data.externalLookup?.message ?? null,
+      });
+    } catch {
+      setPosError(`Failed to look up barcode "${code}".`);
+    }
   };
+
+  const barcodeLookupRef = useRef(handleBarcodeLookup);
+  useEffect(() => {
+    barcodeLookupRef.current = handleBarcodeLookup;
+  });
+
+  // Focus-safe global USB keyboard-wedge barcode listener (Phase 13.5)
+  useEffect(() => {
+    if (
+      activeTab !== "pos" ||
+      customModalOpen ||
+      quickCustOpen ||
+      universalOpen ||
+      bulkImportOpen ||
+      unknownBarcodeState.open ||
+      quickBarcodeProductOpen
+    ) {
+      return;
+    }
+
+    const handleKeyDown = (ev: KeyboardEvent) => {
+      const targetInfo = isEditableElement(ev.target);
+      const completed = scannerBufferRef.current.handleKey({
+        key: ev.key,
+        timeStamp: ev.timeStamp,
+        ctrlKey: ev.ctrlKey,
+        altKey: ev.altKey,
+        metaKey: ev.metaKey,
+        targetTagName: (ev.target as HTMLElement | null)?.tagName,
+        isContentEditable:
+          targetInfo.isEditable &&
+          !targetInfo.isDedicatedBarcodeInput &&
+          (ev.target as HTMLElement | null)?.isContentEditable,
+        isDedicatedBarcodeInput: targetInfo.isDedicatedBarcodeInput,
+      });
+      if (completed) {
+        ev.preventDefault();
+        void barcodeLookupRef.current(completed);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [
+    activeTab,
+    customModalOpen,
+    quickCustOpen,
+    universalOpen,
+    bulkImportOpen,
+    unknownBarcodeState.open,
+    quickBarcodeProductOpen,
+  ]);
 
   const handleAddCustomCakeItem = (e: React.FormEvent) => {
     e.preventDefault();
@@ -760,6 +1011,8 @@ export function PosBillingView({
       notes: billNotes.trim() || undefined,
       items: billLines.map((l) => ({
         productId: l.productId,
+        variantId: l.variantId,
+        variantName: l.variantName,
         title: l.title.trim(),
         description: l.description,
         weight: l.weight,
@@ -1122,7 +1375,11 @@ export function PosBillingView({
   };
 
   const lowStockProducts = products.filter(
-    (p) => p.trackStock && (p.stockQty ?? 0) <= (p.lowStockThreshold ?? 5)
+    (p) =>
+      (p.trackStock && (p.stockQty ?? 0) <= (p.lowStockThreshold ?? 5)) ||
+      (p.variants ?? []).some(
+        (v) => v.trackStock && (v.stockQty ?? 0) <= (v.lowStockThreshold ?? 5)
+      )
   );
 
   return (
@@ -1215,56 +1472,457 @@ export function PosBillingView({
         </div>
       )}
 
-      {/* TAB 1: POS REGISTER */}
+      {/* TAB 1: POS REGISTER (Smart POS 2.0) */}
       {activeTab === "pos" && (
-        <div className="grid gap-6 lg:grid-cols-3">
-          {/* Left 2 Columns: Natural Language + Fast Catalog Browser + Cart */}
-          <div className="min-w-0 space-y-5 lg:col-span-2">
-            {/* Natural Language Billing */}
-            <div className="rounded-2xl border border-gold/40 bg-surface p-4 shadow-xs">
-              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="grid gap-6 pb-20 lg:grid-cols-12 lg:pb-0">
+          {/* Left 7/8 Columns: Smart Search + Barcode + Visual Product Library + Cart */}
+          <div className="min-w-0 space-y-5 lg:col-span-7 xl:col-span-8">
+            {/* Smart Search & Barcode Bar (Always Accessible, Sky-Blue Accents) */}
+            <div className="space-y-3 rounded-2xl border border-sky-border bg-surface p-4 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-soft text-sky-text">
+                    <Sparkles className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h2 className="font-serif text-base font-semibold text-ink">
+                      Visual Product Library ({filteredProducts.length})
+                    </h2>
+                    <p className="text-[11px] text-ink-muted">
+                      One-click add, USB barcode ready, smart quantity &amp; price search
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {canManageAdmin && onRefreshCatalog && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setUniversalOpen(true)}
+                        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-sky-border bg-sky-soft px-3 py-1 text-xs font-semibold text-sky-text transition hover:border-burgundy"
+                      >
+                        <Globe2 className="h-3.5 w-3.5" />
+                        Universal Product Catalogue
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setBulkImportOpen(true)}
+                        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-border-subtle bg-canvas px-3 py-1 text-xs font-semibold text-ink transition hover:border-burgundy"
+                      >
+                        <FileSpreadsheet className="h-3.5 w-3.5 text-burgundy" />
+                        Import CSV/XLSX
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setCustomModalOpen(true)}
+                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-burgundy/40 bg-burgundy-soft px-3 py-1 text-xs font-semibold text-burgundy hover:bg-burgundy hover:text-white"
+                  >
+                    <CakeSlice className="h-3.5 w-3.5" />
+                    Custom Cake / Manual
+                  </button>
+                </div>
+              </div>
+
+              {/* Search + Barcode Row */}
+              <div className="grid gap-2.5 md:grid-cols-12">
+                <div className="relative md:col-span-7">
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-sky-text" />
+                  <input
+                    type="search"
+                    value={catalogSearch}
+                    onChange={(e) => setCatalogSearch(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && smartSearch.results.length > 0) {
+                        e.preventDefault();
+                        if (!smartSearch.isAmbiguous) {
+                          const top = smartSearch.results[0];
+                          addCatalogProduct(
+                            top.product,
+                            top.matchedVariant,
+                            smartSearch.suggestedQuantity
+                          );
+                          setCatalogSearch("");
+                        }
+                      }
+                    }}
+                    placeholder="Search name, brand, barcode, SKU, alias, price (20), or qty (5 Dairy Milk)..."
+                    className="w-full rounded-xl border border-sky-border bg-canvas py-2 pl-9 pr-3 text-xs text-ink focus:border-burgundy focus:outline-none"
+                  />
+                </div>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void handleBarcodeLookup(barcodeInput);
+                  }}
+                  className="flex gap-1.5 md:col-span-5"
+                >
+                  <div className="relative min-w-0 flex-1">
+                    <ScanBarcode className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-sky-text" />
+                    <input
+                      type="text"
+                      data-barcode-input="true"
+                      value={barcodeInput}
+                      onChange={(e) => setBarcodeInput(e.target.value)}
+                      placeholder="Scan or enter barcode..."
+                      className="w-full rounded-xl border border-border-subtle bg-canvas py-2 pl-8 pr-2.5 text-xs text-ink focus:border-burgundy focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="min-h-[36px] shrink-0 rounded-xl bg-burgundy px-3 py-1.5 text-xs font-semibold text-white hover:bg-burgundy-hover"
+                  >
+                    Scan
+                  </button>
+                </form>
+              </div>
+
+              {barcodeFeedback && (
+                <div className="flex items-center justify-between rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-900">
+                  <span>{barcodeFeedback}</span>
+                  <button
+                    type="button"
+                    onClick={() => setBarcodeFeedback(null)}
+                    className="text-[11px] underline"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              )}
+
+              {/* Smart Search Signals (Qty Parsing / Price Match / Ambiguity Guard) */}
+              {debouncedSearch.trim() && (
+                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                  {smartSearch.suggestedQuantity > 1 && (
+                    <Badge variant="gold">
+                      Parsed Qty: {smartSearch.suggestedQuantity}× &quot;{smartSearch.effectiveQuery}&quot;
+                    </Badge>
+                  )}
+                  {smartSearch.isPriceQuery && (
+                    <Badge variant="neutral">
+                      Price match: {formatCurrency(Number(smartSearch.effectiveQuery), shop.currency)}
+                    </Badge>
+                  )}
+                  {smartSearch.isAmbiguous && smartSearch.results.length > 1 && (
+                    <span className="font-medium text-sky-text">
+                      Multiple matches found — click the exact product below to add.
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {/* Dynamic Horizontal Category Navigation Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("ALL")}
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                    selectedCategory === "ALL"
+                      ? "bg-burgundy text-white shadow-xs"
+                      : "border border-border-subtle bg-canvas text-ink-muted hover:border-sky-border hover:text-ink"
+                  }`}
+                >
+                  All ({posVisibleProducts.length})
+                </button>
+                {sortedCategories
+                  .filter((c) => c.isActive)
+                  .map((c) => {
+                    const count = posVisibleProducts.filter((p) => p.categoryId === c.id).length;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => setSelectedCategory(c.id)}
+                        className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                          selectedCategory === c.id
+                            ? "bg-burgundy text-white shadow-xs"
+                            : "border border-border-subtle bg-canvas text-ink-muted hover:border-sky-border hover:text-ink"
+                        }`}
+                      >
+                        {c.name} ({count})
+                      </button>
+                    );
+                  })}
+              </div>
+
+              {/* Visual Product Library Cards */}
+              {smartSearch.results.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-border-subtle py-10 text-center text-xs text-ink-muted">
+                  No products matched &quot;{debouncedSearch}&quot;. Try another search or open the Universal Catalogue.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:grid-cols-3">
+                  {smartSearch.results.map(({ product: prod, matchedVariant }) => {
+                    const variants = prod.variants ?? [];
+                    const selectedVarId =
+                      selectedVariants[prod.id] ||
+                      matchedVariant?.id ||
+                      variants.find((v) => v.isDefault)?.id ||
+                      variants[0]?.id;
+                    const activeVariant =
+                      variants.find((v) => v.id === selectedVarId) || undefined;
+
+                    const displayPrice = activeVariant ? activeVariant.price : prod.price;
+                    const displayMrp = activeVariant?.mrp ?? prod.mrp;
+                    const displayPack =
+                      activeVariant?.packSize || prod.packSize || prod.unit;
+                    const trackStock = activeVariant?.trackStock
+                      ? true
+                      : Boolean(prod.trackStock);
+                    const stockQty = activeVariant?.trackStock
+                      ? activeVariant.stockQty
+                      : prod.stockQty ?? 0;
+                    const lowThreshold = activeVariant?.trackStock
+                      ? activeVariant.lowStockThreshold
+                      : prod.lowStockThreshold ?? 5;
+
+                    const isUnavailable =
+                      !prod.isAvailable ||
+                      (activeVariant ? !activeVariant.isAvailable : false);
+                    const trackedOut = trackStock && stockQty <= 0;
+                    const low =
+                      trackStock && stockQty > 0 && stockQty <= lowThreshold;
+                    const disabled = isUnavailable || trackedOut;
+
+                    const cartQty = billLines
+                      .filter(
+                        (l) =>
+                          l.productId === prod.id &&
+                          (l.variantId || undefined) === (activeVariant?.id || undefined)
+                      )
+                      .reduce((s, l) => s + l.quantity, 0);
+
+                    const thumb =
+                      prod.images?.find((i) => i.isPrimary)?.url ||
+                      prod.images?.[0]?.url;
+                    const catName = categoryMap.get(prod.categoryId) || "Item";
+                    const addQty =
+                      debouncedSearch.trim() && smartSearch.suggestedQuantity > 1
+                        ? smartSearch.suggestedQuantity
+                        : 1;
+
+                    return (
+                      <div
+                        key={prod.id}
+                        className={`group flex flex-col justify-between overflow-hidden rounded-2xl border transition ${
+                          cartQty > 0
+                            ? "border-burgundy bg-sky-soft/35 shadow-sm"
+                            : disabled
+                              ? "border-rose-200 bg-rose-50/30 opacity-70"
+                              : "border-border-subtle bg-canvas hover:border-sky-strong hover:shadow-sm"
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          disabled={disabled}
+                          onClick={() => addCatalogProduct(prod, activeVariant, addQty)}
+                          className="flex-1 text-left focus:outline-none disabled:cursor-not-allowed"
+                        >
+                          <div
+                            className={`relative aspect-[4/3] w-full overflow-hidden border-b border-border-subtle ${
+                              thumb?.startsWith("/images/universal/") ? "bg-white" : "bg-surface"
+                            }`}
+                          >
+                            <ProductLibraryImage
+                              src={thumb}
+                              alt={prod.name}
+                              categoryName={catName}
+                              fit={thumb?.startsWith("/images/universal/") ? "contain" : "cover"}
+                              className="transition duration-300 group-hover:scale-[1.03]"
+                            />
+                            <span className="absolute top-2 left-2 rounded-lg bg-surface/90 px-2 py-0.5 text-[10px] font-semibold text-ink shadow-xs">
+                              {catName}
+                            </span>
+                            {cartQty > 0 && (
+                              <span className="absolute top-2 right-2 rounded-full bg-burgundy px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                                {cartQty} in bill
+                              </span>
+                            )}
+                            <span
+                              className={`absolute bottom-2 left-2 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                                isUnavailable
+                                  ? "bg-rose-600 text-white"
+                                  : trackedOut
+                                    ? "bg-rose-600 text-white"
+                                    : low
+                                      ? "bg-amber-100 text-amber-950"
+                                      : trackStock
+                                        ? "bg-emerald-100 text-emerald-950"
+                                        : "bg-surface/90 text-ink-muted"
+                              }`}
+                            >
+                              {isUnavailable
+                                ? "Unavailable"
+                                : trackedOut
+                                  ? "Out of Stock"
+                                  : trackStock
+                                    ? `Stock: ${stockQty}`
+                                    : "Made to order"}
+                            </span>
+                          </div>
+
+                          <div className="space-y-1 p-3 pb-2">
+                            {(prod.brand || displayPack) && (
+                              <p className="truncate text-[10px] font-bold uppercase tracking-wider text-sky-text">
+                                {prod.brand ? `${prod.brand} · ` : ""}
+                                {displayPack}
+                              </p>
+                            )}
+                            <h3 className="line-clamp-2 text-xs font-semibold leading-snug text-ink">
+                              {prod.name}
+                            </h3>
+                            <div className="flex flex-wrap items-baseline gap-1.5 pt-0.5">
+                              <span className="font-serif text-base font-bold text-burgundy">
+                                {prod.priceOnRequest || displayPrice <= 0
+                                  ? "Custom Quote"
+                                  : formatCurrency(displayPrice, shop.currency)}
+                              </span>
+                              {displayMrp !== undefined &&
+                                displayMrp > 0 &&
+                                displayMrp !== displayPrice && (
+                                  <span className="text-[11px] text-ink-muted line-through">
+                                    MRP {formatCurrency(displayMrp, shop.currency)}
+                                  </span>
+                                )}
+                              {displayMrp !== undefined &&
+                                displayMrp > 0 &&
+                                displayMrp === displayPrice && (
+                                  <span className="text-[10px] text-ink-muted">
+                                    MRP {formatCurrency(displayMrp, shop.currency)}
+                                  </span>
+                                )}
+                            </div>
+                          </div>
+                        </button>
+
+                        {/* Variant Chips + Inline +/- Stepper */}
+                        <div className="space-y-2 px-3 pb-3">
+                          {variants.length > 0 && (
+                            <div className="flex flex-wrap gap-1">
+                              {variants.map((v) => (
+                                <button
+                                  key={v.id}
+                                  type="button"
+                                  onClick={() =>
+                                    setSelectedVariants((prev) => ({
+                                      ...prev,
+                                      [prod.id]: v.id,
+                                    }))
+                                  }
+                                  className={`rounded-md px-2 py-0.5 text-[10px] font-semibold transition ${
+                                    activeVariant?.id === v.id
+                                      ? "bg-sky-text text-white"
+                                      : "border border-border-subtle bg-surface text-ink-muted hover:border-sky-border"
+                                  }`}
+                                >
+                                  {v.packSize || v.name}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+
+                          {cartQty > 0 ? (
+                            <div className="flex items-center justify-between gap-1 rounded-xl border border-sky-border bg-surface p-1">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  adjustCatalogProductQty(prod, activeVariant, -1)
+                                }
+                                aria-label={`Decrease ${prod.name}`}
+                                className="flex h-7 w-8 items-center justify-center rounded-lg bg-canvas text-ink hover:bg-rose-50 hover:text-rose-700"
+                              >
+                                <Minus className="h-3.5 w-3.5" />
+                              </button>
+                              <span className="text-xs font-bold text-ink">
+                                {cartQty}
+                              </span>
+                              <button
+                                type="button"
+                                disabled={disabled}
+                                onClick={() =>
+                                  adjustCatalogProductQty(prod, activeVariant, 1)
+                                }
+                                aria-label={`Increase ${prod.name}`}
+                                className="flex h-7 w-8 items-center justify-center rounded-lg bg-burgundy text-white hover:bg-burgundy-hover disabled:opacity-40"
+                              >
+                                <Plus className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              disabled={disabled}
+                              onClick={() => addCatalogProduct(prod, activeVariant, addQty)}
+                              className="flex min-h-[32px] w-full items-center justify-center gap-1 rounded-xl border border-sky-border bg-sky-soft py-1 text-xs font-semibold text-sky-text transition hover:bg-burgundy hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                              <Plus className="h-3.5 w-3.5" />
+                              {addQty > 1 ? `Add ${addQty}× to Bill` : "Add to Bill"}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Collapsible Natural Language Billing (Preserved) */}
+            <div className="rounded-2xl border border-border-subtle bg-surface p-3.5 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-gold" />
-                  <h2 className="font-serif text-base font-semibold text-ink">
+                  <h2 className="font-serif text-sm font-semibold text-ink">
                     Natural Language Quick Billing
                   </h2>
                 </div>
-                <Badge variant="gold">Smart Catalog Matcher</Badge>
-              </div>
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <input
-                  type="text"
-                  value={nlInput}
-                  onChange={(e) => setNlInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      handleParseNl();
-                    }
-                  }}
-                  placeholder="e.g. 2 chocolate cakes at 500 rupees each, 3 pastries at 60 rupees each"
-                  className="min-w-0 flex-1 rounded-xl border border-border-subtle bg-canvas px-3 py-2 text-sm text-ink"
-                />
                 <button
                   type="button"
-                  onClick={handleParseNl}
-                  className="min-h-[38px] rounded-xl bg-burgundy px-4 py-2 text-xs font-semibold text-white hover:bg-burgundy-hover"
+                  onClick={() => setNlOpen((prev) => !prev)}
+                  className="text-xs font-semibold text-sky-text hover:underline"
                 >
-                  Parse Order
+                  {nlOpen ? "Hide" : "Open NL Parser"}
                 </button>
               </div>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {NL_EXAMPLES.map((ex) => (
-                  <button
-                    key={ex}
-                    type="button"
-                    onClick={() => setNlInput(ex)}
-                    className="rounded-lg border border-border-subtle bg-canvas px-2 py-1 text-[11px] text-ink-muted hover:border-burgundy"
-                  >
-                    {ex}
-                  </button>
-                ))}
-              </div>
+              {nlOpen && (
+                <div className="mt-3 space-y-2">
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <input
+                      type="text"
+                      value={nlInput}
+                      onChange={(e) => setNlInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          handleParseNl();
+                        }
+                      }}
+                      placeholder="e.g. 2 chocolate cakes at 500 rupees each, 3 pastries at 60 rupees each"
+                      className="min-w-0 flex-1 rounded-xl border border-border-subtle bg-canvas px-3 py-2 text-xs text-ink"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleParseNl}
+                      className="min-h-[36px] rounded-xl bg-burgundy px-4 py-1.5 text-xs font-semibold text-white hover:bg-burgundy-hover"
+                    >
+                      Parse Order
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {NL_EXAMPLES.map((ex) => (
+                      <button
+                        key={ex}
+                        type="button"
+                        onClick={() => setNlInput(ex)}
+                        className="rounded-lg border border-border-subtle bg-canvas px-2 py-1 text-[11px] text-ink-muted hover:border-burgundy"
+                      >
+                        {ex}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               {pendingParsed.length > 0 && (
                 <div className="mt-3 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
                   <p className="flex items-center gap-1.5 font-semibold">
@@ -1304,134 +1962,37 @@ export function PosBillingView({
                 </div>
               )}
             </div>
+          </div>
 
-            {/* Catalog Search, Category Filters & Product Grid */}
-            <div className="space-y-3 rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-serif text-base font-semibold text-ink">
-                  Bakery Product Catalog ({filteredProducts.length})
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setCustomModalOpen(true)}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-burgundy bg-burgundy/5 px-3 py-1 text-xs font-semibold text-burgundy hover:bg-burgundy hover:text-white"
-                >
-                  <CakeSlice className="h-3.5 w-3.5" />
-                  Add Custom Cake / Manual Item
-                </button>
-              </div>
-
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-ink-muted" />
-                  <input
-                    type="search"
-                    value={catalogSearch}
-                    onChange={(e) => setCatalogSearch(e.target.value)}
-                    placeholder="Search cakes, pastries, SKU, flavor..."
-                    className="w-full rounded-xl border border-border-subtle bg-canvas py-2 pl-8 pr-3 text-xs text-ink"
-                  />
-                </div>
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="rounded-xl border border-border-subtle bg-canvas px-3 py-2 text-xs text-ink"
-                >
-                  <option value="ALL">All Categories</option>
-                  {categories.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="grid gap-2.5 sm:grid-cols-2 md:grid-cols-3">
-                {filteredProducts.map((prod) => {
-                  const thumb = prod.images?.[0]?.url;
-                  const trackedOut =
-                    prod.trackStock && (prod.stockQty ?? 0) <= 0;
-                  const low =
-                    prod.trackStock &&
-                    (prod.stockQty ?? 0) > 0 &&
-                    (prod.stockQty ?? 0) <= (prod.lowStockThreshold ?? 5);
-                  return (
-                    <button
-                      key={prod.id}
-                      type="button"
-                      disabled={trackedOut}
-                      onClick={() => addCatalogProduct(prod)}
-                      className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition ${
-                        trackedOut
-                          ? "cursor-not-allowed border-rose-200 bg-rose-50/40 opacity-60"
-                          : "border-border-subtle bg-canvas hover:border-burgundy"
-                      }`}
-                    >
-                      {thumb ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          src={thumb}
-                          alt={prod.name}
-                          className="h-11 w-11 shrink-0 rounded-lg border border-border-subtle object-cover"
-                        />
-                      ) : (
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-burgundy/10 text-burgundy">
-                          <CakeSlice className="h-5 w-5" />
-                        </div>
-                      )}
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-ink">
-                          {prod.name}
-                        </p>
-                        <p className="font-serif text-sm font-semibold text-burgundy">
-                          {prod.priceOnRequest || prod.price <= 0
-                            ? "Custom Quote"
-                            : formatCurrency(prod.price, shop.currency)}
-                          <span className="font-sans text-[10px] font-normal text-ink-muted">
-                            {" "}
-                            / {prod.unit}
-                          </span>
-                        </p>
-                        {prod.trackStock ? (
-                          <span
-                            className={`text-[10px] font-semibold ${
-                              trackedOut
-                                ? "text-rose-700"
-                                : low
-                                  ? "text-amber-700"
-                                  : "text-emerald-700"
-                            }`}
-                          >
-                            {trackedOut
-                              ? "Out of Stock"
-                              : low
-                                ? `Low Stock: ${prod.stockQty}`
-                                : `In Stock: ${prod.stockQty}`}
-                          </span>
-                        ) : (
-                          <span className="text-[10px] text-ink-muted">
-                            Made to order
-                          </span>
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
+          {/* Right 5/4 Columns: Current Bill Cart + Checkout & Settlement */}
+          <div
+            ref={checkoutRef}
+            id="pos-checkout-panel"
+            className="min-w-0 space-y-4 lg:col-span-5 xl:col-span-4"
+          >
             {/* Shopping Cart Lines */}
-            <div className="rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs">
-              <h2 className="mb-3 font-serif text-base font-semibold text-ink">
-                Current Bill Cart ({billLines.length})
-              </h2>
+            <div className="rounded-2xl border border-sky-border bg-surface p-4 shadow-xs">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <h2 className="inline-flex items-center gap-2 font-serif text-base font-semibold text-ink">
+                  <ShoppingCart className="h-4 w-4 text-sky-text" />
+                  Current Bill ({totalBillItemsCount})
+                </h2>
+                {billLines.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={clearRegisterForm}
+                    className="text-[11px] font-semibold text-rose-700 hover:underline"
+                  >
+                    Clear All
+                  </button>
+                )}
+              </div>
               {billLines.length === 0 ? (
                 <p className="rounded-xl border border-dashed border-border-subtle py-6 text-center text-xs text-ink-muted">
-                  Select products above, parse natural-language text, or add a
-                  manual custom cake item.
+                  Click any product card, scan a barcode, or add a custom cake item.
                 </p>
               ) : (
-                <div className="space-y-2.5">
+                <div className="max-h-80 space-y-2.5 overflow-y-auto pr-1">
                   {billLines.map((line) => (
                     <div
                       key={line.id}
@@ -1449,37 +2010,68 @@ export function PosBillingView({
                                 )
                               )
                             }
-                            className="w-full rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 font-medium text-ink"
+                            className="w-full rounded-lg border border-border-subtle bg-surface px-2 py-1 font-medium text-ink"
                           />
                         </div>
-                        <div className="col-span-4 sm:col-span-2">
-                          <label className="block text-[10px] text-ink-muted">Qty</label>
-                          <input
-                            type="number"
-                            min="1"
-                            value={line.quantity}
-                            onChange={(e) =>
-                              setBillLines((prev) =>
-                                prev.map((l) =>
-                                  l.id === line.id
-                                    ? {
-                                        ...l,
-                                        quantity: Math.max(
-                                          1,
-                                          Number.parseInt(e.target.value || "1", 10)
-                                        ),
-                                      }
-                                    : l
+                        <div className="col-span-5 sm:col-span-3">
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setBillLines((prev) =>
+                                  prev.flatMap((l) => {
+                                    if (l.id !== line.id) return [l];
+                                    return l.quantity > 1
+                                      ? [{ ...l, quantity: l.quantity - 1 }]
+                                      : [];
+                                  })
                                 )
-                              )
-                            }
-                            className="w-full rounded-lg border border-border-subtle bg-surface px-2 py-1 text-ink"
-                          />
+                              }
+                              aria-label="Decrease line qty"
+                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink"
+                            >
+                              <Minus className="h-3 w-3" />
+                            </button>
+                            <input
+                              type="number"
+                              min="1"
+                              value={line.quantity}
+                              onChange={(e) =>
+                                setBillLines((prev) =>
+                                  prev.map((l) =>
+                                    l.id === line.id
+                                      ? {
+                                          ...l,
+                                          quantity: Math.max(
+                                            1,
+                                            Number.parseInt(e.target.value || "1", 10)
+                                          ),
+                                        }
+                                      : l
+                                  )
+                                )
+                              }
+                              className="w-11 rounded-lg border border-border-subtle bg-surface px-1 py-1 text-center text-ink"
+                            />
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setBillLines((prev) =>
+                                  prev.map((l) =>
+                                    l.id === line.id
+                                      ? { ...l, quantity: l.quantity + 1 }
+                                      : l
+                                  )
+                                )
+                              }
+                              aria-label="Increase line qty"
+                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink"
+                            >
+                              <Plus className="h-3 w-3" />
+                            </button>
+                          </div>
                         </div>
                         <div className="col-span-4 sm:col-span-2">
-                          <label className="block text-[10px] text-ink-muted">
-                            Price ({shop.currency})
-                          </label>
                           <input
                             type="number"
                             min="0.01"
@@ -1500,7 +2092,7 @@ export function PosBillingView({
                             className="w-full rounded-lg border border-border-subtle bg-surface px-2 py-1 text-ink"
                           />
                         </div>
-                        <div className="col-span-3 text-right font-semibold text-burgundy sm:col-span-2">
+                        <div className="col-span-2 text-right font-semibold text-burgundy sm:col-span-1">
                           {formatCurrency(
                             line.quantity * line.unitPrice - line.itemDiscountAmount,
                             shop.currency
@@ -1519,7 +2111,7 @@ export function PosBillingView({
                           </button>
                         </div>
                       </div>
-                      <div className="grid gap-2 sm:grid-cols-3">
+                      <div className="grid gap-1.5 sm:grid-cols-3">
                         <input
                           type="text"
                           value={line.notes || ""}
@@ -1530,7 +2122,7 @@ export function PosBillingView({
                               )
                             )
                           }
-                          placeholder="Item / cake message note..."
+                          placeholder="Item note..."
                           className="rounded-lg border border-border-subtle bg-surface px-2 py-1 text-[11px] text-ink"
                         />
                         <input
@@ -1553,7 +2145,7 @@ export function PosBillingView({
                               )
                             )
                           }
-                          placeholder="Item Disc ₹"
+                          placeholder="Disc ₹"
                           className="rounded-lg border border-border-subtle bg-surface px-2 py-1 text-[11px] text-ink"
                         />
                         <input
@@ -1576,7 +2168,7 @@ export function PosBillingView({
                               )
                             )
                           }
-                          placeholder="Item GST % (override)"
+                          placeholder="GST %"
                           className="rounded-lg border border-border-subtle bg-surface px-2 py-1 text-[11px] text-ink"
                         />
                       </div>
@@ -1585,13 +2177,12 @@ export function PosBillingView({
                 </div>
               )}
             </div>
-          </div>
 
-          {/* Right Column: Customer, Order Link, Discounts, Indian GST & Split Payment */}
-          <div className="min-w-0 space-y-4 rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs text-xs">
-            <h2 className="font-serif text-lg font-semibold text-ink">
-              Checkout &amp; Settlement
-            </h2>
+            {/* Checkout & Settlement Card */}
+            <div className="space-y-4 rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs text-xs">
+              <h2 className="font-serif text-lg font-semibold text-ink">
+                Checkout &amp; Settlement
+              </h2>
 
             {posError && (
               <div className="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 font-medium text-rose-900">
@@ -2034,6 +2625,29 @@ export function PosBillingView({
                 </button>
               </div>
             </div>
+            </div>
+          </div>
+
+          {/* Mobile Sticky Current Bill Bar (< lg) */}
+          <div className="fixed right-3 bottom-3 left-3 z-30 flex items-center justify-between gap-3 rounded-2xl border border-sky-border bg-surface/95 px-4 py-2.5 shadow-lg backdrop-blur lg:hidden">
+            <div>
+              <p className="text-[11px] font-semibold text-ink-muted">
+                Current Bill ({totalBillItemsCount} item{totalBillItemsCount === 1 ? "" : "s"})
+              </p>
+              <p className="font-serif text-base font-bold text-burgundy">
+                {formatCurrency(calc.grandTotal, shop.currency)}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                checkoutRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-burgundy px-4 py-2 text-xs font-semibold text-white"
+            >
+              <ShoppingCart className="h-3.5 w-3.5" />
+              Go to Bill
+            </button>
           </div>
         </div>
       )}
@@ -2301,7 +2915,7 @@ export function PosBillingView({
       {/* TAB 3: INVENTORY MANAGEMENT */}
       {activeTab === "inventory" && (
         <div className="grid gap-6 lg:grid-cols-2 text-xs">
-          <div className="space-y-4 rounded-2xl border border-border-subtle bg-surface p-5 shadow-xs">
+          <div className="min-w-0 space-y-4 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 shadow-xs">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-serif text-lg font-semibold text-ink">
                 Stock Levels &amp; Low-Stock Alerts
@@ -2311,106 +2925,282 @@ export function PosBillingView({
               </Badge>
             </div>
 
-            {canManageAdmin && (
-              <form
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  await onAdjustInventory({
-                    productId: invProductId || products[0]?.id,
-                    changeQty: Number.parseInt(invDelta || "0", 10) || 0,
-                    reason: invReason,
-                    note: invNote,
-                    trackStock: true,
-                  });
-                  setInvNote("");
-                }}
-                className="space-y-2.5 rounded-xl border border-border-subtle bg-canvas p-3.5"
-              >
-                <p className="font-semibold text-ink">
-                  Manual Stock Adjustment / Restock
-                </p>
-                <div className="grid gap-2 sm:grid-cols-3">
-                  <select
-                    value={invProductId || products[0]?.id || ""}
-                    onChange={(e) => setInvProductId(e.target.value)}
-                    className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
+            {canManageAdmin &&
+              (() => {
+                const selectedInvProd =
+                  products.find((p) => p.id === (invProductId || products[0]?.id)) ||
+                  products[0];
+                const selectedInvVariants = selectedInvProd?.variants ?? [];
+                return (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (!selectedInvProd) return;
+                      const qtyVal = Number.parseInt(invDelta || "0", 10) || 0;
+                      await onAdjustInventory({
+                        productId: selectedInvProd.id,
+                        variantId: invVariantId || undefined,
+                        changeQty: invMode === "DELTA" ? qtyVal : 0,
+                        setStockQty: invMode === "SET" ? Math.max(0, qtyVal) : undefined,
+                        reason: invReason,
+                        note: invNote,
+                        trackStock: true,
+                        ...(invCostPrice.trim()
+                          ? { costPrice: Number.parseFloat(invCostPrice) }
+                          : {}),
+                        ...(invSellingPrice.trim()
+                          ? { price: Number.parseFloat(invSellingPrice) }
+                          : {}),
+                      });
+                      setInvNote("");
+                      setInvCostPrice("");
+                      setInvSellingPrice("");
+                    }}
+                    className="space-y-2.5 rounded-xl border border-border-subtle bg-canvas p-3.5"
                   >
-                    {products.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name} {p.trackStock ? `(${p.stockQty ?? 0})` : "(Untracked)"}
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    value={invReason}
-                    onChange={(e) =>
-                      setInvReason(e.target.value as "RESTOCK" | "MANUAL_ADJUST")
-                    }
-                    className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
-                  >
-                    <option value="RESTOCK">Restock (+)</option>
-                    <option value="MANUAL_ADJUST">Manual Adjust (+/-)</option>
-                  </select>
-                  <input
-                    type="number"
-                    value={invDelta}
-                    onChange={(e) => setInvDelta(e.target.value)}
-                    placeholder="+/- Qty"
-                    className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
-                  />
-                </div>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={invNote}
-                    onChange={(e) => setInvNote(e.target.value)}
-                    placeholder="Optional supplier / reason note..."
-                    className="min-w-0 flex-1 rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
-                  />
-                  <button
-                    type="submit"
-                    className="rounded-lg bg-burgundy px-4 py-1.5 font-semibold text-white"
-                  >
-                    Apply Stock
-                  </button>
-                </div>
-              </form>
-            )}
-
-            <div className="divide-y divide-border-subtle">
-              {products.map((p) => (
-                <div key={p.id} className="flex items-center justify-between py-2">
-                  <div>
-                    <p className="font-semibold text-ink">{p.name}</p>
-                    <p className="text-[11px] text-ink-muted">
-                      {p.trackStock
-                        ? `Low alert <= ${p.lowStockThreshold ?? 5}`
-                        : "No stock tracking enabled (made-to-order)"}
+                    <p className="font-semibold text-ink">
+                      Opening Stock, Restock &amp; Purchase Cost Adjustment
                     </p>
-                  </div>
-                  <Badge
-                    variant={
-                      !p.trackStock
-                        ? "neutral"
-                        : (p.stockQty ?? 0) <= 0
-                          ? "danger"
-                          : (p.stockQty ?? 0) <= (p.lowStockThreshold ?? 5)
-                            ? "warning"
-                            : "success"
-                    }
-                  >
-                    {!p.trackStock
-                      ? "Untracked"
-                      : (p.stockQty ?? 0) <= 0
-                        ? "Out of Stock"
-                        : `${p.stockQty} in stock`}
-                  </Badge>
-                </div>
-              ))}
+                    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                      <select
+                        value={selectedInvProd?.id || ""}
+                        onChange={(e) => {
+                          setInvProductId(e.target.value);
+                          setInvVariantId("");
+                        }}
+                        className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
+                      >
+                        {products.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.name} {p.trackStock ? `(${p.stockQty ?? 0})` : "(Untracked)"}
+                          </option>
+                        ))}
+                      </select>
+
+                      {selectedInvVariants.length > 0 && (
+                        <select
+                          aria-label="Select size SKU"
+                          value={invVariantId}
+                          onChange={(e) => setInvVariantId(e.target.value)}
+                          className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
+                        >
+                          <option value="">Base Product ({selectedInvProd?.packSize || selectedInvProd?.unit})</option>
+                          {selectedInvVariants.map((v) => (
+                            <option key={v.id} value={v.id}>
+                              {v.packSize || v.name} · {formatCurrency(v.price, shop.currency)} ({v.stockQty ?? 0} in stock)
+                            </option>
+                          ))}
+                        </select>
+                      )}
+
+                      <select
+                        value={invMode}
+                        onChange={(e) => setInvMode(e.target.value as "DELTA" | "SET")}
+                        className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
+                      >
+                        <option value="DELTA">Add / Adjust Qty (+/-)</option>
+                        <option value="SET">Set Opening / Exact Stock (=)</option>
+                      </select>
+
+                      <select
+                        value={invReason}
+                        onChange={(e) =>
+                          setInvReason(e.target.value as "RESTOCK" | "MANUAL_ADJUST")
+                        }
+                        className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
+                      >
+                        <option value="RESTOCK">Restock / Opening</option>
+                        <option value="MANUAL_ADJUST">Manual Adjust</option>
+                      </select>
+
+                      <input
+                        type="number"
+                        value={invDelta}
+                        onChange={(e) => setInvDelta(e.target.value)}
+                        placeholder={invMode === "SET" ? "Exact qty" : "+/- Qty"}
+                        className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
+                      />
+
+                      <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        value={invCostPrice}
+                        onChange={(e) => setInvCostPrice(e.target.value)}
+                        placeholder="Purchase Price ₹ (optional)"
+                        className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
+                      />
+
+                      <input
+                        type="number"
+                        step="0.01"
+                        min="0.01"
+                        value={invSellingPrice}
+                        onChange={(e) => setInvSellingPrice(e.target.value)}
+                        placeholder="Selling Price ₹ (optional)"
+                        className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
+                      />
+                    </div>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={invNote}
+                        onChange={(e) => setInvNote(e.target.value)}
+                        placeholder="Supplier invoice / batch note..."
+                        className="min-w-0 flex-1 rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-ink"
+                      />
+                      <button
+                        type="submit"
+                        className="rounded-lg bg-burgundy px-4 py-1.5 font-semibold text-white"
+                      >
+                        Apply Stock
+                      </button>
+                    </div>
+                  </form>
+                );
+              })()}
+
+            <div className="max-h-[480px] overflow-auto rounded-xl border border-border-subtle">
+              <table className="w-full text-left text-[11px]">
+                <thead className="sticky top-0 bg-canvas text-ink-muted border-b border-border-subtle">
+                  <tr>
+                    <th className="p-2">Product / Size SKU</th>
+                    <th className="p-2">Purchase Cost</th>
+                    <th className="p-2">Selling Price</th>
+                    <th className="p-2">Profit</th>
+                    <th className="p-2">Stock</th>
+                    {canManageAdmin && <th className="p-2 text-right">Quick Adjust</th>}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border-subtle">
+                  {products.flatMap((p) => {
+                    const variants = p.variants ?? [];
+                    const rows =
+                      variants.length > 0
+                        ? variants.map((v) => ({
+                            key: `${p.id}_${v.id}`,
+                            productId: p.id,
+                            variantId: v.id,
+                            title: `${p.name} — ${v.packSize || v.name}`,
+                            sub: v.sku || p.sku || "",
+                            cost: p.costPrice,
+                            sell: v.price,
+                            track: v.trackStock,
+                            qty: v.stockQty ?? 0,
+                            lowThresh: v.lowStockThreshold ?? 5,
+                          }))
+                        : [
+                            {
+                              key: p.id,
+                              productId: p.id,
+                              variantId: undefined as string | undefined,
+                              title: p.name,
+                              sub: `${p.packSize || p.unit}${p.sku ? ` · ${p.sku}` : ""}`,
+                              cost: p.costPrice,
+                              sell: p.price,
+                              track: p.trackStock,
+                              qty: p.stockQty ?? 0,
+                              lowThresh: p.lowStockThreshold ?? 5,
+                            },
+                          ];
+
+                    return rows.map((r) => {
+                      const hasCost = r.cost !== undefined && r.cost !== null;
+                      const unitProfit = hasCost ? r.sell - r.cost! : null;
+                      return (
+                        <tr key={r.key} className="hover:bg-canvas/60">
+                          <td className="p-2">
+                            <p className="font-semibold text-ink">{r.title}</p>
+                            {r.sub && (
+                              <p className="text-[10px] text-ink-muted">{r.sub}</p>
+                            )}
+                          </td>
+                          <td className="p-2 text-ink-muted">
+                            {hasCost ? formatCurrency(r.cost!, shop.currency) : "Not set"}
+                          </td>
+                          <td className="p-2 font-semibold text-ink">
+                            {formatCurrency(r.sell, shop.currency)}
+                          </td>
+                          <td className="p-2">
+                            {unitProfit !== null ? (
+                              <span
+                                className={
+                                  unitProfit >= 0
+                                    ? "font-semibold text-emerald-700"
+                                    : "font-semibold text-rose-700"
+                                }
+                              >
+                                {formatCurrency(unitProfit, shop.currency)}
+                              </span>
+                            ) : (
+                              <span className="text-[10px] text-ink-muted">
+                                Owner cost needed
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-2">
+                            <Badge
+                              variant={
+                                !r.track
+                                  ? "neutral"
+                                  : r.qty <= 0
+                                    ? "danger"
+                                    : r.qty <= r.lowThresh
+                                      ? "warning"
+                                      : "success"
+                              }
+                            >
+                              {!r.track
+                                ? "Untracked"
+                                : r.qty <= 0
+                                  ? "Out of Stock"
+                                  : `${r.qty} left`}
+                            </Badge>
+                          </td>
+                          {canManageAdmin && (
+                            <td className="p-2 text-right whitespace-nowrap">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  void onAdjustInventory({
+                                    productId: r.productId,
+                                    variantId: r.variantId,
+                                    changeQty: 10,
+                                    reason: "RESTOCK",
+                                    trackStock: true,
+                                  })
+                                }
+                                className="mr-1 rounded border border-emerald-300 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800"
+                              >
+                                +10
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  void onAdjustInventory({
+                                    productId: r.productId,
+                                    variantId: r.variantId,
+                                    changeQty: -1,
+                                    reason: "MANUAL_ADJUST",
+                                    trackStock: true,
+                                  })
+                                }
+                                className="rounded border border-border-subtle bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-ink"
+                              >
+                                -1
+                              </button>
+                            </td>
+                          )}
+                        </tr>
+                      );
+                    });
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-border-subtle bg-surface p-5 shadow-xs">
+          <div className="min-w-0 space-y-3 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 shadow-xs">
             <h2 className="inline-flex items-center gap-2 font-serif text-lg font-semibold text-ink">
               <PackageCheck className="h-4 w-4 text-burgundy" />
               Inventory Movement Ledger ({stockMovements.length})
@@ -3121,6 +3911,132 @@ export function PosBillingView({
           </form>
         )}
       </Modal>
+
+      {/* Unknown Barcode Graceful Modal (Phase 13.5) */}
+      <Modal
+        open={unknownBarcodeState.open}
+        onClose={() =>
+          setUnknownBarcodeState({
+            open: false,
+            code: "",
+            universalMatch: null,
+            externalNote: null,
+          })
+        }
+        title={`Barcode Not Found: ${unknownBarcodeState.code}`}
+        subtitle="No matching product or variant exists in your shop catalog yet."
+        maxWidthClass="max-w-md"
+      >
+        <div className="space-y-3 text-xs">
+          {unknownBarcodeState.universalMatch ? (
+            <div className="rounded-xl border border-sky-border bg-sky-soft p-3 text-sky-text">
+              <p className="font-semibold">
+                Found in Universal Catalogue: {unknownBarcodeState.universalMatch.name}
+              </p>
+              <p className="mt-0.5 text-[11px]">
+                {unknownBarcodeState.universalMatch.brand || "Master item"} ·{" "}
+                {unknownBarcodeState.universalMatch.packSize ||
+                  unknownBarcodeState.universalMatch.unit}
+              </p>
+            </div>
+          ) : (
+            <p className="text-ink-muted">
+              {unknownBarcodeState.externalNote ||
+                "Not found in shop or internal Universal Catalogue."}
+            </p>
+          )}
+          <div className="flex flex-wrap justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() =>
+                setUnknownBarcodeState({
+                  open: false,
+                  code: "",
+                  universalMatch: null,
+                  externalNote: null,
+                })
+              }
+              className="rounded-xl border border-border-subtle bg-canvas px-3.5 py-2 font-medium text-ink"
+            >
+              Dismiss
+            </button>
+            {canManageAdmin && onRefreshCatalog && (
+              <button
+                type="button"
+                onClick={() => {
+                  setUnknownBarcodeState((prev) => ({ ...prev, open: false }));
+                  setUniversalOpen(true);
+                }}
+                className="rounded-xl border border-sky-border bg-sky-soft px-3.5 py-2 font-semibold text-sky-text"
+              >
+                Browse Universal Catalogue
+              </button>
+            )}
+            {canManageAdmin && onQuickCreateProduct && (
+              <button
+                type="button"
+                onClick={() => {
+                  setUnknownBarcodeState((prev) => ({ ...prev, open: false }));
+                  setQuickBarcodeProductOpen(true);
+                }}
+                className="rounded-xl bg-burgundy px-4 py-2 font-semibold text-white"
+              >
+                Add Product Manually
+              </button>
+            )}
+          </div>
+        </div>
+      </Modal>
+
+      {onRefreshCatalog && universalOpen && (
+        <UniversalCatalogModal
+          key={unknownBarcodeState.code || "universal"}
+          open={universalOpen}
+          onClose={() => setUniversalOpen(false)}
+          currency={shop.currency}
+          categories={categories}
+          initialSearch={unknownBarcodeState.code || ""}
+          onAdopted={onRefreshCatalog}
+        />
+      )}
+      {onRefreshCatalog && bulkImportOpen && (
+        <BulkImportModal
+          open={bulkImportOpen}
+          onClose={() => setBulkImportOpen(false)}
+          onImported={onRefreshCatalog}
+        />
+      )}
+
+      {quickBarcodeProductOpen && onQuickCreateProduct && (
+        <ProductFormModal
+          open={quickBarcodeProductOpen}
+          mode="add"
+          initialProduct={
+            {
+              id: "",
+              shopId: shop.id,
+              categoryId: categories[0]?.id ?? "",
+              name: unknownBarcodeState.universalMatch?.name ?? "",
+              slug: "",
+              brand: unknownBarcodeState.universalMatch?.brand,
+              barcode: unknownBarcodeState.code,
+              packSize: unknownBarcodeState.universalMatch?.packSize,
+              mrp: unknownBarcodeState.universalMatch?.mrp,
+              price: 0,
+              unit: unknownBarcodeState.universalMatch?.unit ?? "item",
+              isAvailable: true,
+              isCustomOnly: false,
+              leadTimeHours: 0,
+            } as Product
+          }
+          categories={categories}
+          currency={shop.currency}
+          onClose={() => setQuickBarcodeProductOpen(false)}
+          onSubmit={(values) => {
+            void onQuickCreateProduct(values);
+          }}
+        />
+      )}
     </div>
   );
 }

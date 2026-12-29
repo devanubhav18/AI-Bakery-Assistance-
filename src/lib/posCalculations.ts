@@ -2,6 +2,8 @@ import type { DiscountKind, GstTaxType } from "@/types/database";
 
 export interface PosLineInput {
   productId?: string;
+  variantId?: string;
+  variantName?: string;
   title: string;
   description?: string;
   weight?: string;

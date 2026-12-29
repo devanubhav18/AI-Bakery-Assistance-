@@ -1,4 +1,8 @@
 import {
+  evaluateAiCatalogSearch,
+  type AiCatalogItemView,
+} from "@/lib/ai/catalogSearchHelpers";
+import {
   checkPlanUsageQuotas,
   isAiMonthlyBudgetExceeded,
 } from "@/lib/ai/cost-analytics";
@@ -12,7 +16,8 @@ import { formatCurrency } from "@/lib/currency";
 import { checkBackendAiEntitlement, recordAiUsage } from "@/lib/membership";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimitDistributed } from "@/lib/rateLimit";
-import type { AiPriceSharingMode } from "@/types/database";
+import { serializeCategory, serializeProduct } from "@/lib/serializers";
+import type { AiPriceSharingMode, AiProductMediaAttachment } from "@/types/database";
 
 export interface AiReplyResult {
   configured: boolean;
@@ -24,6 +29,7 @@ export interface AiReplyResult {
   priceApprovalRequired?: boolean;
   createdCustomCakeId?: string;
   createdOrderId?: string;
+  mediaAttachments?: AiProductMediaAttachment[];
   providerUsed?: string;
   configMode?: string;
   modelUsed?: string;
@@ -84,78 +90,37 @@ export async function searchTenantCatalogForAi(params: {
   priceSharingMode: AiPriceSharingMode;
   query?: string;
   egglessOnly?: boolean;
-}) {
-  const products = await prisma.product.findMany({
-    where: { shopId: params.shopId },
-    include: {
-      category: true,
-      images: { orderBy: { sortOrder: "asc" }, take: 1 },
-    },
-    orderBy: { name: "asc" },
-  });
+  forWhatsapp?: boolean;
+}): Promise<{
+  requestedQuantity: number;
+  effectiveQuery: string;
+  items: AiCatalogItemView[];
+  mediaAttachments: AiProductMediaAttachment[];
+  hasMissingPriceMatch: boolean;
+}> {
+  const [rawProducts, rawCategories] = await Promise.all([
+    prisma.product.findMany({
+      where: { shopId: params.shopId },
+      include: {
+        images: { orderBy: { sortOrder: "asc" } },
+        variants: { orderBy: { sortOrder: "asc" } },
+      },
+      orderBy: { name: "asc" },
+    }),
+    prisma.category.findMany({
+      where: { shopId: params.shopId },
+      orderBy: { sortOrder: "asc" },
+    }),
+  ]);
 
-  const q = params.query?.trim().toLowerCase() || "";
-  const filtered = products.filter((p) => {
-    if (params.egglessOnly && !p.isEggless) return false;
-    if (!q) return true;
-    const hay = [
-      p.name,
-      p.category.name,
-      p.description || "",
-      p.flavors || "",
-      p.weights || "",
-      p.ingredients || "",
-    ]
-      .join(" ")
-      .toLowerCase();
-    return q.split(/\s+/).some((tok) => tok.length >= 2 && hay.includes(tok));
-  });
-
-  return filtered.map((p) => {
-    const hasValidSavedPrice =
-      !p.priceOnRequest &&
-      !p.isCustomOnly &&
-      Number.isFinite(p.price) &&
-      p.price > 0;
-
-    let priceDisplay: string | null = null;
-    let pricePolicyStatus:
-      | "ALLOWED"
-      | "HIDDEN_BY_OWNER"
-      | "OWNER_APPROVAL_REQUIRED"
-      | "MISSING_PRICE"
-      | "CUSTOM_CAKE_OWNER_ONLY";
-
-    if (p.isCustomOnly) {
-      pricePolicyStatus = "CUSTOM_CAKE_OWNER_ONLY";
-    } else if (!hasValidSavedPrice) {
-      pricePolicyStatus = "MISSING_PRICE";
-    } else if (params.priceSharingMode === "HIDDEN") {
-      pricePolicyStatus = "HIDDEN_BY_OWNER";
-    } else if (params.priceSharingMode === "APPROVAL_REQUIRED") {
-      pricePolicyStatus = "OWNER_APPROVAL_REQUIRED";
-    } else {
-      pricePolicyStatus = "ALLOWED";
-      priceDisplay = formatCurrency(p.price, params.currency || "INR");
-    }
-
-    return {
-      id: p.id,
-      name: p.name,
-      category: p.category.name,
-      unit: p.unit,
-      available: p.isAvailable,
-      customOnly: p.isCustomOnly,
-      isEggless: p.isEggless,
-      flavors: p.flavors || undefined,
-      weights: p.weights || undefined,
-      ingredients: p.ingredients || undefined,
-      leadTimeHours: p.leadTimeHours,
-      description: p.description || "",
-      imageUrl: p.images[0]?.url || undefined,
-      priceDisplay,
-      pricePolicyStatus,
-    };
+  return evaluateAiCatalogSearch({
+    products: rawProducts.map(serializeProduct),
+    categories: rawCategories.map(serializeCategory),
+    currency: params.currency,
+    priceSharingMode: params.priceSharingMode,
+    query: params.query,
+    egglessOnly: params.egglessOnly,
+    forWhatsapp: params.forWhatsapp ?? true,
   });
 }
 
@@ -458,12 +423,14 @@ export async function generateBakeryAiReply(params: {
     `2. Politely redirect any unrelated, personal, flirting, dating, or general chit-chat questions back to cakes and bakery orders. Example: "Hello! 😊 I'm the virtual assistant for ${shop.name}. I can help you with cakes, products and orders. What would you like to know?"`,
     `3. NEVER behave like a personal friend or general-purpose chatbot.`,
     ``,
-    `STRICT PRICING & CUSTOM CAKE RULES:`,
+    `STRICT PRICING, STOCK & CUSTOM CAKE RULES:`,
     `4. Call search_bakery_catalog before answering product/availability/price questions. ONLY share priceDisplay when it is non-null.`,
-    `5. If priceDisplay is null or missing, NEVER invent, estimate, calculate per-kg, or borrow another product's price. Tell the customer our bakery team will confirm the price.`,
-    `6. CUSTOMIZED CAKES (theme cake, photo cake, custom tiers, personalized design, bespoke modifications): ALWAYS call create_custom_cake_request (collect available details without forcing every field), and NEVER state, guess, or estimate ANY price—even if customer mentions 500g, 1kg, or 2kg.`,
-    `7. STANDARD ORDERS: Show a clear summary before calling create_catalog_order with confirmedByCustomer=true. Never place an order for items without a saved allowed price.`,
-    `8. HUMAN HANDOVER: If the customer asks for a human/staff/owner or has an issue you cannot resolve, call request_human_handover.`,
+    `5. Never recommend or expose disabled or hidden products. If availabilityStatus is OUT_OF_STOCK, clearly inform the customer it is currently out of stock—never advertise out-of-stock items as available.`,
+    `6. If priceDisplay is null or missing (MISSING_PRICE), NEVER invent, estimate, calculate per-kg, or borrow another product's price. Transfer the enquiry to the owner via request_human_handover and inform the customer the owner will confirm pricing.`,
+    `7. QUANTITY & ORDER CONFIRMATION: When a customer specifies a quantity (e.g. "Send me five Dairy Milk"), show the item name, unit price (if allowed), quantity, and calculatedTotalDisplay, and explicitly ask for order confirmation BEFORE calling create_catalog_order. Never assume an order is confirmed just because the customer inquired.`,
+    `8. CUSTOMIZED CAKES (theme cake, photo cake, custom tiers, personalized design, bespoke modifications): ALWAYS call create_custom_cake_request (collect available details without forcing every field), and NEVER state, guess, or estimate ANY price—even if customer mentions 500g, 1kg, or 2kg.`,
+    `9. STANDARD ORDERS: Only call create_catalog_order with confirmedByCustomer=true AFTER the customer explicitly confirms the summary. Never place an order for out-of-stock items or items without a saved allowed price.`,
+    `10. HUMAN HANDOVER: If the customer asks for a human/staff/owner, or if price is missing, call request_human_handover.`,
     `PRICE_SHARING_MODE FOR THIS BAKERY: ${priceSharingMode}.`,
   ]
     .filter(Boolean)
@@ -480,6 +447,7 @@ export async function generateBakeryAiReply(params: {
   let createdCustomCakeId: string | undefined;
   let createdOrderId: string | undefined;
   let extractedCakeDraft: AiReplyResult["extractedCakeDraft"];
+  const collectedMediaMap = new Map<string, AiProductMediaAttachment>();
 
   const executeTool = async (
     name: string,
@@ -505,17 +473,32 @@ export async function generateBakeryAiReply(params: {
         };
 
       case "search_bakery_catalog": {
-        const items = await searchTenantCatalogForAi({
+        const searchRes = await searchTenantCatalogForAi({
           shopId: shop.id,
           currency,
           priceSharingMode,
           query: typeof rawArgs.query === "string" ? rawArgs.query : undefined,
           egglessOnly: Boolean(rawArgs.eggless_only),
+          forWhatsapp: channelNorm === "WHATSAPP" || channelNorm === "TEST_SANDBOX",
         });
-        if (priceSharingMode === "APPROVAL_REQUIRED" && items.length > 0) {
+        if (priceSharingMode === "APPROVAL_REQUIRED" && searchRes.items.length > 0) {
           priceApprovalRequired = true;
         }
-        return { priceSharingMode, currency, products: items.slice(0, 15) };
+        if (searchRes.hasMissingPriceMatch && searchRes.items.length > 0) {
+          humanHandoverRequested = true;
+        }
+        for (const media of searchRes.mediaAttachments) {
+          if (!collectedMediaMap.has(media.productId) && collectedMediaMap.size < 5) {
+            collectedMediaMap.set(media.productId, media);
+          }
+        }
+        return {
+          priceSharingMode,
+          currency,
+          requestedQuantity: searchRes.requestedQuantity,
+          hasMissingPriceMatch: searchRes.hasMissingPriceMatch,
+          products: searchRes.items.slice(0, 15),
+        };
       }
 
       case "create_custom_cake_request": {
@@ -645,22 +628,30 @@ export async function generateBakeryAiReply(params: {
         const prod = await prisma.product.findFirst({
           where: { id: productId, shopId: shop.id },
         });
-        if (!prod || !prod.isAvailable) {
+        if (!prod || !prod.isAvailable || !prod.showInWhatsapp) {
           return {
             created: false,
-            error: "Product is unavailable or does not belong to this bakery.",
+            error: "Product is unavailable, disabled for WhatsApp, or does not belong to this bakery.",
+          };
+        }
+        if (prod.trackStock && prod.stockQty < qty) {
+          return {
+            created: false,
+            error: `Insufficient stock for "${prod.name}" (available: ${prod.stockQty}, requested: ${qty}).`,
           };
         }
         if (
+          !prod.allowAiPriceShare ||
           prod.isCustomOnly ||
           prod.priceOnRequest ||
           !Number.isFinite(prod.price) ||
           prod.price <= 0
         ) {
+          humanHandoverRequested = true;
           return {
             created: false,
             error:
-              "Product price is missing or custom-only. Refer pricing confirmation to the bakery owner; never treat missing price as zero.",
+              "Product price is hidden, missing, or custom-only. Refer pricing confirmation to the bakery owner; never treat missing price as zero.",
           };
         }
         if (priceSharingMode !== "AUTO") {
@@ -812,6 +803,8 @@ export async function generateBakeryAiReply(params: {
       shopId: shop.id,
       currency,
       priceSharingMode,
+      query: params.customerMessage,
+      forWhatsapp: channelNorm === "WHATSAPP" || channelNorm === "TEST_SANDBOX",
     });
 
     const providerResult = await invokeAiProviderAgent({
@@ -823,7 +816,7 @@ export async function generateBakeryAiReply(params: {
       executeTool,
       hasReferenceImage: params.hasReferenceImage,
       referenceImageUrl: params.referenceImageUrl,
-      fallbackCatalogJson: JSON.stringify(fallbackCatalog.slice(0, 15)),
+      fallbackCatalogJson: JSON.stringify(fallbackCatalog.items.slice(0, 15)),
     });
 
     if (!providerResult.ok) {
@@ -883,6 +876,7 @@ export async function generateBakeryAiReply(params: {
         (priceSharingMode === "APPROVAL_REQUIRED" && guarded.redacted),
       createdCustomCakeId,
       createdOrderId,
+      mediaAttachments: Array.from(collectedMediaMap.values()),
       extractedCakeDraft,
       providerUsed: providerResult.providerUsed,
       configMode: effectiveConfig.configMode,

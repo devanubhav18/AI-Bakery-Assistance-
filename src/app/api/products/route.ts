@@ -1,4 +1,6 @@
+import { invalidateStaleAiDraftsForShop } from "@/lib/ai/catalogSync";
 import { requireApiSession } from "@/lib/auth";
+import { sanitizeProductImageUrl } from "@/lib/catalog/universalCatalog";
 import { checkBackendFeatureAccess, checkBackendUsageLimit } from "@/lib/membership";
 import { prisma } from "@/lib/prisma";
 import { serializeProduct, slugify } from "@/lib/serializers";
@@ -9,7 +11,10 @@ export async function GET() {
 
   const products = await prisma.product.findMany({
     where: { shopId: auth.session.activeShopId },
-    include: { images: { orderBy: { sortOrder: "asc" } } },
+    include: {
+      images: { orderBy: { sortOrder: "asc" } },
+      variants: { orderBy: { sortOrder: "asc" } },
+    },
     orderBy: { createdAt: "desc" },
   });
 
@@ -42,6 +47,12 @@ export async function POST(request: Request) {
   const body = (await request.json()) as {
     name?: string;
     categoryId?: string;
+    masterProductId?: string;
+    brand?: string;
+    barcode?: string;
+    packSize?: string;
+    mrp?: number | null;
+    aliases?: string;
     price?: number;
     priceOnRequest?: boolean;
     unit?: string;
@@ -54,12 +65,30 @@ export async function POST(request: Request) {
     description?: string;
     isAvailable?: boolean;
     isCustomOnly?: boolean;
+    showInPos?: boolean;
+    showInWhatsapp?: boolean;
+    allowAiImageShare?: boolean;
+    allowAiPriceShare?: boolean;
     trackStock?: boolean;
     stockQty?: number;
     lowStockThreshold?: number;
     costPrice?: number;
     itemGstRate?: number;
     imageUrls?: string[];
+    variants?: {
+      name: string;
+      packSize?: string;
+      unit?: string;
+      sku?: string;
+      barcode?: string;
+      mrp?: number | null;
+      price: number;
+      trackStock?: boolean;
+      stockQty?: number;
+      lowStockThreshold?: number;
+      isDefault?: boolean;
+      isAvailable?: boolean;
+    }[];
   };
 
   const name = body.name?.trim();
@@ -97,16 +126,70 @@ export async function POST(request: Request) {
     );
   }
 
+  const sku = body.sku?.trim() || null;
+  const barcode = body.barcode?.trim() || null;
+
+  if (sku) {
+    const dupSku = await prisma.product.findFirst({
+      where: { shopId, sku },
+      select: { id: true, name: true },
+    });
+    if (dupSku) {
+      return Response.json(
+        { error: `SKU "${sku}" is already used by "${dupSku.name}" in this shop.` },
+        { status: 409 }
+      );
+    }
+  }
+  if (barcode) {
+    const dupBarcode = await prisma.product.findFirst({
+      where: { shopId, barcode },
+      select: { id: true, name: true },
+    });
+    if (dupBarcode) {
+      return Response.json(
+        { error: `Barcode "${barcode}" is already assigned to "${dupBarcode.name}" in this shop.` },
+        { status: 409 }
+      );
+    }
+  }
+
+  const rawVariants = Array.isArray(body.variants) ? body.variants : [];
+  for (const v of rawVariants) {
+    if (!v.name?.trim()) {
+      return Response.json({ error: "Each product variant requires a name." }, { status: 400 });
+    }
+    if (!priceOnRequest && (!Number.isFinite(Number(v.price)) || Number(v.price) <= 0)) {
+      return Response.json(
+        { error: `Variant "${v.name}" requires an owner-set selling price greater than 0.` },
+        { status: 400 }
+      );
+    }
+  }
+
   const slug = `${slugify(name) || "product"}-${Date.now().toString(36).slice(-4)}`;
-  const imageUrls = Array.isArray(body.imageUrls) ? body.imageUrls : [];
+  const imageUrls = (Array.isArray(body.imageUrls) ? body.imageUrls : [])
+    .map((u) => sanitizeProductImageUrl(u))
+    .filter((u): u is string => Boolean(u));
+
+  const mrpVal =
+    body.mrp !== undefined && body.mrp !== null && Number.isFinite(Number(body.mrp)) && Number(body.mrp) >= 0
+      ? Number(body.mrp)
+      : null;
 
   const created = await prisma.product.create({
     data: {
       shopId,
       categoryId,
+      masterProductId: body.masterProductId?.trim() || null,
       name,
       slug,
-      sku: body.sku?.trim() || null,
+      brand: body.brand?.trim() || null,
+      sku,
+      barcode,
+      packSize: body.packSize?.trim() || null,
+      mrp: mrpVal,
+      aliases: body.aliases?.trim() || null,
       description: body.description?.trim() || null,
       price: Number.isFinite(price) ? price : 0,
       priceOnRequest: priceOnRequest || price <= 0,
@@ -117,6 +200,10 @@ export async function POST(request: Request) {
       ingredients: body.ingredients?.trim() || null,
       isAvailable: body.isAvailable ?? true,
       isCustomOnly: body.isCustomOnly ?? false,
+      showInPos: body.showInPos ?? true,
+      showInWhatsapp: body.showInWhatsapp ?? true,
+      allowAiImageShare: body.allowAiImageShare ?? true,
+      allowAiPriceShare: body.allowAiPriceShare ?? true,
       leadTimeHours: Number.isFinite(leadTimeHours) ? leadTimeHours : 24,
       trackStock: Boolean(body.trackStock),
       stockQty: Math.max(0, Math.round(Number(body.stockQty ?? 0) || 0)),
@@ -147,9 +234,39 @@ export async function POST(request: Request) {
           sortOrder: idx + 1,
         })),
       },
+      ...(rawVariants.length > 0
+        ? {
+            variants: {
+              create: rawVariants.map((v, idx) => ({
+                shopId,
+                name: v.name.trim(),
+                packSize: v.packSize?.trim() || null,
+                unit: v.unit?.trim() || unit,
+                sku: v.sku?.trim() || null,
+                barcode: v.barcode?.trim() || null,
+                mrp:
+                  v.mrp !== undefined && v.mrp !== null && Number.isFinite(Number(v.mrp)) && Number(v.mrp) >= 0
+                    ? Number(v.mrp)
+                    : null,
+                price: Math.max(0, Number(v.price) || 0),
+                trackStock: Boolean(v.trackStock),
+                stockQty: Math.max(0, Math.round(Number(v.stockQty ?? 0) || 0)),
+                lowStockThreshold: Math.max(0, Math.round(Number(v.lowStockThreshold ?? 5) || 5)),
+                isDefault: v.isDefault ?? idx === 0,
+                isAvailable: v.isAvailable ?? true,
+                sortOrder: idx + 1,
+              })),
+            },
+          }
+        : {}),
     },
-    include: { images: { orderBy: { sortOrder: "asc" } } },
+    include: {
+      images: { orderBy: { sortOrder: "asc" } },
+      variants: { orderBy: { sortOrder: "asc" } },
+    },
   });
+
+  await invalidateStaleAiDraftsForShop(shopId);
 
   return Response.json({ product: serializeProduct(created) }, { status: 201 });
 }

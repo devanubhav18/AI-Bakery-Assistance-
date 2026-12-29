@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import type {
+  AiProductMediaAttachment,
   IntegrationStatusView,
   WhatsAppConversation,
 } from "@/types/database";
@@ -33,7 +34,12 @@ interface WhatsAppInboxViewProps {
   onClearAiDraft?: (conversationId: string) => Promise<void>;
   onTestAiAssistant: (
     message: string
-  ) => Promise<{ reply?: string; customCakeIntentDetected?: boolean; error?: string }>;
+  ) => Promise<{
+    reply?: string;
+    mediaAttachments?: AiProductMediaAttachment[];
+    customCakeIntentDetected?: boolean;
+    error?: string;
+  }>;
   onNavigate: (section: DashboardSectionId) => void;
 }
 
@@ -62,6 +68,7 @@ export function WhatsAppInboxView({
   const [aiLoading, setAiLoading] = useState(false);
   const [aiOutput, setAiOutput] = useState<{
     reply?: string;
+    mediaAttachments?: AiProductMediaAttachment[];
     customCakeIntentDetected?: boolean;
     error?: string;
   } | null>(null);
@@ -268,6 +275,19 @@ export function WhatsAppInboxView({
                               </span>
                             )}
                           </div>
+                          {msg.mediaType === "IMAGE" &&
+                            msg.mediaUrl &&
+                            (msg.mediaUrl.startsWith("/") ||
+                              msg.mediaUrl.startsWith("https://")) && (
+                              <div className="mb-2 overflow-hidden rounded-xl border border-border-subtle">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={msg.mediaUrl}
+                                  alt={msg.body || "Product image"}
+                                  className="max-h-48 w-full object-cover"
+                                />
+                              </div>
+                            )}
                           <p className="leading-relaxed">{msg.body}</p>
                         </div>
                       </div>
@@ -311,6 +331,27 @@ export function WhatsAppInboxView({
                       }}
                       className="w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-xs text-ink"
                     />
+                    {activeThread.pendingAiMedia &&
+                      activeThread.pendingAiMedia.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {activeThread.pendingAiMedia.map((m) => (
+                            <div
+                              key={m.productId}
+                              className="flex items-center gap-2 rounded-xl border border-border-subtle bg-surface p-1.5"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={m.imageUrl}
+                                alt={m.name}
+                                className="h-10 w-10 rounded-lg object-cover"
+                              />
+                              <span className="max-w-[160px] truncate text-[11px] font-medium text-ink">
+                                {m.caption}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     <div className="flex justify-end">
                       <button
                         type="button"
@@ -454,6 +495,27 @@ export function WhatsAppInboxView({
             ) : (
               <div className="space-y-1.5">
                 <p className="text-ink">{aiOutput.reply}</p>
+                {aiOutput.mediaAttachments &&
+                  aiOutput.mediaAttachments.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {aiOutput.mediaAttachments.map((m) => (
+                        <div
+                          key={m.productId}
+                          className="flex items-center gap-2 rounded-xl border border-border-subtle bg-surface p-2"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={m.imageUrl}
+                            alt={m.name}
+                            className="h-10 w-10 rounded-lg object-cover"
+                          />
+                          <span className="text-[11px] font-medium text-ink">
+                            {m.caption}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 {aiOutput.customCakeIntentDetected && (
                   <Badge variant="gold">
                     Custom Cake Intent Detected — No Price Estimated (Flagged

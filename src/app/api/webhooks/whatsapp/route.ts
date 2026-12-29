@@ -5,6 +5,7 @@ import { checkBackendAiEntitlement } from "@/lib/membership";
 import { prisma } from "@/lib/prisma";
 import { generateBakeryAiReply } from "@/lib/services/ai-assistant";
 import {
+  sendWhatsAppImageMessage,
   sendWhatsAppTextMessage,
   verifyWhatsAppSignature,
 } from "@/lib/services/whatsapp";
@@ -397,6 +398,10 @@ export async function POST(request: Request) {
                   data: {
                     pendingAiDraft: aiRes.reply,
                     pendingAiDraftAt: new Date(),
+                    pendingAiMediaJson:
+                      aiRes.mediaAttachments && aiRes.mediaAttachments.length > 0
+                        ? JSON.stringify(aiRes.mediaAttachments)
+                        : null,
                     status: aiRes.priceApprovalRequired
                       ? "WAITING_FOR_OWNER"
                       : undefined,
@@ -426,12 +431,46 @@ export async function POST(request: Request) {
                       deliveryStatus: "SENT",
                     },
                   });
+
+                  // Send actual saved product images with name & price captions
+                  for (const media of aiRes.mediaAttachments ?? []) {
+                    const imgRes = await sendWhatsAppImageMessage(
+                      fromPhone,
+                      media.imageUrl,
+                      media.caption,
+                      {
+                        shopId: shop.id,
+                        conversationId: conversation.id,
+                        lastInboundAt: now,
+                        messageType: "FREE_FORM_REPLY",
+                      }
+                    );
+                    if (imgRes.sent) {
+                      await prisma.whatsAppMessage.create({
+                        data: {
+                          shopId: shop.id,
+                          conversationId: conversation.id,
+                          waMessageId: imgRes.waMessageId ?? null,
+                          direction: "OUTBOUND",
+                          senderType: "AI_ASSISTANT",
+                          body: media.caption,
+                          mediaUrl: media.imageUrl,
+                          mediaType: "IMAGE",
+                          deliveryStatus: "SENT",
+                        },
+                      });
+                    }
+                  }
                 } else {
                   await prisma.whatsAppConversation.update({
                     where: { id: conversation.id },
                     data: {
                       pendingAiDraft: aiRes.reply,
                       pendingAiDraftAt: new Date(),
+                      pendingAiMediaJson:
+                        aiRes.mediaAttachments && aiRes.mediaAttachments.length > 0
+                          ? JSON.stringify(aiRes.mediaAttachments)
+                          : null,
                     },
                   });
                   await prisma.whatsAppMessage.create({

@@ -1,7 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
-import { Expand, Package, Pencil, Plus, ShieldCheck, Trash2 } from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { Download, Expand, FileSpreadsheet, Globe2, Package, Pencil, Plus, ShieldCheck, Sparkles, Tags, Trash2 } from "lucide-react";
+import { BulkImportModal } from "@/components/dashboard/pos/BulkImportModal";
+import { BulkPriceModal } from "@/components/dashboard/pos/BulkPriceModal";
+import { ProductLibraryImage } from "@/components/dashboard/pos/ProductLibraryImage";
+import { UniversalCatalogModal } from "@/components/dashboard/pos/UniversalCatalogModal";
 import {
   ProductDetailModal,
   ProductFormModal,
@@ -26,6 +30,7 @@ interface ProductsViewProps {
   onUpdateProduct: (productId: string, values: ProductFormValues) => void;
   onDeleteProduct: (productId: string) => void;
   onToggleAvailability: (productId: string) => void;
+  onRefreshCatalog?: () => Promise<void>;
 }
 
 export function ProductsView({
@@ -39,8 +44,15 @@ export function ProductsView({
   onUpdateProduct,
   onDeleteProduct,
   onToggleAvailability,
+  onRefreshCatalog,
 }: ProductsViewProps) {
   const [detailProductId, setDetailProductId] = useState<string | null>(null);
+  const [universalOpen, setUniversalOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [bulkPriceOpen, setBulkPriceOpen] = useState(false);
+  const [selectedBrandFilter, setSelectedBrandFilter] = useState<string>("ALL");
+  const [loadingStarter, setLoadingStarter] = useState(false);
+  const [catalogNotice, setCatalogNotice] = useState<string | null>(null);
   const [formState, setFormState] = useState<{
     open: boolean;
     mode: "add" | "edit";
@@ -56,18 +68,128 @@ export function ProductsView({
 
   const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
 
+  const brandOptions = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of products) {
+      if (p.brand?.trim()) set.add(p.brand.trim());
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [products]);
+
   const filtered = products.filter((p) => {
     const matchesCat =
       selectedCategoryFilter === "ALL" ||
       p.categoryId === selectedCategoryFilter;
+    const matchesBrand =
+      selectedBrandFilter === "ALL" ||
+      (p.brand?.trim().toLowerCase() ?? "") === selectedBrandFilter.toLowerCase();
     const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
       !q ||
       p.name.toLowerCase().includes(q) ||
+      (p.brand?.toLowerCase().includes(q) ?? false) ||
+      (p.barcode?.toLowerCase().includes(q) ?? false) ||
       (p.sku?.toLowerCase().includes(q) ?? false) ||
+      (p.aliases?.toLowerCase().includes(q) ?? false) ||
       (p.description?.toLowerCase().includes(q) ?? false);
-    return matchesCat && matchesSearch;
+    return matchesCat && matchesBrand && matchesSearch;
   });
+
+  const handleLoadStarterPack = async () => {
+    if (!onRefreshCatalog) return;
+    setLoadingStarter(true);
+    setCatalogNotice(null);
+    try {
+      const res = await fetch("/api/universal-catalog/starter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ defaultStockQty: 25 }),
+      });
+      const data = (await res.json()) as {
+        createdProducts?: number;
+        createdVariants?: number;
+        skippedExisting?: number;
+        error?: string;
+      };
+      if (!res.ok) {
+        setCatalogNotice(data.error || "Could not load starter catalog.");
+      } else {
+        await onRefreshCatalog();
+        setCatalogNotice(
+          data.createdProducts && data.createdProducts > 0
+            ? `Added ${data.createdProducts} starter products (${data.createdVariants ?? 0} size SKUs) — now live in Products & POS!`
+            : `All ${data.skippedExisting ?? 0} starter products are already in your catalog (no duplicates added).`
+        );
+      }
+    } catch {
+      setCatalogNotice("Network error while loading starter snacks catalog.");
+    } finally {
+      setLoadingStarter(false);
+    }
+  };
+
+  const handleExportCsv = () => {
+    const headers = [
+      "Product Name",
+      "Brand",
+      "Category",
+      "Packet Weight",
+      "Variant SKU",
+      "Barcode",
+      "MRP",
+      "Selling Price",
+      "Purchase Price",
+      "Stock Qty",
+      "Available",
+    ];
+    const escapeCsv = (val: unknown) => {
+      const s = String(val ?? "");
+      return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+    };
+    const rows: string[][] = [];
+    for (const p of filtered) {
+      const cat = categoryMap.get(p.categoryId) ?? "";
+      if ((p.variants?.length ?? 0) > 0) {
+        for (const v of p.variants!) {
+          rows.push([
+            p.name,
+            p.brand ?? "",
+            cat,
+            v.packSize || p.packSize || p.unit,
+            v.sku || p.sku || "",
+            v.barcode || p.barcode || "",
+            String(v.mrp ?? p.mrp ?? ""),
+            String(v.price),
+            String(p.costPrice ?? ""),
+            String(v.stockQty ?? p.stockQty ?? 0),
+            v.isAvailable && p.isAvailable ? "Yes" : "No",
+          ]);
+        }
+      } else {
+        rows.push([
+          p.name,
+          p.brand ?? "",
+          cat,
+          p.packSize || p.unit,
+          p.sku || "",
+          p.barcode || "",
+          String(p.mrp ?? ""),
+          String(p.price),
+          String(p.costPrice ?? ""),
+          String(p.stockQty ?? 0),
+          p.isAvailable ? "Yes" : "No",
+        ]);
+      }
+    }
+    const csv = [headers, ...rows].map((r) => r.map(escapeCsv).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "bakery-pro-product-catalog.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const activeDetailProduct =
     products.find((p) => p.id === detailProductId) ?? null;
@@ -85,51 +207,120 @@ export function ProductsView({
     <div className="space-y-6">
       <SectionHeader
         title="Products Catalog"
-        subtitle="Click any product card to view details, edit owner pricing, or preview images."
+        subtitle="Real packaging catalog synced directly with POS Billing, Inventory & Stock Ledger."
         actions={
-          <button
-            type="button"
-            onClick={() =>
-              setFormState({ open: true, mode: "add", product: null })
-            }
-            className="inline-flex items-center gap-2 rounded-xl bg-burgundy px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-burgundy-hover"
-          >
-            <Plus className="h-4 w-4" />
-            Add Product
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {onRefreshCatalog && (
+              <>
+                <button
+                  type="button"
+                  disabled={loadingStarter}
+                  onClick={() => void handleLoadStarterPack()}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 disabled:opacity-50"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {loadingStarter ? "Loading..." : "Load 44 Starter SKUs"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setUniversalOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-sky-border bg-sky-soft px-3 py-2 text-xs font-semibold text-sky-text transition hover:border-burgundy"
+                >
+                  <Globe2 className="h-4 w-4" />
+                  Universal Catalogue
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBulkPriceOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-border-subtle bg-surface px-3 py-2 text-xs font-semibold text-ink transition hover:border-burgundy"
+                >
+                  <Tags className="h-3.5 w-3.5 text-sky-text" />
+                  Bulk Price Edit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setImportOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-border-subtle bg-surface px-3 py-2 text-xs font-semibold text-ink transition hover:border-burgundy"
+                >
+                  <FileSpreadsheet className="h-4 w-4 text-burgundy" />
+                  Import CSV/XLSX
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border-subtle bg-surface px-3 py-2 text-xs font-semibold text-ink transition hover:border-burgundy"
+            >
+              <Download className="h-3.5 w-3.5 text-sky-text" />
+              Export CSV
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setFormState({ open: true, mode: "add", product: null })
+              }
+              className="inline-flex items-center gap-2 rounded-xl bg-burgundy px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-burgundy-hover"
+            >
+              <Plus className="h-4 w-4" />
+              Add Product
+            </button>
+          </div>
         }
       />
 
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => onChangeCategoryFilter("ALL")}
-          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-            selectedCategoryFilter === "ALL"
-              ? "bg-burgundy text-white"
-              : "border border-border-subtle bg-surface text-ink-muted hover:text-ink"
-          }`}
+      {catalogNotice && (
+        <div className="rounded-xl border border-sky-border bg-sky-soft/50 px-4 py-2.5 text-xs font-medium text-sky-text">
+          {catalogNotice}
+        </div>
+      )}
+
+      {/* Category Pills + Brand Filter */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onChangeCategoryFilter("ALL")}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+              selectedCategoryFilter === "ALL"
+                ? "bg-burgundy text-white"
+                : "border border-border-subtle bg-surface text-ink-muted hover:text-ink"
+            }`}
+          >
+            All Categories ({products.length})
+          </button>
+          {categories.map((cat) => {
+            const count = products.filter((p) => p.categoryId === cat.id).length;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => onChangeCategoryFilter(cat.id)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                  selectedCategoryFilter === cat.id
+                    ? "bg-burgundy text-white"
+                    : "border border-border-subtle bg-surface text-ink-muted hover:text-ink"
+                }`}
+              >
+                {cat.name} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        <select
+          aria-label="Filter products by brand"
+          value={selectedBrandFilter}
+          onChange={(e) => setSelectedBrandFilter(e.target.value)}
+          className="rounded-xl border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-ink"
         >
-          All Categories ({products.length})
-        </button>
-        {categories.map((cat) => {
-          const count = products.filter((p) => p.categoryId === cat.id).length;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => onChangeCategoryFilter(cat.id)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-                selectedCategoryFilter === cat.id
-                  ? "bg-burgundy text-white"
-                  : "border border-border-subtle bg-surface text-ink-muted hover:text-ink"
-              }`}
-            >
-              {cat.name} ({count})
-            </button>
-          );
-        })}
+          <option value="ALL">All Brands ({brandOptions.length})</option>
+          {brandOptions.map((b) => (
+            <option key={b} value={b}>
+              {b}
+            </option>
+          ))}
+        </select>
       </div>
 
       {filtered.length === 0 ? (
@@ -171,45 +362,152 @@ export function ProductsView({
               >
                 <div>
                   {/* Clickable Product Image Preview */}
-                  {primaryImage && (
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border-subtle bg-canvas">
-                      <button
-                        type="button"
-                        onClick={(e) => {
+                  <div
+                    className={`relative aspect-[16/10] w-full overflow-hidden border-b border-border-subtle ${
+                      primaryImage?.url?.startsWith("/images/universal/")
+                        ? "bg-white"
+                        : "bg-canvas"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        if (primaryImage) {
                           e.stopPropagation();
                           openLightbox(images, 0, product.name);
-                        }}
-                        className="block h-full w-full text-left"
-                        aria-label={`Preview ${product.name} image`}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={primaryImage.url}
-                          alt={primaryImage.altText || product.name}
-                          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                        />
+                        }
+                      }}
+                      className="block h-full w-full text-left"
+                      aria-label={`Preview ${product.name} image`}
+                    >
+                      <ProductLibraryImage
+                        src={primaryImage?.url}
+                        alt={primaryImage?.altText || product.name}
+                        categoryName={categoryMap.get(product.categoryId)}
+                        fit={
+                          primaryImage?.url?.startsWith("/images/universal/")
+                            ? "contain"
+                            : "cover"
+                        }
+                        className="transition duration-300 group-hover:scale-[1.03]"
+                      />
+                      {primaryImage && (
                         <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-lg bg-black/60 px-2 py-1 text-[10px] font-medium text-white opacity-90 transition group-hover:bg-burgundy">
                           <Expand className="h-3 w-3" />
                           {images.length > 1
                             ? `Preview (${images.length})`
                             : "Preview"}
                         </span>
-                      </button>
-                    </div>
-                  )}
+                      )}
+                    </button>
+                  </div>
 
-                  <div className="p-5 pb-0">
-                    <div className="flex items-start justify-between gap-2">
+                  <div className="p-4 sm:p-5 pb-0 min-w-0">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
                       <Badge variant="neutral">
                         {categoryMap.get(product.categoryId) ?? "Uncategorized"}
                       </Badge>
-                      <Badge variant={product.isAvailable ? "success" : "danger"}>
-                        {product.isAvailable ? "Available" : "Paused"}
-                      </Badge>
+                      <div className="flex flex-wrap gap-1">
+                        {(() => {
+                          const trackedVars = (product.variants ?? []).filter(
+                            (v) => v.trackStock
+                          );
+                          if (trackedVars.length > 0) {
+                            const totalVarStock = trackedVars.reduce(
+                              (sum, v) => sum + (v.stockQty ?? 0),
+                              0
+                            );
+                            const anyZero = trackedVars.some(
+                              (v) => (v.stockQty ?? 0) <= 0
+                            );
+                            const anyLow = trackedVars.some(
+                              (v) =>
+                                (v.stockQty ?? 0) > 0 &&
+                                (v.stockQty ?? 0) <= (v.lowStockThreshold ?? 5)
+                            );
+                            return (
+                              <Badge
+                                variant={
+                                  totalVarStock <= 0
+                                    ? "danger"
+                                    : anyZero || anyLow
+                                      ? "warning"
+                                      : "neutral"
+                                }
+                              >
+                                {totalVarStock <= 0
+                                  ? "Out of Stock"
+                                  : anyZero
+                                    ? `Stock: ${totalVarStock} (size out)`
+                                    : `Stock: ${totalVarStock}`}
+                              </Badge>
+                            );
+                          }
+                          if (product.trackStock) {
+                            return (
+                              <Badge
+                                variant={
+                                  (product.stockQty ?? 0) <= 0
+                                    ? "danger"
+                                    : (product.stockQty ?? 0) <=
+                                        (product.lowStockThreshold ?? 5)
+                                      ? "warning"
+                                      : "neutral"
+                                }
+                              >
+                                {(product.stockQty ?? 0) <= 0
+                                  ? "Out of Stock"
+                                  : `Stock: ${product.stockQty}`}
+                              </Badge>
+                            );
+                          }
+                          return null;
+                        })()}
+                        <Badge variant={product.isAvailable ? "success" : "danger"}>
+                          {product.isAvailable ? "Available" : "Paused"}
+                        </Badge>
+                      </div>
                     </div>
-                    <h3 className="mt-3 font-serif text-lg font-semibold text-ink transition group-hover:text-burgundy">
+                    {(product.brand || product.packSize || product.sku) && (
+                      <p className="mt-2.5 break-words text-[10px] font-bold uppercase tracking-wider text-sky-text">
+                        {product.brand || "Brand N/A"}
+                        {product.packSize ? ` · ${product.packSize}` : ""}
+                        {product.barcode
+                          ? ` · Barcode: ${product.barcode}`
+                          : product.sku
+                            ? ` · SKU: ${product.sku}`
+                            : ""}
+                      </p>
+                    )}
+                    <h3 className="mt-1 font-serif text-lg font-semibold text-ink transition group-hover:text-burgundy">
                       {product.name}
                     </h3>
+                    {(product.variants?.length ?? 0) > 0 && (
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {product.variants!.map((v) => {
+                          const vOut = v.trackStock && (v.stockQty ?? 0) <= 0;
+                          const vLow =
+                            v.trackStock &&
+                            !vOut &&
+                            (v.stockQty ?? 0) <= (v.lowStockThreshold ?? 5);
+                          return (
+                            <span
+                              key={v.id}
+                              className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${
+                                vOut
+                                  ? "border-rose-300 bg-rose-50 text-rose-700"
+                                  : vLow
+                                    ? "border-amber-300 bg-amber-50 text-amber-800"
+                                    : "border-sky-border bg-sky-soft/50 text-sky-text"
+                              }`}
+                            >
+                              {v.packSize || v.name} · {formatCurrency(v.price, currency)}
+                              {v.trackStock ? ` (${v.stockQty ?? 0})` : ""}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
                     <p className="mt-1 line-clamp-2 text-xs text-ink-muted">
                       {product.description || "No description provided."}
                     </p>
@@ -221,7 +519,12 @@ export function ProductsView({
                     <div>
                       <p className="flex items-center gap-1 text-[11px] font-medium text-ink-muted">
                         <ShieldCheck className="h-3.5 w-3.5 text-gold" />
-                        Owner-Set Price
+                        Owner Selling Price
+                        {product.mrp !== undefined && product.mrp > 0 && (
+                          <span className="ml-1 rounded bg-canvas px-1.5 py-0.5 text-[10px] font-semibold">
+                            MRP {formatCurrency(product.mrp, currency)}
+                          </span>
+                        )}
                       </p>
                       <p className="font-serif text-xl font-semibold text-burgundy">
                         {product.priceOnRequest || product.price <= 0
@@ -350,6 +653,30 @@ export function ProductsView({
           setLightboxState((prev) => ({ ...prev, open: false }))
         }
       />
+
+      {onRefreshCatalog && (
+        <>
+          <UniversalCatalogModal
+            open={universalOpen}
+            onClose={() => setUniversalOpen(false)}
+            currency={currency}
+            categories={categories}
+            onAdopted={onRefreshCatalog}
+          />
+          <BulkImportModal
+            open={importOpen}
+            onClose={() => setImportOpen(false)}
+            onImported={onRefreshCatalog}
+          />
+          <BulkPriceModal
+            open={bulkPriceOpen}
+            onClose={() => setBulkPriceOpen(false)}
+            products={products}
+            currency={currency}
+            onSaved={onRefreshCatalog}
+          />
+        </>
+      )}
     </div>
   );
 }

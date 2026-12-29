@@ -1211,11 +1211,15 @@ export function BakeryDashboard() {
 
   const handleAdjustInventory = async (payload: {
     productId: string;
+    variantId?: string;
     changeQty: number;
+    setStockQty?: number;
     reason: "RESTOCK" | "MANUAL_ADJUST";
     note?: string;
     trackStock?: boolean;
     lowStockThreshold?: number;
+    costPrice?: number | null;
+    price?: number;
   }) => {
     const res = await fetch("/api/inventory", {
       method: "POST",
@@ -2377,6 +2381,7 @@ export function BakeryDashboard() {
           onToggleAvailability={(id) =>
             void handleToggleProductAvailability(id)
           }
+          onRefreshCatalog={loadDashboardData}
         />
       )}
       {activeSection === "categories" && (
@@ -2455,6 +2460,8 @@ export function BakeryDashboard() {
           onDispatchInvoicePrint={handleDispatchInvoicePrint}
           onPrintKitchenForInvoice={handlePrintKitchenForInvoice}
           onPrintPackingForInvoice={handlePrintPackingForInvoice}
+          onRefreshCatalog={loadDashboardData}
+          onQuickCreateProduct={handleAddProduct}
         />
       )}
       {activeSection === "printers" && (

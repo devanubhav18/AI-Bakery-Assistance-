@@ -1,3 +1,4 @@
+import { invalidateStaleAiDraftsForShop } from "@/lib/ai/catalogSync";
 import { requireApiSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { serializeInvoice } from "@/lib/serializers";
@@ -223,6 +224,34 @@ export async function PATCH(
     ) {
       for (const item of existing.items) {
         if (!item.productId) continue;
+        if (item.variantId) {
+          const variant = await tx.productVariant.findFirst({
+            where: { id: item.variantId, shopId },
+            select: { id: true, name: true, trackStock: true, stockQty: true },
+          });
+          if (variant && variant.trackStock) {
+            const nextBal = variant.stockQty + item.quantity;
+            await tx.productVariant.update({
+              where: { id: variant.id },
+              data: { stockQty: nextBal },
+            });
+            await tx.stockMovement.create({
+              data: {
+                shopId,
+                productId: item.productId,
+                variantId: variant.id,
+                invoiceId: existing.id,
+                changeQty: item.quantity,
+                reason: "REFUND_RESTORE",
+                balanceAfter: nextBal,
+                actorUserId: auth.session.userId,
+                actorName: auth.session.fullName,
+                note: `Restored (${variant.name}) on ${body.status} (${creditNote})`,
+              },
+            });
+            continue;
+          }
+        }
         const prod = await tx.product.findFirst({
           where: { id: item.productId, shopId },
           select: { id: true, trackStock: true, stockQty: true },
@@ -298,6 +327,10 @@ export async function PATCH(
 
     return inv;
   });
+
+  if (isRefundOrCancel && !wasAlreadyFinalCancelled) {
+    await invalidateStaleAiDraftsForShop(shopId);
+  }
 
   return Response.json({ invoice: serializeInvoice(updated) });
 }

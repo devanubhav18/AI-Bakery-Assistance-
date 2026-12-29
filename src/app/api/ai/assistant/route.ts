@@ -84,6 +84,7 @@ export async function POST(request: Request) {
     configured: true,
     entitled: result.entitled,
     reply: result.reply,
+    mediaAttachments: result.mediaAttachments ?? [],
     customCakeIntentDetected: result.customCakeIntentDetected,
     humanHandoverRequested: result.humanHandoverRequested,
     priceApprovalRequired: result.priceApprovalRequired,

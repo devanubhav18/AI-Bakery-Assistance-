@@ -23,6 +23,7 @@ import type {
   PrinterRoutingRule as PrismaPrinterRoute,
   Product as PrismaProduct,
   ProductImage as PrismaProductImage,
+  ProductVariant as PrismaProductVariant,
   Quotation as PrismaQuotation,
   SaasCoupon as PrismaSaasCoupon,
   SaasNotificationLog as PrismaSaasNotifLog,
@@ -33,6 +34,8 @@ import type {
   SaasSubscriptionAudit as PrismaSaasSubAudit,
   Shop as PrismaShop,
   StockMovement as PrismaStockMovement,
+  UniversalCategory as PrismaUniversalCategory,
+  UniversalProduct as PrismaUniversalProduct,
   WebsiteIntegration as PrismaWebsiteIntegration,
   WhatsAppConnection as PrismaWaConnection,
   WhatsAppConversation as PrismaConv,
@@ -94,6 +97,7 @@ import type {
   PrinterRoleType,
   PrinterRoutingRuleView,
   Product,
+  ProductVariant,
   QuotationStatus,
   SaasBillingCycle,
   SaasCouponView,
@@ -108,6 +112,9 @@ import type {
   SecurityAuditLogView,
   Shop,
   StockMovementView,
+  UniversalCategoryView,
+  UniversalProductVariantPreset,
+  UniversalProductView,
   WebsiteIntegrationView,
   WebsiteLayout,
   WebsiteOrderFieldMap,
@@ -330,6 +337,8 @@ export function serializeInvoice(
       shopId: item.shopId,
       invoiceId: item.invoiceId,
       productId: item.productId ?? undefined,
+      variantId: item.variantId ?? undefined,
+      variantName: item.variantName ?? undefined,
       title: item.title,
       description: item.description ?? undefined,
       weight: item.weight ?? undefined,
@@ -374,16 +383,106 @@ export function serializeCategory(
   };
 }
 
+export function serializeProductVariant(
+  v: PrismaProductVariant
+): ProductVariant {
+  return {
+    id: v.id,
+    shopId: v.shopId,
+    productId: v.productId,
+    name: v.name,
+    packSize: v.packSize ?? undefined,
+    unit: v.unit ?? undefined,
+    sku: v.sku ?? undefined,
+    barcode: v.barcode ?? undefined,
+    mrp: v.mrp ?? undefined,
+    price: v.price,
+    trackStock: v.trackStock,
+    stockQty: v.stockQty,
+    lowStockThreshold: v.lowStockThreshold,
+    isDefault: v.isDefault,
+    isAvailable: v.isAvailable,
+    sortOrder: v.sortOrder,
+  };
+}
+
+export function serializeUniversalCategory(
+  c: PrismaUniversalCategory,
+  productCount?: number
+): UniversalCategoryView {
+  return {
+    id: c.id,
+    name: c.name,
+    slug: c.slug,
+    description: c.description ?? undefined,
+    sortOrder: c.sortOrder,
+    isActive: c.isActive,
+    productCount,
+  };
+}
+
+export function serializeUniversalProduct(
+  u: PrismaUniversalProduct,
+  shopProductId?: string
+): UniversalProductView {
+  let variants: UniversalProductVariantPreset[] = [];
+  if (u.variantsJson) {
+    try {
+      const parsed = JSON.parse(u.variantsJson);
+      if (Array.isArray(parsed)) variants = parsed;
+    } catch {
+      variants = [];
+    }
+  }
+  return {
+    id: u.id,
+    name: u.name,
+    brand: u.brand ?? undefined,
+    description: u.description ?? undefined,
+    categoryName: u.categoryName,
+    imageUrl: u.imageUrl ?? undefined,
+    imageStatus:
+      u.imageStatus === "VERIFIED" ? "VERIFIED" : "IMAGE_PENDING",
+    imageSource: u.imageSource ?? undefined,
+    imageLicense: u.imageLicense ?? undefined,
+    imageAttribution: u.imageAttribution ?? undefined,
+    imageSourceUrl: u.imageSourceUrl ?? undefined,
+    imageWidth: u.imageWidth ?? undefined,
+    imageHeight: u.imageHeight ?? undefined,
+    barcode: u.barcode ?? undefined,
+    sku: u.sku ?? undefined,
+    packSize: u.packSize ?? undefined,
+    unit: u.unit,
+    mrp: u.mrp ?? undefined,
+    aliases: u.aliases ?? undefined,
+    variants,
+    providerSource: u.providerSource,
+    externalRefId: u.externalRefId ?? undefined,
+    isActive: u.isActive,
+    adoptedInShop: Boolean(shopProductId),
+    shopProductId,
+  };
+}
+
 export function serializeProduct(
-  p: PrismaProduct & { images?: PrismaProductImage[] }
+  p: PrismaProduct & {
+    images?: PrismaProductImage[];
+    variants?: PrismaProductVariant[];
+  }
 ): Product {
   return {
     id: p.id,
     shopId: p.shopId,
     categoryId: p.categoryId,
+    masterProductId: p.masterProductId ?? undefined,
     name: p.name,
     slug: p.slug,
+    brand: p.brand ?? undefined,
     sku: p.sku ?? undefined,
+    barcode: p.barcode ?? undefined,
+    packSize: p.packSize ?? undefined,
+    mrp: p.mrp ?? undefined,
+    aliases: p.aliases ?? undefined,
     description: p.description ?? undefined,
     price: p.price,
     priceOnRequest: p.priceOnRequest,
@@ -394,6 +493,10 @@ export function serializeProduct(
     ingredients: p.ingredients ?? undefined,
     isAvailable: p.isAvailable,
     isCustomOnly: p.isCustomOnly,
+    showInPos: p.showInPos,
+    showInWhatsapp: p.showInWhatsapp,
+    allowAiImageShare: p.allowAiImageShare,
+    allowAiPriceShare: p.allowAiPriceShare,
     leadTimeHours: p.leadTimeHours,
     trackStock: p.trackStock,
     stockQty: p.stockQty,
@@ -411,6 +514,7 @@ export function serializeProduct(
       isPrimary: img.isPrimary,
       sortOrder: img.sortOrder,
     })),
+    variants: p.variants?.map(serializeProductVariant),
   };
 }
 
@@ -558,6 +662,7 @@ export function serializeConversation(
     aiPaused: conv.aiPaused,
     pendingAiDraft: conv.pendingAiDraft ?? undefined,
     pendingAiDraftAt: conv.pendingAiDraftAt?.toISOString(),
+    pendingAiMedia: parseJsonSafe(conv.pendingAiMediaJson),
     lastInboundAt: conv.lastInboundAt?.toISOString(),
     unreadCount: conv.unreadCount,
     lastMessageAt: conv.lastMessageAt.toISOString(),
@@ -830,6 +935,7 @@ export function serializeStockMovement(
     id: m.id,
     shopId: m.shopId,
     productId: m.productId,
+    variantId: m.variantId ?? undefined,
     productName: m.product?.name ?? undefined,
     invoiceId: m.invoiceId ?? undefined,
     changeQty: m.changeQty,

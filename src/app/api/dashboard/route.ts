@@ -92,7 +92,10 @@ export async function GET() {
     }),
     prisma.product.findMany({
       where: { shopId },
-      include: { images: { orderBy: { sortOrder: "asc" } } },
+      include: {
+        images: { orderBy: { sortOrder: "asc" } },
+        variants: { orderBy: { sortOrder: "asc" } },
+      },
       orderBy: { createdAt: "desc" },
     }),
     prisma.customer.findMany({
