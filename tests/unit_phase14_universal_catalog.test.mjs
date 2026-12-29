@@ -87,6 +87,26 @@ describe("Phase 14 Universal Indian Bakery & Retail Catalogue", () => {
       );
     }
 
+    // Center Fresh removed per user request; better confectionery candies added
+    assert.ok(
+      !seed.products.some((p) => p.id === "univ_center_fresh"),
+      "Center Fresh should be removed from Universal Candies & Toffees"
+    );
+    for (const candyId of [
+      "univ_kopiko",
+      "univ_melody",
+      "univ_kaccha_mango",
+      "univ_skittles",
+      "univ_chupa_chups",
+      "univ_hersheys_kisses",
+      "univ_kismi_toffee",
+    ]) {
+      assert.ok(
+        seed.products.some((p) => p.id === candyId),
+        `Expected candy item ${candyId}`
+      );
+    }
+
     const silk = seed.products.find((p) => p.id === "univ_dairy_milk_silk");
     assert.ok(silk && typeof silk.mrp === "number" && silk.mrp >= 85 && silk.mrp <= 110);
 
@@ -142,6 +162,7 @@ describe("Phase 14 Universal Indian Bakery & Retail Catalogue", () => {
     for (const item of seed.products) {
       if (item.imageStatus === "VERIFIED") {
         verifiedCount++;
+        assert.equal(item.isActive, true, `Verified product ${item.id} must be active`);
         assert.ok(item.imageUrl?.startsWith("/images/universal/"));
         assert.ok(item.imageSource && item.imageSource.length > 0);
         assert.ok(item.imageLicense && item.imageLicense.length > 0);
@@ -168,6 +189,7 @@ describe("Phase 14 Universal Indian Bakery & Retail Catalogue", () => {
         pendingCount++;
         assert.equal(item.imageStatus, "IMAGE_PENDING");
         assert.equal(item.imageUrl, null);
+        assert.equal(item.isActive, false, `IMAGE_PENDING product ${item.id} must be hidden from shop browse view`);
       }
     }
 

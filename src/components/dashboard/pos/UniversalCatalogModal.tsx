@@ -457,7 +457,9 @@ export function UniversalCatalogModal({
             <span>
               <strong>Master Catalogue:</strong>{" "}
               {stats
-                ? `${stats.totalProducts} products · ${stats.verifiedImages} verified photos · ${stats.pendingImages} pending`
+                ? stats.pendingImages > 0
+                  ? `${stats.totalProducts} products · ${stats.verifiedImages} verified photos · ${stats.pendingImages} pending`
+                  : `${stats.totalProducts} verified products · Ready to add`
                 : "Ready to browse"}
             </span>
             {providerInfo && (
@@ -1158,18 +1160,20 @@ export function UniversalCatalogModal({
                   className="w-full rounded-xl border border-border-subtle bg-canvas py-2 pl-8 pr-3 text-ink"
                 />
               </div>
-              <select
-                value={imageFilter}
-                onChange={(e) => {
-                  setImageFilter(e.target.value as "ALL" | "VERIFIED" | "IMAGE_PENDING");
-                  setPage(1);
-                }}
-                className="rounded-xl border border-border-subtle bg-canvas px-3 py-2 text-ink"
-              >
-                <option value="ALL">All Photos ({stats?.totalProducts ?? 0})</option>
-                <option value="VERIFIED">Verified Photos ({stats?.verifiedImages ?? 0})</option>
-                <option value="IMAGE_PENDING">Image Pending ({stats?.pendingImages ?? 0})</option>
-              </select>
+              {(stats?.pendingImages ?? 0) > 0 && (
+                <select
+                  value={imageFilter}
+                  onChange={(e) => {
+                    setImageFilter(e.target.value as "ALL" | "VERIFIED" | "IMAGE_PENDING");
+                    setPage(1);
+                  }}
+                  className="rounded-xl border border-border-subtle bg-canvas px-3 py-2 text-ink"
+                >
+                  <option value="ALL">All Photos ({stats?.totalProducts ?? 0})</option>
+                  <option value="VERIFIED">Verified Photos ({stats?.verifiedImages ?? 0})</option>
+                  <option value="IMAGE_PENDING">Image Pending ({stats?.pendingImages ?? 0})</option>
+                </select>
+              )}
             </div>
 
             {/* Category Filter Pills */}
@@ -1190,6 +1194,7 @@ export function UniversalCatalogModal({
               </button>
               {masterCategories.map((c) => {
                 const count = getCategoryCount(c);
+                if (!count) return null;
                 return (
                   <button
                     key={c}

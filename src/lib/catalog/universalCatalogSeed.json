@@ -100,6 +100,7 @@
       "unit": "bar",
       "mrp": 125,
       "aliases": "dairy milk,cadbury,milk chocolate,dm,dairy",
+      "isActive": true,
       "variants": [
         {
           "name": "Dairy Milk Family Pack 110g",
@@ -149,6 +150,7 @@
       "unit": "bar",
       "mrp": 90,
       "aliases": "silk,dairy milk silk,cadbury silk,bubbly",
+      "isActive": true,
       "variants": [
         {
           "name": "Dairy Milk Silk Plain 60g",
@@ -200,6 +202,7 @@
       "unit": "bar",
       "mrp": 50,
       "aliases": "crackle,dairy milk crackle,roast almond,fruit and nut",
+      "isActive": false,
       "variants": [
         {
           "name": "Crackle 36g",
@@ -229,6 +232,7 @@
       "unit": "bar",
       "mrp": 200,
       "aliases": "dark chocolate,amul dark chocolate,amul chocolate,55% cocoa,amul bitter",
+      "isActive": true,
       "variants": [
         {
           "name": "Amul Dark Chocolate 55% 150g",
@@ -260,6 +264,7 @@
       "unit": "bar",
       "mrp": 150,
       "aliases": "deep chocolate,deep dark chocolate,70% dark chocolate,intense dark",
+      "isActive": true,
       "variants": [
         {
           "name": "Deep Dark 70% Bar 100g",
@@ -296,6 +301,7 @@
       "unit": "slab",
       "mrp": 165,
       "aliases": "dark chocolate compound,morde compound,cooking chocolate,ganache slab,dark chocolate",
+      "isActive": true,
       "variants": [
         {
           "name": "500g Bakery Block",
@@ -325,6 +331,7 @@
       "unit": "box",
       "mrp": 45,
       "aliases": "nutties,cadbury nutties,cashew chocolate,chocolate balls",
+      "isActive": true,
       "variants": [
         {
           "name": "Nutties 30g Box",
@@ -356,6 +363,7 @@
       "unit": "pack",
       "mrp": 30,
       "aliases": "choki choki,choco stick,chocolate paste,mayora",
+      "isActive": false,
       "variants": [
         {
           "name": "Single Stick ₹5",
@@ -391,6 +399,7 @@
       "unit": "bar",
       "mrp": 140,
       "aliases": "bournville,dark chocolate,cadbury dark chocolate,70% dark",
+      "isActive": false,
       "variants": [
         {
           "name": "Bournville 50% Dark 80g",
@@ -421,6 +430,7 @@
       "unit": "bar",
       "mrp": 20,
       "aliases": "5 star,five star,5star,cadbury 5 star",
+      "isActive": true,
       "variants": [
         {
           "name": "5 Star 22g Pack",
@@ -450,11 +460,11 @@
       "brand": "Nestle",
       "description": "Crispy wafer fingers covered in chocolate.",
       "categoryName": "Chocolates",
-      "imageUrl": null,
-      "imageStatus": "IMAGE_PENDING",
-      "imageSource": null,
-      "imageLicense": null,
-      "imageAttribution": null,
+      "imageUrl": "/images/universal/univ_kitkat_ad_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
       "imageSourceUrl": null,
       "imageWidth": null,
       "imageHeight": null,
@@ -464,24 +474,28 @@
       "unit": "bar",
       "mrp": 40,
       "aliases": "kitkat,kit kat,nestle wafer,chocolate wafer",
+      "isActive": true,
       "variants": [
         {
           "name": "KitKat 2-Finger 18g",
           "packSize": "18g",
           "unit": "bar",
-          "mrp": 10
+          "mrp": 10,
+          "imageUrl": "/images/universal/univ_kitkat_ad_ai.jpg"
         },
         {
           "name": "KitKat 3-Finger 37.3g",
           "packSize": "37.3g",
           "unit": "bar",
-          "mrp": 20
+          "mrp": 20,
+          "imageUrl": "/images/universal/univ_kitkat_ad_ai.jpg"
         },
         {
           "name": "KitKat 4-Finger 38.5g",
           "packSize": "38.5g",
           "unit": "bar",
-          "mrp": 40
+          "mrp": 40,
+          "imageUrl": "/images/universal/univ_kitkat_ad_ai.jpg"
         }
       ]
     },
@@ -505,6 +519,7 @@
       "unit": "bar",
       "mrp": 10,
       "aliases": "perk,cadbury perk,wafer chocolate",
+      "isActive": false,
       "variants": [
         {
           "name": "Perk Single 13g",
@@ -526,12 +541,12 @@
       "brand": "Nestle",
       "description": "Crunchy wafer bar coated with cocoa.",
       "categoryName": "Chocolates",
-      "imageUrl": "/images/universal/univ_munch__v2.jpg",
+      "imageUrl": "/images/universal/univ_munch_ad_ai.jpg",
       "imageStatus": "VERIFIED",
-      "imageSource": "Open Food Facts",
-      "imageLicense": "CC-BY-SA-3.0",
-      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
-      "imageSourceUrl": "https://world.openfoodfacts.org/product/0941458905571",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
+      "imageSourceUrl": null,
       "imageWidth": null,
       "imageHeight": null,
       "barcode": "0941458905571",
@@ -540,25 +555,28 @@
       "unit": "bar",
       "mrp": 10,
       "aliases": "munch,nestle munch,crunchy wafer",
+      "isActive": true,
       "variants": [
         {
           "name": "Munch ₹10 Pack 14g",
           "packSize": "14g",
           "unit": "bar",
           "mrp": 10,
-          "imageUrl": "/images/universal/univ_munch__v2.jpg"
+          "imageUrl": "/images/universal/univ_munch_ad_ai.jpg"
         },
         {
           "name": "Munch 10g Pack",
           "packSize": "10g",
           "unit": "bar",
-          "mrp": 5
+          "mrp": 5,
+          "imageUrl": "/images/universal/univ_munch_ad_ai.jpg"
         },
         {
           "name": "Munch Maha 28g",
           "packSize": "28g",
           "unit": "bar",
-          "mrp": 20
+          "mrp": 20,
+          "imageUrl": "/images/universal/univ_munch_ad_ai.jpg"
         }
       ]
     },
@@ -582,6 +600,7 @@
       "unit": "pack",
       "mrp": 20,
       "aliases": "gems,cadbury gems,chocolate buttons",
+      "isActive": false,
       "variants": [
         {
           "name": "Gems 8g Mini Pack",
@@ -624,6 +643,7 @@
       "unit": "bar",
       "mrp": 45,
       "aliases": "fuse,cadbury fuse,peanut chocolate",
+      "isActive": false,
       "variants": [
         {
           "name": "Fuse 24g Bar",
@@ -659,6 +679,7 @@
       "unit": "bar",
       "mrp": 20,
       "aliases": "milkybar,milky bar,white chocolate,milkybar choo",
+      "isActive": false,
       "variants": [
         {
           "name": "Milkybar Choo Classic",
@@ -695,6 +716,7 @@
       "unit": "bar",
       "mrp": 50,
       "aliases": "snickers,peanut chocolate bar",
+      "isActive": true,
       "variants": [
         {
           "name": "Snickers 45g",
@@ -732,6 +754,7 @@
       "unit": "bar",
       "mrp": 50,
       "aliases": "mars,mars bar",
+      "isActive": true,
       "variants": [
         {
           "name": "Mars Bar 51g",
@@ -763,6 +786,7 @@
       "unit": "box",
       "mrp": 150,
       "aliases": "ferrero,rocher,hazelnut gift",
+      "isActive": true,
       "variants": [
         {
           "name": "Pack of 3 (T3)",
@@ -800,6 +824,7 @@
       "unit": "pack",
       "mrp": 45,
       "aliases": "kinder joy,kinder,toy chocolate",
+      "isActive": false,
       "variants": [
         {
           "name": "Single Egg 20g",
@@ -829,6 +854,7 @@
       "unit": "pack",
       "mrp": 20,
       "aliases": "tedhe medhe,bingo tedhe medhe,kurkure sticks,masala tadka,snack",
+      "isActive": true,
       "variants": [
         {
           "name": "Tedhe Medhe ₹20 Pack 70g",
@@ -867,6 +893,7 @@
       "unit": "pack",
       "mrp": 55,
       "aliases": "bikaneri bhujia,bikaji bhujia,bikaji,namkeen",
+      "isActive": true,
       "variants": [
         {
           "name": "Bikaji Bhujia 200g",
@@ -898,6 +925,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "kurkure,masala munch,snacks",
+      "isActive": true,
       "variants": [
         {
           "name": "17g Pack",
@@ -943,6 +971,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "kurkure green chutney,green chutney,rajasthani style,kurkure",
+      "isActive": false,
       "variants": [
         {
           "name": "Green Chutney 36g",
@@ -972,6 +1001,7 @@
       "unit": "pack",
       "mrp": 20,
       "aliases": "kurkure chilli chatka,chilli chatka,green pack kurkure",
+      "isActive": false,
       "variants": [
         {
           "name": "Chilli Chatka 72g",
@@ -1001,6 +1031,7 @@
       "unit": "pack",
       "mrp": 20,
       "aliases": "takatak,taka tak,haldiram takatak,chatpata masala,sticks snack",
+      "isActive": false,
       "variants": [
         {
           "name": "TakaTak ₹10 Pack 30g",
@@ -1042,6 +1073,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "lays classic,classic salted,yellow lays,potato chips",
+      "isActive": true,
       "variants": [
         {
           "name": "26g Pack",
@@ -1079,6 +1111,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "lays magic masala,blue lays,magic masala,chips",
+      "isActive": true,
       "variants": [
         {
           "name": "26g Pack",
@@ -1117,6 +1150,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "lays tomato,spanish tomato tango,red lays,chips",
+      "isActive": false,
       "variants": [
         {
           "name": "26g Pack",
@@ -1152,6 +1186,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "bingo,mad angles,achari masti,chips",
+      "isActive": false,
       "variants": [
         {
           "name": "Mad Angles 36g",
@@ -1188,6 +1223,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "uncle chipps,uncle chips,plain salted,spicy treat",
+      "isActive": false,
       "variants": [
         {
           "name": "Spicy Treat 30g",
@@ -1224,6 +1260,7 @@
       "unit": "pack",
       "mrp": 55,
       "aliases": "haldiram,aloo bhujia,bhujia sev,namkeen",
+      "isActive": true,
       "variants": [
         {
           "name": "Aloo Bhujia 200g",
@@ -1261,6 +1298,7 @@
       "unit": "pack",
       "mrp": 55,
       "aliases": "moong dal,haldiram moong dal,salted dal,namkeen",
+      "isActive": false,
       "variants": [
         {
           "name": "Moong Dal 35g",
@@ -1297,6 +1335,7 @@
       "unit": "pack",
       "mrp": 50,
       "aliases": "khatta meetha,mixture,namkeen,sweet tangy snack",
+      "isActive": true,
       "variants": [
         {
           "name": "Khatta Meetha 200g",
@@ -1334,6 +1373,7 @@
       "unit": "pack",
       "mrp": 55,
       "aliases": "navrattan mix,haldiram navrattan,spicy mixture",
+      "isActive": false,
       "variants": [
         {
           "name": "Navrattan Mix 200g",
@@ -1363,6 +1403,7 @@
       "unit": "pack",
       "mrp": 30,
       "aliases": "masala peanuts,tasty nuts,besan coated peanuts,sing bhujia",
+      "isActive": false,
       "variants": [
         {
           "name": "Masala Peanuts 100g",
@@ -1392,6 +1433,7 @@
       "unit": "pack",
       "mrp": 25,
       "aliases": "salted peanuts,moongphali,namkeen peanuts",
+      "isActive": false,
       "variants": [
         {
           "name": "Salted Peanuts 100g",
@@ -1421,6 +1463,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "popcorn,act ii,butter popcorn,cheese popcorn",
+      "isActive": false,
       "variants": [
         {
           "name": "Butter Savers ₹10 Pack 30g",
@@ -1457,6 +1500,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "balaji,crunchex,potato wafers,salted chips",
+      "isActive": false,
       "variants": [
         {
           "name": "Crunchex Simply Salted 40g",
@@ -1487,6 +1531,7 @@
       "unit": "pack",
       "mrp": 45,
       "aliases": "banana chips,kela wafers,yellow chips",
+      "isActive": false,
       "variants": [
         {
           "name": "Banana Chips 100g",
@@ -1522,6 +1567,7 @@
       "unit": "can",
       "mrp": 120,
       "aliases": "pringles,original crisps",
+      "isActive": false,
       "variants": [
         {
           "name": "Pringles Mini 40g",
@@ -1557,6 +1603,7 @@
       "unit": "pack",
       "mrp": 50,
       "aliases": "doritos,nacho chips",
+      "isActive": false,
       "variants": [
         {
           "name": "Doritos 44g Pack",
@@ -1593,6 +1640,7 @@
       "unit": "pack",
       "mrp": 5,
       "aliases": "parle g,parle-g,glucose biscuit",
+      "isActive": true,
       "variants": [
         {
           "name": "Parle-G ₹5 Pack 65g",
@@ -1642,6 +1690,7 @@
       "unit": "pack",
       "mrp": 40,
       "aliases": "bourbon,chocolate cream biscuit",
+      "isActive": true,
       "variants": [
         {
           "name": "Bourbon 150g",
@@ -1685,6 +1734,7 @@
       "unit": "pack",
       "mrp": 80,
       "aliases": "monaco,salted cracker,parle",
+      "isActive": true,
       "variants": [
         {
           "name": "Monaco Value Pack 400g (8 Packs)",
@@ -1708,11 +1758,11 @@
       "brand": "Britannia",
       "description": "Crispy cream-filled Treat vanilla & choco wafers.",
       "categoryName": "Wafers",
-      "imageUrl": "/images/universal/univ_treat.jpg",
-      "imageStatus": "VERIFIED",
-      "imageSource": "Open Food Facts",
-      "imageLicense": "CC-BY-SA-3.0",
-      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
       "imageSourceUrl": null,
       "imageWidth": null,
       "imageHeight": null,
@@ -1722,14 +1772,14 @@
       "unit": "pack",
       "mrp": 20,
       "aliases": "treat,britannia treat,cream wafers,wafers",
+      "isActive": false,
       "variants": [
         {
           "name": "Treat Rich Creme Wafers 55g",
           "packSize": "55g",
           "unit": "pack",
           "barcode": "8901063032712",
-          "mrp": 20,
-          "imageUrl": "/images/universal/univ_treat.jpg"
+          "mrp": 20
         }
       ]
     },
@@ -1753,6 +1803,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "gone mad,wafer roll,choco wafer stick",
+      "isActive": false,
       "variants": [
         {
           "name": "Gone Mad ₹10 Pack 30g",
@@ -1788,6 +1839,7 @@
       "unit": "pack",
       "mrp": 25,
       "aliases": "pickwick,wafer biscuits,strawberry wafer,chocolate wafer",
+      "isActive": false,
       "variants": [
         {
           "name": "Chocolate Wafers 75g",
@@ -1817,6 +1869,7 @@
       "unit": "pack",
       "mrp": 40,
       "aliases": "krackjack,krack jack,sweet salty",
+      "isActive": true,
       "variants": [
         {
           "name": "KrackJack 250g (incl. 50g Extra)",
@@ -1840,11 +1893,11 @@
       "brand": "Oreo",
       "description": "Crunchy cocoa biscuits filled with smooth vanilla creme.",
       "categoryName": "Biscuits & Cookies",
-      "imageUrl": null,
-      "imageStatus": "IMAGE_PENDING",
-      "imageSource": null,
-      "imageLicense": null,
-      "imageAttribution": null,
+      "imageUrl": "/images/universal/univ_oreo_ad_ai.jpg",
+      "imageStatus": "VERIFIED",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
       "imageSourceUrl": null,
       "imageWidth": null,
       "imageHeight": null,
@@ -1854,19 +1907,22 @@
       "unit": "pack",
       "mrp": 35,
       "aliases": "oreo,oreo original,chocolate cookie,vanilla creme",
+      "isActive": true,
       "variants": [
         {
           "name": "Oreo Original 41.75g",
           "packSize": "41.75g",
           "unit": "pack",
-          "mrp": 10
+          "mrp": 10,
+          "imageUrl": "/images/universal/univ_oreo_ad_ai.jpg"
         },
         {
           "name": "Oreo Original 120g",
           "packSize": "120g",
           "unit": "pack",
           "barcode": "0066721000972",
-          "mrp": 35
+          "mrp": 35,
+          "imageUrl": "/images/universal/univ_oreo_ad_ai.jpg"
         }
       ]
     },
@@ -1890,6 +1946,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "good day,good day butter,butter cookie,britannia",
+      "isActive": true,
       "variants": [
         {
           "name": "Good Day Butter 60g",
@@ -1928,6 +1985,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "good day cashew,cashew biscuit,kaju cookie",
+      "isActive": false,
       "variants": [
         {
           "name": "Good Day Cashew 60g",
@@ -1957,6 +2015,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "milk bikis,milk biscuit,britannia milk",
+      "isActive": false,
       "variants": [
         {
           "name": "Milk Bikis 100g",
@@ -1986,6 +2045,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "50-50,50 50,sweet salty biscuit,maska chaska",
+      "isActive": false,
       "variants": [
         {
           "name": "50-50 70g Pack",
@@ -2015,6 +2075,7 @@
       "unit": "pack",
       "mrp": 30,
       "aliases": "hide and seek,hide & seek,choco chip cookie",
+      "isActive": false,
       "variants": [
         {
           "name": "Hide & Seek 33g",
@@ -2051,6 +2112,7 @@
       "unit": "pack",
       "mrp": 10,
       "aliases": "marie gold,marie biscuit",
+      "isActive": false,
       "variants": [
         {
           "name": "Marie Gold 60g",
@@ -2087,6 +2149,7 @@
       "unit": "box",
       "mrp": 35,
       "aliases": "dark fantasy,choco fills,molten cookie",
+      "isActive": false,
       "variants": [
         {
           "name": "Dark Fantasy 75g",
@@ -2123,6 +2186,7 @@
       "unit": "pack",
       "mrp": 35,
       "aliases": "jim jam,jimjam,jam biscuit",
+      "isActive": false,
       "variants": [
         {
           "name": "Jim Jam 138g",
@@ -2153,6 +2217,7 @@
       "unit": "pack",
       "mrp": 20,
       "aliases": "little hearts,sugar puff biscuit",
+      "isActive": false,
       "variants": [
         {
           "name": "Little Hearts 34.5g",
@@ -2189,6 +2254,7 @@
       "unit": "bottle",
       "mrp": 40,
       "aliases": "slice,mango slice,tropicana slice",
+      "isActive": true,
       "variants": [
         {
           "name": "Slice 600ml",
@@ -2225,6 +2291,7 @@
       "unit": "bottle",
       "mrp": 40,
       "aliases": "coke,coca cola,cold drink",
+      "isActive": false,
       "variants": [
         {
           "name": "Coca-Cola Can 300ml",
@@ -2267,6 +2334,7 @@
       "unit": "bottle",
       "mrp": 40,
       "aliases": "thums up,thumbs up,strong cola",
+      "isActive": false,
       "variants": [
         {
           "name": "Thums Up Bottle 250ml",
@@ -2309,6 +2377,7 @@
       "unit": "bottle",
       "mrp": 40,
       "aliases": "sprite,lemon lime soda",
+      "isActive": false,
       "variants": [
         {
           "name": "Sprite 250ml",
@@ -2344,6 +2413,7 @@
       "unit": "bottle",
       "mrp": 40,
       "aliases": "fanta,orange cold drink",
+      "isActive": false,
       "variants": [
         {
           "name": "Fanta 250ml",
@@ -2379,6 +2449,7 @@
       "unit": "bottle",
       "mrp": 40,
       "aliases": "limca,nimbu soda,lime drink",
+      "isActive": false,
       "variants": [
         {
           "name": "Limca 250ml Bottle",
@@ -2414,6 +2485,7 @@
       "unit": "bottle",
       "mrp": 40,
       "aliases": "maaza,mango drink,mango juice",
+      "isActive": false,
       "variants": [
         {
           "name": "Maaza ₹10 Tetra 135ml",
@@ -2449,6 +2521,7 @@
       "unit": "pack",
       "mrp": 125,
       "aliases": "real juice,mixed fruit,dabur real",
+      "isActive": false,
       "variants": [
         {
           "name": "Real Mixed Fruit 180ml",
@@ -2485,6 +2558,7 @@
       "unit": "bottle",
       "mrp": 20,
       "aliases": "water bottle,bisleri,mineral water",
+      "isActive": false,
       "variants": [
         {
           "name": "Bisleri 500ml",
@@ -2526,6 +2600,7 @@
       "unit": "can",
       "mrp": 125,
       "aliases": "energy drink,red bull",
+      "isActive": false,
       "variants": [
         {
           "name": "Red Bull Can 250ml",
@@ -2556,6 +2631,7 @@
       "unit": "bottle",
       "mrp": 40,
       "aliases": "pepsi,cola",
+      "isActive": false,
       "variants": [
         {
           "name": "Pepsi 250ml",
@@ -2592,6 +2668,7 @@
       "unit": "can",
       "mrp": 25,
       "aliases": "amul kool,cold coffee,kesar milk,badam milk",
+      "isActive": false,
       "variants": [
         {
           "name": "Amul Kool Cafe 180ml",
@@ -2622,6 +2699,7 @@
       "unit": "cake",
       "mrp": null,
       "aliases": "chocolate cake,truffle cake,dutch truffle,deep chocolate cake",
+      "isActive": true,
       "variants": [
         {
           "name": "Half Kg (500g)",
@@ -2657,6 +2735,7 @@
       "unit": "cake",
       "mrp": null,
       "aliases": "black forest,cherry chocolate cake,bf cake",
+      "isActive": true,
       "variants": [
         {
           "name": "Half Kg (500g)",
@@ -2692,6 +2771,7 @@
       "unit": "cake",
       "mrp": null,
       "aliases": "pineapple cake,eggless pineapple,fruit cake",
+      "isActive": true,
       "variants": [
         {
           "name": "Half Kg (500g)",
@@ -2727,6 +2807,7 @@
       "unit": "piece",
       "mrp": null,
       "aliases": "brownie,fudge brownie,deep chocolate brownie",
+      "isActive": true,
       "variants": []
     },
     {
@@ -2749,6 +2830,7 @@
       "unit": "piece",
       "mrp": null,
       "aliases": "donut,doughnut,chocolate donut",
+      "isActive": true,
       "variants": []
     },
     {
@@ -2771,6 +2853,7 @@
       "unit": "loaf",
       "mrp": 45,
       "aliases": "bread,white bread,sandwich bread,milk bread",
+      "isActive": true,
       "variants": [
         {
           "name": "Regular Loaf 400g",
@@ -2808,6 +2891,7 @@
       "unit": "piece",
       "mrp": null,
       "aliases": "croissant,butter croissant",
+      "isActive": true,
       "variants": []
     },
     {
@@ -2830,6 +2914,7 @@
       "unit": "cake",
       "mrp": null,
       "aliases": "birthday cake,celebration cake,cream cake",
+      "isActive": false,
       "variants": [
         {
           "name": "Half Kg (500g)",
@@ -2863,6 +2948,7 @@
       "unit": "cake",
       "mrp": null,
       "aliases": "red velvet,red velvet cake",
+      "isActive": false,
       "variants": [
         {
           "name": "Half Kg (500g)",
@@ -2896,6 +2982,7 @@
       "unit": "cake",
       "mrp": null,
       "aliases": "butterscotch cake,caramel cake,praline cake",
+      "isActive": false,
       "variants": [
         {
           "name": "Half Kg (500g)",
@@ -2929,6 +3016,7 @@
       "unit": "piece",
       "mrp": null,
       "aliases": "pastry,pastries,cake slice",
+      "isActive": false,
       "variants": []
     },
     {
@@ -2951,6 +3039,7 @@
       "unit": "piece",
       "mrp": null,
       "aliases": "cupcake,cupcakes",
+      "isActive": false,
       "variants": []
     },
     {
@@ -2973,6 +3062,7 @@
       "unit": "piece",
       "mrp": null,
       "aliases": "muffin,muffins,choco muffin",
+      "isActive": false,
       "variants": []
     },
     {
@@ -2995,6 +3085,7 @@
       "unit": "pack",
       "mrp": null,
       "aliases": "pav,ladi pav,vada pav bun,burger bun",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3017,6 +3108,7 @@
       "unit": "piece",
       "mrp": null,
       "aliases": "veg puff,paneer puff,bakery puff",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3039,6 +3131,7 @@
       "unit": "piece",
       "mrp": null,
       "aliases": "patty,patties,aloo patties,paneer patty",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3061,6 +3154,7 @@
       "unit": "piece",
       "mrp": null,
       "aliases": "cream roll,puff cone,bakery cream roll",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3083,6 +3177,7 @@
       "unit": "pack",
       "mrp": 40,
       "aliases": "rusk,toast,milk rusk,suji rusk,chai toast",
+      "isActive": false,
       "variants": [
         {
           "name": "Toastea Rusk 200g",
@@ -3119,6 +3214,7 @@
       "unit": "pack",
       "mrp": 45,
       "aliases": "khari,puff toast,tea rusk,jeera butter",
+      "isActive": false,
       "variants": [
         {
           "name": "Butter Khari 200g",
@@ -3154,6 +3250,7 @@
       "unit": "pack",
       "mrp": 30,
       "aliases": "birthday candles,candles,wax candles",
+      "isActive": true,
       "variants": []
     },
     {
@@ -3176,6 +3273,7 @@
       "unit": "bottle",
       "mrp": 80,
       "aliases": "sprinkles,sugar pearls,vermicelli",
+      "isActive": true,
       "variants": []
     },
     {
@@ -3198,6 +3296,7 @@
       "unit": "piece",
       "mrp": 35,
       "aliases": "number candle,digit candle,numeral candle",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3220,6 +3319,7 @@
       "unit": "piece",
       "mrp": 50,
       "aliases": "cake topper,happy birthday topper,acrylic topper",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3242,6 +3342,7 @@
       "unit": "pack",
       "mrp": 60,
       "aliases": "sparkler,cake sparkler,fountain candle,anardana",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3264,6 +3365,7 @@
       "unit": "pack",
       "mrp": null,
       "aliases": "fondant decoration,cake decor,sugar flowers",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3286,6 +3388,7 @@
       "unit": "pack",
       "mrp": null,
       "aliases": "cake box,pastry box,half kg box",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3308,6 +3411,7 @@
       "unit": "pack",
       "mrp": null,
       "aliases": "cake board,cake base,drum board",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3330,6 +3434,7 @@
       "unit": "pack",
       "mrp": 99,
       "aliases": "balloons,birthday balloons,party balloon",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3352,42 +3457,240 @@
       "unit": "piece",
       "mrp": 80,
       "aliases": "party popper,snow spray,cake knife,birthday cap",
+      "isActive": false,
       "variants": []
     },
     {
-      "id": "univ_center_fresh",
-      "name": "Center Fresh Chewing Gum",
-      "brand": "Center Fresh",
-      "description": "Liquid-filled mint chewing gum counter jar and retail packs.",
+      "id": "univ_kopiko",
+      "name": "Kopiko Cappuccino & Coffee Candy",
+      "brand": "Kopiko",
+      "description": "Real coffee extract hard candies popular at Indian bakery & cafe counters.",
       "categoryName": "Candies & Toffees",
-      "imageUrl": "/images/universal/univ_center_fresh.jpg",
-      "imageStatus": "VERIFIED",
-      "imageSource": "Open Food Facts",
-      "imageLicense": "CC-BY-SA-3.0",
-      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
       "imageSourceUrl": null,
       "imageWidth": null,
       "imageHeight": null,
-      "barcode": "8901393026672",
-      "sku": "SKU-CENTER_FRESH",
-      "packSize": "280g (225 pcs Jar)",
-      "unit": "jar",
-      "mrp": 210,
-      "aliases": "center fresh,chewing gum,spearmint",
+      "barcode": null,
+      "sku": "SKU-KOPIKO",
+      "packSize": "150g",
+      "unit": "pack",
+      "mrp": 50,
+      "aliases": "kopiko,coffee candy,cappuccino candy,toffee",
+      "isActive": false,
       "variants": [
         {
-          "name": "Center Fresh Counter Jar (225 pcs)",
-          "packSize": "280g (225 pcs)",
-          "unit": "jar",
-          "barcode": "8901393026672",
-          "mrp": 210,
-          "imageUrl": "/images/universal/univ_center_fresh.jpg"
+          "name": "Kopiko Cappuccino 150g",
+          "packSize": "150g",
+          "unit": "pack",
+          "mrp": 50
         },
         {
-          "name": "Center Fresh Pocket Pack 15.6g",
-          "packSize": "15.6g",
+          "name": "Kopiko Pocket Pouch 42g",
+          "packSize": "42g",
           "unit": "pack",
-          "mrp": 10
+          "mrp": 20
+        }
+      ]
+    },
+    {
+      "id": "univ_melody",
+      "name": "Parle Melody Chocolaty Toffee",
+      "brand": "Parle",
+      "description": "Classic caramel-chocolate filled Indian bakery counter toffees.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-MELODY",
+      "packSize": "195.5g",
+      "unit": "pack",
+      "mrp": 50,
+      "aliases": "melody,chocolaty toffee,parle melody,chocolate toffee",
+      "isActive": false,
+      "variants": [
+        {
+          "name": "Melody Pack (50 pcs)",
+          "packSize": "195.5g",
+          "unit": "pack",
+          "mrp": 50
+        }
+      ]
+    },
+    {
+      "id": "univ_kaccha_mango",
+      "name": "Parle Kaccha Mango Bite",
+      "brand": "Parle",
+      "description": "Tangy green raw-mango hard candy loved across India.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-KACCHA_MANGO",
+      "packSize": "200g",
+      "unit": "pack",
+      "mrp": 50,
+      "aliases": "kaccha mango bite,kacha mango,raw mango candy",
+      "isActive": false,
+      "variants": [
+        {
+          "name": "Kaccha Mango Pouch 200g",
+          "packSize": "200g",
+          "unit": "pack",
+          "mrp": 50
+        }
+      ]
+    },
+    {
+      "id": "univ_skittles",
+      "name": "Skittles Original Fruit Candies",
+      "brand": "Skittles",
+      "description": "Bright chewy fruit-flavoured bite-size rainbow candies.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-SKITTLES",
+      "packSize": "30g",
+      "unit": "pack",
+      "mrp": 50,
+      "aliases": "skittles,fruit candy,rainbow candy,chewy candy",
+      "isActive": false,
+      "variants": [
+        {
+          "name": "Skittles Original 30g",
+          "packSize": "30g",
+          "unit": "pack",
+          "mrp": 50
+        },
+        {
+          "name": "Skittles Share Pack 136g",
+          "packSize": "136g",
+          "unit": "pack",
+          "mrp": 150
+        }
+      ]
+    },
+    {
+      "id": "univ_chupa_chups",
+      "name": "Chupa Chups Fruit Lollipops & Sour Belts",
+      "brand": "Chupa Chups",
+      "description": "Assorted fruit lollipops and rainbow sour belts for kids & bakery counters.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-CHUPA_CHUPS",
+      "packSize": "120g",
+      "unit": "pack",
+      "mrp": 60,
+      "aliases": "chupa chups,lollipop,sour belt,candy",
+      "isActive": false,
+      "variants": [
+        {
+          "name": "Chupa Chups Lollipops (10 pcs)",
+          "packSize": "120g",
+          "unit": "pack",
+          "mrp": 60
+        },
+        {
+          "name": "Chupa Chups Sour Belt 57.6g",
+          "packSize": "57.6g",
+          "unit": "pack",
+          "mrp": 30
+        }
+      ]
+    },
+    {
+      "id": "univ_hersheys_kisses",
+      "name": "Hershey's Kisses Milk & Cookies N' Creme",
+      "brand": "Hershey's",
+      "description": "Foil-wrapped premium milk chocolate & hazelnut bites.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-HERSHEYS_KISSES",
+      "packSize": "33.6g",
+      "unit": "pack",
+      "mrp": 55,
+      "aliases": "hersheys kisses,kisses chocolate,gift candy",
+      "isActive": false,
+      "variants": [
+        {
+          "name": "Kisses Milk Chocolate 33.6g",
+          "packSize": "33.6g",
+          "unit": "pack",
+          "mrp": 55
+        },
+        {
+          "name": "Kisses Gift Pack 100.8g",
+          "packSize": "100.8g",
+          "unit": "pack",
+          "mrp": 140
+        }
+      ]
+    },
+    {
+      "id": "univ_kismi_toffee",
+      "name": "Parle Kismi Classic Elaichi Toffee",
+      "brand": "Parle",
+      "description": "Rich cardamom-infused caramel toffees.",
+      "categoryName": "Candies & Toffees",
+      "imageUrl": null,
+      "imageStatus": "IMAGE_PENDING",
+      "imageSource": null,
+      "imageLicense": null,
+      "imageAttribution": null,
+      "imageSourceUrl": null,
+      "imageWidth": null,
+      "imageHeight": null,
+      "barcode": null,
+      "sku": "SKU-KISMI_TOFFEE",
+      "packSize": "245g",
+      "unit": "pack",
+      "mrp": 50,
+      "aliases": "kismi,elaichi toffee,cardamom toffee",
+      "isActive": false,
+      "variants": [
+        {
+          "name": "Kismi Pack 245g",
+          "packSize": "245g",
+          "unit": "pack",
+          "mrp": 50
         }
       ]
     },
@@ -3397,11 +3700,11 @@
       "brand": "Mentos",
       "description": "Chewy mint candy roll.",
       "categoryName": "Candies & Toffees",
-      "imageUrl": "/images/universal/univ_mentos.jpg",
+      "imageUrl": "/images/universal/univ_mentos_ad_ai.jpg",
       "imageStatus": "VERIFIED",
-      "imageSource": "Open Food Facts",
-      "imageLicense": "CC-BY-SA-3.0",
-      "imageAttribution": "Open Food Facts contributors (CC BY-SA 3.0)",
+      "imageSource": "AI Studio Render (Bakery Pro)",
+      "imageLicense": "GENERATED_STUDIO_ASSET",
+      "imageAttribution": "Bakery Pro Studio Asset",
       "imageSourceUrl": null,
       "imageWidth": null,
       "imageHeight": null,
@@ -3411,6 +3714,7 @@
       "unit": "roll",
       "mrp": 20,
       "aliases": "mentos,mint roll",
+      "isActive": true,
       "variants": []
     },
     {
@@ -3433,6 +3737,7 @@
       "unit": "jar",
       "mrp": 100,
       "aliases": "happydent,chewing gum,mint gum",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3455,6 +3760,7 @@
       "unit": "jar",
       "mrp": 100,
       "aliases": "pulse,pulse candy,kachcha aam,toffee",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3477,6 +3783,7 @@
       "unit": "pack",
       "mrp": 50,
       "aliases": "alpenliebe,juzt jelly,caramel toffee",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3499,6 +3806,7 @@
       "unit": "pack",
       "mrp": 50,
       "aliases": "choclairs,eclairs,chocolate toffee",
+      "isActive": false,
       "variants": []
     },
     {
@@ -3521,6 +3829,7 @@
       "unit": "pack",
       "mrp": 145,
       "aliases": "amul cheese,cheese slices,sandwich cheese",
+      "isActive": true,
       "variants": [
         {
           "name": "10 Cheese Slices (200g)",
@@ -3552,6 +3861,7 @@
       "unit": "pack",
       "mrp": 62,
       "aliases": "amul butter,butter,makkhan",
+      "isActive": false,
       "variants": [
         {
           "name": "Amul Butter 100g",
@@ -3588,6 +3898,7 @@
       "unit": "pack",
       "mrp": 70,
       "aliases": "amul cream,fresh cream,whipping cream",
+      "isActive": false,
       "variants": [
         {
           "name": "Amul Fresh Cream 250ml",
@@ -3618,6 +3929,7 @@
       "unit": "jar",
       "mrp": 410,
       "aliases": "nutella,hazelnut spread,chocolate spread",
+      "isActive": false,
       "variants": [
         {
           "name": "Nutella 180g Jar",
@@ -3653,6 +3965,7 @@
       "unit": "jar",
       "mrp": 75,
       "aliases": "kissan jam,fruit jam,bread jam",
+      "isActive": false,
       "variants": [
         {
           "name": "Kissan Jam 200g",
@@ -3689,6 +4002,7 @@
       "unit": "pack",
       "mrp": 20,
       "aliases": "kurkure solid masti,solid masti,twistees",
+      "isActive": false,
       "variants": [
         {
           "name": "Solid Masti 85g",
@@ -3718,6 +4032,7 @@
       "unit": "pack",
       "mrp": 20,
       "aliases": "lays cream and onion,green lays,american style cream onion",
+      "isActive": false,
       "variants": [
         {
           "name": "26g Pack",
@@ -3753,6 +4068,7 @@
       "unit": "pack",
       "mrp": 20,
       "aliases": "haldiram chips,classic salted chips",
+      "isActive": false,
       "variants": [
         {
           "name": "55g Pack",
@@ -3782,6 +4098,7 @@
       "unit": "pack",
       "mrp": 30,
       "aliases": "too yumm,multigrain chips,baked chips",
+      "isActive": false,
       "variants": [
         {
           "name": "62g Pack",
@@ -3811,6 +4128,7 @@
       "unit": "pack",
       "mrp": 55,
       "aliases": "punjabi tadka,haldiram punjabi tadka,besan sticks",
+      "isActive": false,
       "variants": [
         {
           "name": "200g Pack",
@@ -3840,6 +4158,7 @@
       "unit": "pack",
       "mrp": 58,
       "aliases": "bikano bhujia,bikaneri bhujia,bikano",
+      "isActive": false,
       "variants": [
         {
           "name": "200g Pack",
@@ -3869,6 +4188,7 @@
       "unit": "pack",
       "mrp": 55,
       "aliases": "bikano peanuts,salted peanuts 200g",
+      "isActive": false,
       "variants": [
         {
           "name": "200g Pack",
@@ -3898,6 +4218,7 @@
       "unit": "pack",
       "mrp": 60,
       "aliases": "nut cracker,bikaji nut cracker,coated peanuts",
+      "isActive": false,
       "variants": [
         {
           "name": "200g Pack",
@@ -3927,6 +4248,7 @@
       "unit": "pack",
       "mrp": 50,
       "aliases": "ratlami sev,balaji sev,clove sev",
+      "isActive": false,
       "variants": [
         {
           "name": "200g Pack",
@@ -3956,6 +4278,7 @@
       "unit": "pack",
       "mrp": 55,
       "aliases": "boondi,kara boondi,raita boondi,haldiram boondi",
+      "isActive": false,
       "variants": [
         {
           "name": "200g Pack",
@@ -3985,6 +4308,7 @@
       "unit": "pack",
       "mrp": 75,
       "aliases": "cornflakes mixture,kashmiri mixture,haldiram mixture",
+      "isActive": false,
       "variants": [
         {
           "name": "200g Pack",
@@ -4014,6 +4338,7 @@
       "unit": "pack",
       "mrp": 55,
       "aliases": "diet chivda,poha chiwda,roasted chivda",
+      "isActive": false,
       "variants": [
         {
           "name": "150g Pack",
@@ -4043,6 +4368,7 @@
       "unit": "can",
       "mrp": 125,
       "aliases": "monster,monster energy,ultra zero",
+      "isActive": false,
       "variants": [
         {
           "name": "Monster Original 500ml",
@@ -4078,6 +4404,7 @@
       "unit": "bottle",
       "mrp": 20,
       "aliases": "sting,red energy drink",
+      "isActive": false,
       "variants": [
         {
           "name": "250ml Bottle",
@@ -4107,6 +4434,7 @@
       "unit": "can",
       "mrp": 60,
       "aliases": "hell energy,energy can",
+      "isActive": false,
       "variants": [
         {
           "name": "250ml Can",
@@ -4136,6 +4464,7 @@
       "unit": "bottle",
       "mrp": 50,
       "aliases": "gatorade,sports drink,electrolyte",
+      "isActive": false,
       "variants": [
         {
           "name": "500ml Bottle",
@@ -4165,6 +4494,7 @@
       "unit": "bottle",
       "mrp": 45,
       "aliases": "mountain dew,dew,citrus soda",
+      "isActive": false,
       "variants": [
         {
           "name": "750ml Bottle",
@@ -4194,6 +4524,7 @@
       "unit": "bottle",
       "mrp": 40,
       "aliases": "appy fizz,apple fizz,sparkling apple",
+      "isActive": false,
       "variants": [
         {
           "name": "600ml Bottle",
@@ -4223,6 +4554,7 @@
       "unit": "can",
       "mrp": 65,
       "aliases": "schweppes,tonic water,mixer",
+      "isActive": false,
       "variants": [
         {
           "name": "300ml Can",
@@ -4252,6 +4584,7 @@
       "unit": "bottle",
       "mrp": 20,
       "aliases": "kinley,soda,club soda",
+      "isActive": false,
       "variants": [
         {
           "name": "750ml Bottle",
@@ -4281,6 +4614,7 @@
       "unit": "bottle",
       "mrp": 40,
       "aliases": "frooti,mango juice,parle agro",
+      "isActive": false,
       "variants": [
         {
           "name": "600ml Bottle",
@@ -4310,6 +4644,7 @@
       "unit": "pack",
       "mrp": 125,
       "aliases": "tropicana,orange juice",
+      "isActive": false,
       "variants": [
         {
           "name": "1L Pack",
@@ -4339,6 +4674,7 @@
       "unit": "pack",
       "mrp": 35,
       "aliases": "paper boat,aamras,mango pouch",
+      "isActive": false,
       "variants": [
         {
           "name": "250ml Pouch",
@@ -4368,6 +4704,7 @@
       "unit": "pack",
       "mrp": 20,
       "aliases": "amul lassi,amul masti,buttermilk,chaas",
+      "isActive": false,
       "variants": [
         {
           "name": "Amul Lassi 200ml",
@@ -4403,6 +4740,7 @@
       "unit": "can",
       "mrp": 40,
       "aliases": "nescafe,cold coffee,iced latte",
+      "isActive": false,
       "variants": [
         {
           "name": "180ml Can",
@@ -4432,6 +4770,7 @@
       "unit": "bottle",
       "mrp": 35,
       "aliases": "cavins,chocolate milkshake,milkshake",
+      "isActive": false,
       "variants": [
         {
           "name": "200ml Bottle",
@@ -4461,6 +4800,7 @@
       "unit": "pack",
       "mrp": 62,
       "aliases": "amul taaza,toned milk,amul milk",
+      "isActive": false,
       "variants": [
         {
           "name": "500ml Pack",
@@ -4496,6 +4836,7 @@
       "unit": "pack",
       "mrp": 76,
       "aliases": "amul gold,full cream milk",
+      "isActive": false,
       "variants": [
         {
           "name": "500ml Pack",
@@ -4531,6 +4872,7 @@
       "unit": "pack",
       "mrp": 32,
       "aliases": "amul shakti,amul cow milk,amul buffalo milk,slim n trim",
+      "isActive": false,
       "variants": [
         {
           "name": "Amul Shakti 500ml",
@@ -4578,6 +4920,7 @@
       "unit": "pack",
       "mrp": 61,
       "aliases": "mother dairy milk,toned milk,full cream,live lite",
+      "isActive": false,
       "variants": [
         {
           "name": "Mother Dairy Toned 1L",
@@ -4631,6 +4974,7 @@
       "unit": "pack",
       "mrp": 130,
       "aliases": "amul cheese block,mozzarella,pizza cheese",
+      "isActive": false,
       "variants": [
         {
           "name": "Processed Cheese Block 200g",
@@ -4660,6 +5004,7 @@
       "unit": "pack",
       "mrp": 119,
       "aliases": "mother dairy cheese,mother dairy butter,cheese cubes",
+      "isActive": false,
       "variants": [
         {
           "name": "Cheese Slices 200g",
@@ -4701,6 +5046,7 @@
       "unit": "pack",
       "mrp": 98,
       "aliases": "paneer,amul paneer,malai paneer",
+      "isActive": false,
       "variants": [
         {
           "name": "200g Block",
@@ -4730,6 +5076,7 @@
       "unit": "cup",
       "mrp": 50,
       "aliases": "dahi,curd,mother dairy curd",
+      "isActive": false,
       "variants": [
         {
           "name": "400g Tub",
@@ -4765,6 +5112,7 @@
       "unit": "tin",
       "mrp": 133,
       "aliases": "milkmaid,condensed milk,mithai",
+      "isActive": false,
       "variants": [
         {
           "name": "380g Tin",
@@ -4794,6 +5142,7 @@
       "unit": "jar",
       "mrp": 185,
       "aliases": "pintola,peanut butter,unsweetened peanut butter",
+      "isActive": false,
       "variants": [
         {
           "name": "350g Jar",
@@ -4823,6 +5172,7 @@
       "unit": "jar",
       "mrp": 199,
       "aliases": "sundrop,creamy peanut butter",
+      "isActive": false,
       "variants": [
         {
           "name": "462g Jar",
@@ -4852,6 +5202,7 @@
       "unit": "jar",
       "mrp": 299,
       "aliases": "myfitness,chocolate peanut butter",
+      "isActive": false,
       "variants": [
         {
           "name": "510g Jar",
@@ -4881,6 +5232,7 @@
       "unit": "pack",
       "mrp": 99,
       "aliases": "mayonnaise,veg mayo,funfoods,dr oetker",
+      "isActive": false,
       "variants": [
         {
           "name": "250g Spout Pack",
@@ -4910,6 +5262,7 @@
       "unit": "pack",
       "mrp": 70,
       "aliases": "garlic butter,amul garlic herb butter",
+      "isActive": false,
       "variants": [
         {
           "name": "100g Pack",
@@ -4939,6 +5292,7 @@
       "unit": "jar",
       "mrp": 125,
       "aliases": "dabur honey,honey,shahad",
+      "isActive": false,
       "variants": [
         {
           "name": "250g Bottle",
@@ -4968,6 +5322,7 @@
       "unit": "pack",
       "mrp": 310,
       "aliases": "almonds,badam,california almonds,gurbandi,mamra",
+      "isActive": false,
       "variants": [
         {
           "name": "California Badam 250g",
@@ -5015,6 +5370,7 @@
       "unit": "pack",
       "mrp": 305,
       "aliases": "cashew,kaju,w320,w240,w180,kaju tukda",
+      "isActive": false,
       "variants": [
         {
           "name": "Cashew W320 250g",
@@ -5074,6 +5430,7 @@
       "unit": "box",
       "mrp": 229,
       "aliases": "dates,khajoor,kimia dates,ajwa,medjool,chuhara",
+      "isActive": false,
       "variants": [
         {
           "name": "Kimia Black Dates 250g",
@@ -5127,6 +5484,7 @@
       "unit": "pack",
       "mrp": 428,
       "aliases": "panchmeva,dry fruit mix,gift combo,ministry of nuts",
+      "isActive": false,
       "variants": [
         {
           "name": "Farmley Panchmeva Mix 405g",
@@ -5162,6 +5520,7 @@
       "unit": "pack",
       "mrp": 120,
       "aliases": "raisins,kishmish,black raisins,munakka",
+      "isActive": false,
       "variants": [
         {
           "name": "Green Kishmish 250g",
@@ -5197,6 +5556,7 @@
       "unit": "pack",
       "mrp": 390,
       "aliases": "pista,pistachios,walnut,akhrot,anjeer,figs",
+      "isActive": false,
       "variants": [
         {
           "name": "Roasted Salted Pistachios 200g",
@@ -5238,6 +5598,7 @@
       "unit": "pack",
       "mrp": 199,
       "aliases": "makhana,fox nuts,chia seeds,flax seeds,pumpkin seeds",
+      "isActive": false,
       "variants": [
         {
           "name": "Phool Makhana 100g",
@@ -5285,6 +5646,7 @@
       "unit": "pack",
       "mrp": 75,
       "aliases": "jeera biscuit,zeera butter,bakery biscuit",
+      "isActive": false,
       "variants": [
         {
           "name": "250g Box",
@@ -5314,6 +5676,7 @@
       "unit": "loaf",
       "mrp": 50,
       "aliases": "brown bread,wheat bread,atta bread",
+      "isActive": false,
       "variants": [
         {
           "name": "400g Loaf",
@@ -5343,6 +5706,7 @@
       "unit": "pack",
       "mrp": 110,
       "aliases": "cake rusk,tea cake toast",
+      "isActive": false,
       "variants": [
         {
           "name": "250g Pack",
@@ -5372,6 +5736,7 @@
       "unit": "box",
       "mrp": 90,
       "aliases": "lotte choco pie,choco pie,marshmallow pie",
+      "isActive": false,
       "variants": [
         {
           "name": "Box of 6 pcs",
@@ -5401,6 +5766,7 @@
       "unit": "pack",
       "mrp": 95,
       "aliases": "magic candles,relighting candles,lotus candle,musical candle",
+      "isActive": false,
       "variants": [
         {
           "name": "Magic Relighting Candles (10 pcs)",
@@ -5436,6 +5802,7 @@
       "unit": "piece",
       "mrp": 65,
       "aliases": "rainbow topper,butterfly topper,birthday banner,balloon pump,party caps,cake knife",
+      "isActive": false,
       "variants": [
         {
           "name": "Rainbow Cake Topper Set",

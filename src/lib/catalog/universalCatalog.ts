@@ -67,6 +67,7 @@ export interface UniversalCatalogSeedItem {
   unit: string;
   mrp?: number | null;
   aliases?: string | null;
+  isActive?: boolean;
   variants: UniversalProductVariantPreset[];
 }
 
@@ -88,6 +89,7 @@ const LEGACY_PLACEHOLDER_IDS = [
   "univ_butter_croissant",
   "univ_cola_can",
   "univ_salted_chips",
+  "univ_center_fresh",
 ];
 
 let universalSeedPromise: Promise<void> | null = null;
@@ -129,8 +131,8 @@ export async function ensureUniversalCatalogSeeded(forceSync = false): Promise<v
       });
     }
 
-    // 2. Check if Phase 14/15 sync is needed (fresh DB, legacy placeholders, or old category names)
-    const [existingCount, unmigratedLegacy, hasNewCategory] = await Promise.all([
+    // 2. Check if Phase 14/15 sync is needed (fresh DB, legacy placeholders, pending items visible, or missing verified packshots)
+    const [existingCount, unmigratedLegacy, hasNewCategory, activePendingCount, newlyVerifiedCount] = await Promise.all([
       prisma.universalProduct.count(),
       prisma.universalProduct.count({
         where: {
@@ -144,6 +146,18 @@ export async function ensureUniversalCatalogSeeded(forceSync = false): Promise<v
         where: { name: "Dry Fruits & Nuts" },
         select: { id: true },
       }),
+      prisma.universalProduct.count({
+        where: {
+          imageStatus: { not: "VERIFIED" },
+          isActive: true,
+        },
+      }),
+      prisma.universalProduct.count({
+        where: {
+          id: { in: ["univ_kitkat", "univ_munch", "univ_oreo", "univ_mentos"] },
+          imageStatus: "VERIFIED",
+        },
+      }),
     ]);
 
     if (
@@ -151,7 +165,9 @@ export async function ensureUniversalCatalogSeeded(forceSync = false): Promise<v
       existingCount < UNIVERSAL_CATEGORY_SEED.length ||
       unmigratedLegacy > 0 ||
       existingCount < 40 ||
-      !hasNewCategory
+      !hasNewCategory ||
+      activePendingCount > 0 ||
+      newlyVerifiedCount < 4
     ) {
       for (const item of INTERNAL_UNIVERSAL_CATALOG_SEED) {
         const existing = await prisma.universalProduct.findUnique({
@@ -176,6 +192,9 @@ export async function ensureUniversalCatalogSeeded(forceSync = false): Promise<v
           }
         }
 
+        const computedIsActive =
+          item.isActive ?? (item.imageStatus === "VERIFIED" && Boolean(item.imageUrl));
+
         await prisma.universalProduct.upsert({
           where: { id: item.id },
           update: {
@@ -199,7 +218,7 @@ export async function ensureUniversalCatalogSeeded(forceSync = false): Promise<v
             aliases: item.aliases ?? null,
             variantsJson: JSON.stringify(item.variants ?? []),
             providerSource: "INTERNAL_CATALOG",
-            isActive: true,
+            isActive: computedIsActive,
           },
           create: {
             id: item.id,
@@ -223,7 +242,7 @@ export async function ensureUniversalCatalogSeeded(forceSync = false): Promise<v
             aliases: item.aliases ?? null,
             variantsJson: JSON.stringify(item.variants ?? []),
             providerSource: "INTERNAL_CATALOG",
-            isActive: true,
+            isActive: computedIsActive,
           },
         });
       }
@@ -242,6 +261,15 @@ export async function ensureUniversalCatalogSeeded(forceSync = false): Promise<v
           });
         }
       }
+
+      // Hide any stale unphotographed master rows that are not active verified assets
+      await prisma.universalProduct.updateMany({
+        where: {
+          imageStatus: { not: "VERIFIED" },
+          isActive: true,
+        },
+        data: { isActive: false },
+      });
     }
 
     universalSeeded = true;
